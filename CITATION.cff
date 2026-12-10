@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use these pages, please cite them as below."
+title: "Density functional theory step by step: an introduction for chemists"
+type: software
+authors:
+  - family-names: "Ghassemi"
+    given-names: "Shadan"
+date-released: 2026-12-10
+license: CC-BY-NC-4.0
+url: "https://ghasdeke.github.io/dft-step-by-step/"
+repository-code: "https://github.com/ghasdeke/dft-step-by-step"
+abstract: "An introduction to density functional theory for chemists, starting from Hartree–Fock theory. The pages follow a calculation step by step: the integrals, the grid, the functional and its derivative, the self-consistent field and the forces on the nuclei; then the functionals from the local density approximation to hybrid functionals and to functionals that are learned from data. 152 short pages with interactive figures; the numbers and curves are calculated in the browser by a small DFT program, and its results are compared with those of established programs."
+keywords:
+  - "density functional theory"
+  - "Kohn-Sham equations"
+  - "exchange-correlation functional"
+  - "quantum chemistry"
+  - "Hartree-Fock theory"
+  - "teaching"
