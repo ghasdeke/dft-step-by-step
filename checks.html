@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the calculations were checked – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Unless a caption names another source, the numbers on these pages are calculated in the browser by the DFT program that the pages describe. This page…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/checks.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How the calculations were checked – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/checks.html">
+<meta property="og:description" content="Unless a caption names another source, the numbers on these pages are calculated in the browser by the DFT program that the pages describe. This page…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <h1>How the calculations were checked</h1>
+  <p>Unless a caption names another source, the numbers on these pages are calculated in the browser by the DFT
+  program that the pages describe. This page repeats a selection of these calculations and compares them with
+  independent references: with the programs PySCF and ORCA, with the library Libxc, with tabulated energies of
+  atoms, and with one another where two routes lead to the same quantity. The checks run when the page is opened
+  and take a few seconds.</p>
+  <p>Each row of the table is one comparison, often of several calculations. The second column gives the largest
+  difference that was found among them. The third column gives the difference up to which we regard the two
+  results as the same, and where a difference is to be expected, its reason.</p>
+  <table class="checks" id="tab"><thead><tr><th>What is compared</th><th>Largest difference found</th><th>Accepted difference</th></tr></thead><tbody id="rows"><tr><td colspan="3">Running …</td></tr></tbody></table>
+  <p id="verdict"></p>
+  <p class="source">The reference calculations used the same basis sets as these pages, without functions of higher
+  angular momentum, and very fine grids. The scripts that produced them are part of the source of these pages
+  (folder <code>tools</code>): <code>pyscf_reference.py</code>, <code>pyscf_open_shell.py</code> and
+  <code>h2_reference_curve.py</code>. The Python program of section 5, <a href="files/helium_lda.py">helium_lda.py</a>,
+  is independent of the program of these pages and gives the same energy for the helium atom,
+  −2.826698&nbsp;<i>E</i><sub>h</sub>.</p>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/refdata.js"></script>
+<script src="js/checks.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The example and the plan of the calculation – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Sections 2 to 4 have provided the parts of a calculation: the integrals over the basis functions, the grid, and the matrix Vxc of the functional. This…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/example.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The example and the plan of the calculation – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/example.html">
+<meta property="og:description" content="Sections 2 to 4 have provided the parts of a calculation: the integrals over the basis functions, the grid, and the matrix Vxc of the functional. This…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The example and the plan of the calculation</h1>
+    <p>Sections 2 to 4 have provided the parts of a calculation: the integrals over the basis functions, the grid,
+    and the matrix <b>V</b><sup>xc</sup> of the functional. This section puts them together. It follows one small
+    calculation from the beginning to the end and shows the numbers at every step.</p>
+    <p>The example is a helium atom. Its two electrons occupy one orbital,
+    φ = <i>c</i><sub>1</sub>χ<sub>1</sub> + <i>c</i><sub>2</sub>χ<sub>2</sub>. The two basis functions are those of
+    the basis set 6-31G: χ<sub>1</sub> is narrow and χ<sub>2</sub> is wide. The functional is the LDA. The grid has
+    60 points, one at each of 60 distances from the nucleus; for an atom this is enough, because its density
+    depends only on the distance (section 3).</p>
+    <p>Wanted are the coefficients <i>c</i><sub>1</sub> and <i>c</i><sub>2</sub> of the orbital of lowest energy,
+    and the energy <i>E</i> that belongs to it.</p>
+    <p>Section 4 showed that this orbital is a solution of
+    <b>F</b>&thinsp;<b>C</b> = <b>S</b>&thinsp;<b>C</b>&thinsp;<b>ε</b> with the Kohn–Sham matrix
+    <b>F</b> = <b>h</b> + <b>J</b> + <b>V</b><sup>xc</sup>. This equation cannot be solved in one go. The matrices
+    <b>J</b> and <b>V</b><sup>xc</sup> are calculated from the density, and the density is calculated from the
+    orbital that is being sought.</p>
+    <p>The way out is a cycle. A density matrix <b>P</b> is assumed. The matrix <b>F</b> is built from it. The
+    orbital of this matrix gives a new density matrix, and with it the cycle starts again. The calculation is
+    finished when the density matrix that comes out is the one that went in.</p>
+    <p>The scheme shows the plan. Four things are prepared once. Each cycle then has five steps, which keep their
+    numbers on all pages of this section.</p>
+  </div>
+  <figure class="fig">
+    <div class="flow">
+      <div class="looplab">Prepared once</div>
+      <div class="cols2" style="gap:10px">
+        <div class="box once">the integrals over the basis functions: <b class="m">S</b>, <b class="m">h</b> and the two-electron integrals</div>
+        <div class="box once">the grid: the points <b class="m">r</b><sub><i>g</i></sub> and their weights <i>w</i><sub><i>g</i></sub></div>
+        <div class="box once">the values of the basis functions at the grid points, χ<sub>μ</sub>(<b class="m">r</b><sub><i>g</i></sub>)</div>
+        <div class="box once">a first guess of the density matrix <b class="m">P</b></div>
+      </div>
+      <div class="loop">
+        <div class="looplab">The cycle, repeated until the density matrix no longer changes</div>
+        <div class="box"><b><a href="step-density.html">Step 1: density</a></b>the density ρ<sub><i>g</i></sub> at every grid point, from <b class="m">P</b></div>
+        <div class="box"><b><a href="step-xc.html">Step 2: functional</a></b>the functional at every grid point: two numbers, <i>e</i><sub><i>g</i></sub> and <i>v</i><sub><i>g</i></sub>, from ρ<sub><i>g</i></sub></div>
+        <div class="box"><b><a href="step-vxc.html">Step 3: matrix</a></b>the matrices <b class="m">V</b><sup>xc</sup> and <b class="m">J</b>, and with them <b class="m">F</b> = <b class="m">h</b> + <b class="m">J</b> + <b class="m">V</b><sup>xc</sup></div>
+        <div class="box"><b><a href="step-energy.html">Step 4: energy</a></b>the energy <i>E</i> of the density matrix <b class="m">P</b></div>
+        <div class="box"><b><a href="step-orbitals.html">Step 5: orbitals</a></b>the orbitals of <b class="m">F</b>, and from them the new density matrix <b class="m">P</b></div>
+      </div>
+    </div>
+    <figcaption><b class="fignum"></b>The plan of the calculation. The following pages take its parts in this order.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The curve with four methods – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The figure shows the curve for the four methods of section 5: Hartree–Fock theory, the LDA, PBE (a functional that also uses the gradient of the density)…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/h2-methods.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The curve with four methods – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/h2-methods.html">
+<meta property="og:description" content="The figure shows the curve for the four methods of section 5: Hartree–Fock theory, the LDA, PBE (a functional that also uses the gradient of the density)…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The curve with four methods</h1>
+    <p>The figure shows the curve for the four methods of section 5: Hartree–Fock theory, the LDA, PBE (a
+    functional that also uses the gradient of the density) and PBE0 (a functional that contains a share of the
+    Hartree–Fock exchange; both in section 7). The black curve is nearly exact. It comes from a much more
+    expensive method that does not use a functional.</p>
+    <p>Near the minimum the four curves have similar shapes. Their minima lie between 1.38 and 1.45&nbsp;bohr,
+    within about 3 per cent of the exact bond length of 1.401&nbsp;bohr (table).</p>
+    <p>The curves differ more in their height. At the minimum, the Hartree–Fock and LDA curves lie 0.04 to
+    0.05&nbsp;<i>E</i><sub>h</sub> above the exact energy, the PBE and PBE0 curves about
+    0.01&nbsp;<i>E</i><sub>h</sub>.</p>
+    <p>At large distances all four curves rise too high, the Hartree–Fock curve most of all. Section 7 explains
+    why.</p>
+    <p class="aside">The basis set used on these pages contains only s functions. Functions of higher angular
+    momentum, which allow the density to shift into the bond, are missing. For this reason each of the four
+    methods gives an energy near the minimum that is several thousandths of a hartree higher than the same
+    method gives with a large basis set.</p>
+  </div>
+  <figure class="fig">
+    <div class="keys"><span class="key"><span class="sw red"></span>Hartree–Fock</span><span class="key"><span class="sw thin"></span>LDA</span><span class="key"><span class="sw c"></span>PBE</span><span class="key"><span class="sw d"></span>PBE0</span><span class="key"><span class="sw black"></span>nearly exact</span></div>
+    <div class="sub">energy <i>E</i> (<i>E</i><sub>h</sub>) against the distance <i>R</i> between the nuclei (bohr)</div>
+    <canvas class="plot" id="cH2" role="img" aria-label="Potential energy curves of the hydrogen molecule with four methods and a nearly exact curve"></canvas>
+    <div class="tablewrap"><table class="data" id="tH2"></table></div>
+    <figcaption><b class="fignum"></b>The energy of the hydrogen molecule as a function of the distance between the nuclei (basis set 6-31G). The nearly exact curve is a full configuration interaction calculation in the basis set cc-pVQZ, done with the program PySCF.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s6.js"></script>
+</body>
+</html>

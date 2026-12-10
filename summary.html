@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The calculation at a glance – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The diagram collects the parts of a DFT calculation and names the section that describes each of them.">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/summary.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The calculation at a glance – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/summary.html">
+<meta property="og:description" content="The diagram collects the parts of a DFT calculation and names the section that describes each of them.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The calculation at a glance</h1>
+    <p>The diagram collects the parts of a DFT calculation and names the section that describes each of them.</p>
+    <p>Three things are prepared once: the integrals over the basis functions, the grid, and a first guess of the
+    density matrix. The cycle then repeats the five steps of section 5 until the density and the energy no longer
+    change. The energy is calculated in every cycle; that of the last cycle is the result.</p>
+    <p>The forces on the nuclei are calculated afterwards, from the orbitals of the last cycle.</p>
+    <p>The parts with a blue frame are those that a Hartree–Fock calculation does not have. All of them serve one
+    term of the energy, <i>E</i><sub>xc</sub>.</p>
+    <p>The next two pages return to the questions of the start page.</p>
+  </div>
+  <figure class="fig">
+    <div class="flow">
+      <div class="box once"><b>Prepared once</b>integrals over the basis functions: <b class="m">S</b>, <b class="m">h</b> = <b class="m">T</b> + <b class="m">V</b><sup>ne</sup>, two-electron integrals <span class="nw">(<a href="basis.html">section 2</a>)</span></div>
+      <div class="box once hl"><b>Prepared once</b>points <b class="m v">r</b><sub><i>g</i></sub> and weights <i>w</i><sub><i>g</i></sub> of the grid; the basis functions and their gradients at the points <span class="nw">(<a href="xc-integral.html">section 3</a>)</span></div>
+      <div class="box once"><b>Prepared once</b>a first guess of the density matrix <b class="m">P</b></div>
+      <div class="loop">
+        <div class="looplab">The cycle, repeated until density and energy no longer change (<a href="example.html">section 5</a>)</div>
+        <div class="box hl"><span class="stepno">1</span>the density ρ and its gradient ∇ρ at the grid points, from <b class="m">P</b></div>
+        <div class="box hl"><span class="stepno">2</span>the functional: <i>e</i>, ∂<i>e</i>/∂ρ and ∂<i>e</i>/∂σ at every point <span class="nw">(<a href="xc-numbers.html">sections 7</a> and <a href="implement.html">8</a>)</span></div>
+        <div class="box hl"><span class="stepno">3</span>the matrices: <b class="m">V</b><sup>xc</sup> as a sum over the grid <span class="nw">(<a href="many-variables.html">section 4</a>)</span>, <b class="m">J</b> from <b class="m">P</b>; <b class="m">F</b> = <b class="m">h</b> + <b class="m">J</b> + <b class="m">V</b><sup>xc</sup></div>
+        <div class="box"><span class="stepno">4</span>the energy <i>E</i> = <i>T</i><sub>s</sub> + <i>V</i><sub>ne</sub> + <i>J</i> + <i>E</i><sub>xc</sub> + <i>V</i><sub>nn</sub>, with <i>E</i><sub>xc</sub> as a sum over the grid</div>
+        <div class="box"><span class="stepno">5</span>new orbitals from <b class="m">F</b>&thinsp;<b class="m">C</b> = <b class="m">S</b>&thinsp;<b class="m">C</b>&thinsp;<b class="m">ε</b>, and from them a new density matrix <b class="m">P</b></div>
+      </div>
+      <div class="box"><b>Afterwards</b>the forces on the nuclei; if the geometry is to be optimized, a new geometry and a new calculation <span class="nw">(<a href="h2.html">section 6</a>)</span></div>
+    </div>
+    <figcaption><b class="fignum"></b>A calculation with density functional theory. Blue frames mark what a Hartree–Fock calculation does not have; in step 3 this is the matrix <b>V</b><sup>xc</sup>. With a hybrid functional, step 3 also needs the exchange matrix <b>K</b> (section 7).</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

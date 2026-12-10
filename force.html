@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The force on the nuclei – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The energy of the hydrogen molecule depends on the positions of the nuclei only through their distance R. Moving or turning the molecule as a whole…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/force.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The force on the nuclei – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/force.html">
+<meta property="og:description" content="The energy of the hydrogen molecule depends on the positions of the nuclei only through their distance R. Moving or turning the molecule as a whole…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The force on the nuclei</h1>
+    <p>The energy of the hydrogen molecule depends on the positions of the nuclei only through their distance
+    <i>R</i>. Moving or turning the molecule as a whole changes nothing. One derivative therefore tells how the
+    energy responds when the nuclei are displaced: d<i>E</i>/d<i>R</i>, the slope of the curve
+    <i>E</i>(<i>R</i>).</p>
+    <p>The force follows from the slope as in mechanics. A system is pushed in the direction in which its energy
+    falls, and the force is the negative of the slope, −d<i>E</i>/d<i>R</i>. Three cases can be told apart
+    (scheme):</p>
+    <ul>
+      <li>Where the slope is negative, the energy falls when the bond is stretched. The nuclei are pushed
+      apart.</li>
+      <li>Where the slope is positive, the energy falls when the bond is shortened. The nuclei are pulled
+      together.</li>
+      <li>At the minimum the slope is zero, and no force acts. This distance is the bond length
+      <i>R</i><sub>e</sub>.</li>
+    </ul>
+    <p>The plot shows the slope as the tangent to the curve at a chosen distance.</p>
+    <p>Forces are given here in <i>E</i><sub>h</sub> per bohr, the atomic unit of force;
+    1&nbsp;<i>E</i><sub>h</sub>&nbsp;bohr<sup>−1</sup> is 82.4&nbsp;nN.</p>
+  </div>
+  <figure class="fig">
+    <div class="cards" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:20px">
+      <div class="card"><svg viewBox="0 0 160 50" style="max-width:170px" aria-hidden="true"><circle cx="64" cy="25" r="7" fill="#222"/><circle cx="96" cy="25" r="7" fill="#222"/><path d="M54 25H26" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/><path d="M106 25H134" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/></svg><b class="t">shorter than the bond length</b>d<i>E</i>/d<i>R</i> &lt; 0: pushed apart</div>
+      <div class="card"><svg viewBox="0 0 160 50" style="max-width:170px" aria-hidden="true"><circle cx="56" cy="25" r="7" fill="#222"/><circle cx="104" cy="25" r="7" fill="#222"/></svg><b class="t">at the bond length</b>d<i>E</i>/d<i>R</i> = 0: no force</div>
+      <div class="card"><svg viewBox="0 0 160 50" style="max-width:170px" aria-hidden="true"><circle cx="36" cy="25" r="7" fill="#222"/><circle cx="124" cy="25" r="7" fill="#222"/><path d="M46 25H72" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/><path d="M114 25H88" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/></svg><b class="t">longer than the bond length</b>d<i>E</i>/d<i>R</i> &gt; 0: pulled together</div>
+    </div>
+    <div class="controls"><div class="ctl wide"><label for="sF6">distance between the nuclei <i>R</i>: <span class="val" id="vF6"></span></label><input type="range" id="sF6" min="0.8" max="3.6" step="0.05" value="2"></div></div>
+    <div class="keys"><span class="key"><span class="sw thin"></span>energy <i>E</i>(<i>R</i>)</span><span class="key"><span class="sw black"></span>tangent at the chosen distance</span></div>
+    <div class="sub">energy <i>E</i> (<i>E</i><sub>h</sub>) against the distance <i>R</i> between the nuclei (bohr)</div>
+    <canvas class="plot low" id="cF6" role="img" aria-label="The energy of the hydrogen molecule against the distance between the nuclei with its tangent at the chosen distance"></canvas>
+    <div class="readout" id="rF6" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>Above: the force on the two nuclei in the three cases. Below: the energy of the hydrogen molecule (PBE, basis set 6-31G) with its tangent at the chosen distance; the slope of the tangent is d<i>E</i>/d<i>R</i>.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s6.js"></script>
+</body>
+</html>

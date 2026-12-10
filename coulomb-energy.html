@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The repulsion between the electrons: the Coulomb energy – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The repulsion between the electrons is harder to calculate than T and Vne, because it depends on where two electrons are at the same time. Hartree–Fock…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/coulomb-energy.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The repulsion between the electrons: the Coulomb energy – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/coulomb-energy.html">
+<meta property="og:description" content="The repulsion between the electrons is harder to calculate than T and Vne, because it depends on where two electrons are at the same time. Hartree–Fock…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The repulsion between the electrons: the Coulomb energy</h1>
+    <p>The repulsion between the electrons is harder to calculate than <i>T</i> and <i>V</i><sub>ne</sub>, because
+    it depends on where two electrons are at the same time. Hartree–Fock theory obtains it in two parts. The first
+    part treats the electrons as the cloud of charge with the density ρ.</p>
+    <p>A small volume d<b class="v">r</b> at the point <b class="v">r</b> contains the charge
+    ρ(<b class="v">r</b>)&thinsp;d<b class="v">r</b>, and a second small volume d<b class="v">r</b>′ at the point
+    <b class="v">r</b>′ contains the charge ρ(<b class="v">r</b>′)&thinsp;d<b class="v">r</b>′. Two charges repel
+    each other with an energy equal to their product divided by their distance. The sum over all pairs of volumes
+    is the <em>Coulomb energy</em>:</p>
+    <p class="eq"><i>J</i> = <span class="frac"><span>1</span><span>2</span></span> <span class="int">∫</span><span class="int">∫</span> <span class="frac"><span>ρ(<b class="v">r</b>) ρ(<b class="v">r</b>′)</span><span>|<b class="v">r</b> − <b class="v">r</b>′|</span></span> d<b class="v">r</b> d<b class="v">r</b>′.</p>
+    <p>The factor ½ is needed because the double integral counts every pair of volumes twice: once with the first
+    volume at <b class="v">r</b> and the second at <b class="v">r</b>′, and once the other way round.</p>
+    <p>Like <i>V</i><sub>ne</sub>, the Coulomb energy is calculated from the electron density alone. In the figure
+    the point <b class="v">r</b>′ follows the pointer, and the line below the picture gives what the two marked
+    volumes contribute.</p>
+  </div>
+  <figure class="fig">
+    <canvas class="cloud" id="cJ" role="img" aria-label="The electron density of a helium atom with two marked points"></canvas>
+    <div class="readout" id="rJ" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The electron density of a helium atom in a plane through the nucleus (Hartree–Fock calculation, basis set 6-31G), with two small volumes at the points <b class="v">r</b> and <b class="v">r</b>′. The Coulomb energy <i>J</i> adds up the repulsion between the charges in all such pairs of volumes.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/s1.js"></script>
+</body>
+</html>

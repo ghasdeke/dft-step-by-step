@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A calculation of your own – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="On this page the program of these pages can be run for a few small systems, with a choice of basis set, method and grid. Each change starts a new…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/calculation.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A calculation of your own – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/calculation.html">
+<meta property="og:description" content="On this page the program of these pages can be run for a few small systems, with a choice of basis set, method and grid. Each change starts a new…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>A calculation of your own</h1>
+    <p>On this page the program of these pages can be run for a few small systems, with a choice of basis set,
+    method and grid. Each change starts a new calculation.</p>
+    <p>The program is restricted to closed shells and to s-type basis functions. The basis sets STO-3G, 6-31G
+    and 6-311G are used without functions of higher angular momentum, which they do not contain for hydrogen and
+    helium in any case. The basis set called large consists of 12 (hydrogen), 14 (helium) or 18 (beryllium)
+    s functions and is close to the limit of what s functions can achieve.</p>
+    <p>Five things to try, each with what there is to see:</p>
+    <ul>
+      <li><b>The grid.</b> Reduce the number of radii for a helium atom. Summed over the grid, the density
+      then no longer gives exactly 2 electrons, and the energy changes as well: with 10 radii it is wrong in the
+      third decimal place. Both numbers are sums over the same points (section 3).</li>
+      <li><b>The basis set.</b> Compare the energy of the hydrogen molecule in the four basis sets. It falls with
+      every larger basis set: the orbitals are those of lowest energy, and a larger basis set gives them more
+      freedom (section 2).</li>
+      <li><b>The forces.</b> Find the bond length of HeH<sup>+</sup> by moving the distance until
+      d<i>E</i>/d<i>R</i> changes its sign. At this distance, close to 1.5&nbsp;bohr, the force on the nuclei is
+      zero (section 6).</li>
+      <li><b>The stretched bond.</b> Pull the hydrogen molecule apart to 10&nbsp;bohr with each method. Two
+      separate hydrogen atoms have the energy −1&nbsp;<i>E</i><sub>h</sub>. All four methods stay well above it,
+      Hartree–Fock by a quarter of a hartree; section 7 gives the reason.</li>
+      <li><b>Dispersion.</b> Two helium atoms attract one another only by dispersion; the accurate interaction
+      energy at 5.6&nbsp;bohr is −0.035&nbsp;millihartree. Calculate He<sub>2</sub> at this distance and a helium
+      atom, both with the large basis set, and take the difference
+      <i>E</i>(He<sub>2</sub>) − 2&thinsp;<i>E</i>(He). Hartree–Fock gives a repulsion, and the three functionals
+      give an attraction that is too strong, the LDA by a factor of four. None of the four methods contains
+      dispersion (section 7).</li>
+    </ul>
+  </div>
+  <figure class="fig">
+    <div class="controls">
+      <div class="ctl"><span class="lab">system</span><div class="seg" id="segCs"><button data-v="He">He</button><button data-v="Be">Be</button><button data-v="H2" class="on">H<sub>2</sub></button><button data-v="HeH">HeH<sup>+</sup></button><button data-v="He2">He<sub>2</sub></button></div></div>
+      <div class="ctl"><span class="lab">basis set</span><div class="seg" id="segCb"><button data-v="STO-3G">STO-3G</button><button data-v="6-31G" class="on">6-31G</button><button data-v="6-311G">6-311G</button><button data-v="large">large</button></div></div>
+      <div class="ctl"><span class="lab">method</span><div class="seg" id="segCm"><button data-v="HF">Hartree–Fock</button><button data-v="LDA">LDA</button><button data-v="PBE" class="on">PBE</button><button data-v="PBE0">PBE0</button></div></div>
+      <div class="ctl wide"><label for="sCR">distance between the nuclei: <span class="val" id="vCR"></span></label><input type="range" id="sCR" min="0.6" max="10" step="0.05" value="1.4"></div>
+      <div class="ctl wide"><label for="sCn">radii for each atom: <span class="val" id="vCn"></span></label><input type="range" id="sCn" min="5" max="120" step="5" value="60"></div>
+      <div class="ctl wide"><label for="sCa">directions for each radius: <span class="val" id="vCa"></span></label><input type="range" id="sCa" min="2" max="40" step="2" value="24"></div>
+    </div>
+    <div class="readout" id="rC" aria-live="polite"></div>
+    <div class="cols2 lead" style="margin-top:14px">
+      <div class="tablewrap"><table class="data" id="tCe"></table></div>
+      <div class="tablewrap"><table class="data" id="tCo"></table></div>
+    </div>
+    <div class="sub" style="margin-top:18px">the electron density along the axis (electrons per cubic bohr)</div>
+    <canvas class="plot half" id="cC" role="img" aria-label="The electron density of the chosen system along the axis through the nuclei"></canvas>
+    <figcaption>The result of the calculation: the terms of the energy, the orbital energies (the occupied orbitals and the two lowest unoccupied ones) and the density along the axis. The dashed lines mark the nuclei.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/calc.js"></script>
+</body>
+</html>

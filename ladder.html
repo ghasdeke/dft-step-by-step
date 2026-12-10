@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The ladder of functionals – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The ingredients of this section arrange the functionals in levels, which Perdew has compared to the rungs of a ladder. Each rung adds one ingredient to…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/ladder.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The ladder of functionals – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/ladder.html">
+<meta property="og:description" content="The ingredients of this section arrange the functionals in levels, which Perdew has compared to the rungs of a ladder. Each rung adds one ingredient to…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The ladder of functionals</h1>
+    <p>The ingredients of this section arrange the functionals in levels, which Perdew has compared to the rungs
+    of a ladder. Each rung adds one ingredient to those of the rung below (figure).</p>
+    <p>The first three rungs use quantities at the grid points only: ρ, then ∇ρ, then τ. A calculation costs
+    about the same on all three. The fourth rung adds exact exchange and with it the exchange matrix, which
+    makes the calculation more expensive. The fifth adds a correlation energy that is calculated from the
+    unoccupied orbitals as well, in the manner of second-order perturbation theory (MP2); these functionals are
+    called double hybrids, and they are the most expensive.</p>
+    <p>A dispersion correction is not a rung. It can be added on any of them.</p>
+    <p>On average the accuracy increases from rung to rung, and so does the cost. For a particular problem a
+    functional of a lower rung may do as well as one of a higher rung. The last page of this section gives
+    numbers.</p>
+  </div>
+  <figure class="fig">
+    <div class="ladder">
+      <div class="rung"><b>5&ensp;double hybrid</b><span>adds a correlation energy from the unoccupied orbitals<small>B2PLYP, PWPB95, revDSD-PBEP86</small></span></div>
+      <div class="rung"><b>4&ensp;hybrid</b><span>adds exact exchange from the occupied orbitals<small>B3LYP, PBE0, M06-2X, ωB97X-V, ωB97M-V</small></span></div>
+      <div class="rung"><b>3&ensp;meta-GGA</b><span>adds the kinetic energy density τ<small>TPSS, SCAN, r<sup>2</sup>SCAN, B97M-V</small></span></div>
+      <div class="rung"><b>2&ensp;GGA</b><span>adds the gradient of the density ∇ρ<small>PBE, BLYP, BP86, revPBE</small></span></div>
+      <div class="rung"><b>1&ensp;LDA</b><span>the density ρ<small>SVWN, PW92</small></span></div>
+    </div>
+    <figcaption><b class="fignum"></b>The five rungs of the ladder, with the lowest at the bottom: the ingredient that each rung adds, and examples of functionals. The hybrids and double hybrids are built on a GGA or a meta-GGA.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

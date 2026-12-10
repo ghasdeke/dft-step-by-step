@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questions that often come up: the theory – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="What do the theorems of Hohenberg and Kohn say? The first says that the electron density of the ground state determines everything else about the…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/questions.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Questions that often come up: the theory – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/questions.html">
+<meta property="og:description" content="What do the theorems of Hohenberg and Kohn say? The first says that the electron density of the ground state determines everything else about the…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Questions that often come up: the theory</h1>
+    <p><b>What do the theorems of Hohenberg and Kohn say?</b> The first says that the electron density of the
+    ground state determines everything else about the molecule, so that the energy can be written as a functional
+    of the density. The second says that this functional takes its lowest value for the true density. The two
+    theorems justify what section 1 assumed: that a term <i>E</i><sub>xc</sub>[ρ] exists with which the energy is
+    exact, and that the orbitals may be found by looking for the lowest energy. They do not say what the
+    functional is. The proofs are given in the textbooks in the list of sources.</p>
+    <p><b>Is density functional theory an <i>ab initio</i> method?</b> The exact theory contains no empirical
+    input. Every functional in use is an approximation, and many contain fitted parameters. Methods based on the
+    wavefunction can be improved step by step towards the exact result, for example in the series CCSD, CCSDT,
+    CCSDTQ and so on. The functionals do not form such a series, so that the accuracy of a functional has to be
+    established by tests.</p>
+    <p><b>What do the Kohn–Sham orbitals mean?</b> They are the orbitals of a fictitious system of electrons that
+    do not interact and have the same density as the molecule. In shape they resemble Hartree–Fock orbitals and
+    are used in the same way. Their energies differ: with the exact functional, the energy of the highest
+    occupied orbital would be minus the ionization energy, but with the common functionals it lies several
+    electronvolts too high (sections 5 and 7).</p>
+  </div>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

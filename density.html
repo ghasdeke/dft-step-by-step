@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The electron density – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Each of the two electrons in the orbital φi is distributed in space as |φi|2. The sum over all electrons is the electron density:">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/density.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The electron density – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/density.html">
+<meta property="og:description" content="Each of the two electrons in the orbital φi is distributed in space as |φi|2. The sum over all electrons is the electron density:">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The electron density</h1>
+    <p>Each of the two electrons in the orbital φ<sub><i>i</i></sub> is distributed in space as
+    |φ<sub><i>i</i></sub>|<sup>2</sup>. The sum over all electrons is the <em>electron density</em>:</p>
+    <p class="eq">ρ(<b class="v">r</b>) = 2 <span class="sum"><span>∑</span><span><i>i</i></span></span> |φ<sub><i>i</i></sub>(<b class="v">r</b>)|<sup>2</sup>,
+    <span class="eqnote">summed over the occupied orbitals.</span></p>
+    <p>ρ(<b class="v">r</b>) is the number of electrons per volume at the point <b class="v">r</b>: a small volume
+    d<b class="v">r</b> there contains ρ(<b class="v">r</b>)&thinsp;d<b class="v">r</b> electrons. Integrated over
+    all space, ρ gives the number of electrons <i>N</i>. However many electrons a molecule has, its density is a
+    function of the three coordinates of a single point.</p>
+    <p>Since every electron carries one unit of negative charge, ρ also describes the electrons as a cloud of
+    charge, which is dense where ρ is large. The following pages use this picture.</p>
+    <p>The figure shows the density of the hydrogen molecule, ρ = 2|φ|<sup>2</sup> with the orbital φ of the
+    previous page. Moving the pointer over the picture gives the density at that point.</p>
+  </div>
+  <figure class="fig">
+    <canvas class="cloud wide" id="cRho" style="width:calc(100% - 98px);margin-left:78px" role="img" aria-label="The electron density of the hydrogen molecule in a plane through the nuclei"></canvas>
+    <canvas class="plot half" id="cRhoLine" style="margin-top:14px" role="img" aria-label="The electron density of the hydrogen molecule along the axis through the nuclei"></canvas>
+    <div class="readout" id="rRho" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The electron density of the hydrogen molecule (functional PBE, basis set 6-31G, distance 1.4&nbsp;bohr). Above: in a plane through the nuclei (black dots), with contour lines at 0.3, 0.1, 0.03 and 0.01 electrons per cubic bohr. Below: along the axis through the nuclei, on the same horizontal scale.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/s1.js"></script>
+</body>
+</html>

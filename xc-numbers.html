@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the functional has to achieve – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="In sections 2 to 6 the functional was a formula that the program evaluates at the grid points. This section is about the formulas themselves: which…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/xc-numbers.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What the functional has to achieve – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/xc-numbers.html">
+<meta property="og:description" content="In sections 2 to 6 the functional was a formula that the program evaluates at the grid points. This section is about the formulas themselves: which…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>What the functional has to achieve</h1>
+    <p>In sections 2 to 6 the functional was a formula that the program evaluates at the grid points. This section
+    is about the formulas themselves: which quantities they use, how they are constructed, and where they succeed
+    and where they fail.</p>
+    <p>The figure shows how demanding the task is. The exchange energy <i>E</i><sub>x</sub> is a sizeable part of
+    the total energy of an atom, about a third in helium and about a tenth in neon. The correlation energy
+    <i>E</i><sub>c</sub> is smaller than the exchange energy by a factor of 25 to 30.</p>
+    <p>The energies of chemistry are much smaller than either. A covalent bond is worth 0.1 to
+    0.2&nbsp;<i>E</i><sub>h</sub>, a hydrogen bond less than 0.01&nbsp;<i>E</i><sub>h</sub>. Reaction energies are
+    wanted to within about 4&nbsp;kJ&nbsp;mol<sup>−1</sup> (1&nbsp;kcal&nbsp;mol<sup>−1</sup>), which is
+    0.0016&nbsp;<i>E</i><sub>h</sub>.</p>
+    <p>For a neon atom this is one part in 7600 of the exchange energy. No approximate functional gives absolute
+    energies with this accuracy. Chemistry, however, asks for differences: between a molecule and its atoms, or
+    between the products and the reactants of a reaction. An error that is the same on both sides drops out of
+    the difference. How much of the error drops out cannot be read from the formulas; it has to be measured
+    against accurate reference values. The last pages of this section report such measurements.</p>
+    <p class="source">Total and correlation energies of beryllium and neon: S. J. Chakravorty <i>et al.</i>,
+    <i>Phys. Rev. A</i>, 1993, <b>47</b>, 3649–3670. Helium: the exact energy, −2.9037&nbsp;<i>E</i><sub>h</sub>,
+    and its difference from the Hartree–Fock energy, −2.8617&nbsp;<i>E</i><sub>h</sub>. The exchange energies are
+    those of Hartree–Fock theory (neon: A. D. Becke, <i>Phys. Rev. A</i>, 1988, <b>38</b>, 3098–3100).</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl"><span class="lab">atom</span><div class="seg" id="segN7"><button data-v="He">He</button><button data-v="Be">Be</button><button data-v="Ne" class="on">Ne</button></div></div></div>
+    <canvas class="plot" id="cN7" style="aspect-ratio:auto;height:330px" role="img" aria-label="Magnitudes of the total, exchange and correlation energy of an atom compared with typical chemical energies on a logarithmic scale"></canvas>
+    <div class="readout" id="rN7" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>Magnitudes of energies on a logarithmic scale. Blue dots: the total energy <i>E</i>, the exchange energy <i>E</i><sub>x</sub> and the correlation energy <i>E</i><sub>c</sub> of the chosen atom; all three are negative (accurate values from the literature). Grey: energies that matter in chemistry.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s7.js"></script>
+</body>
+</html>

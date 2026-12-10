@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-test: functionals learned from data – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="(a) How many parameters has a network with one input and three steps, and how many has a network with two inputs and three steps? (b) Which derivatives of…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/self-test-learned.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Self-test: functionals learned from data – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/self-test-learned.html">
+<meta property="og:description" content="(a) How many parameters has a network with one input and three steps, and how many has a network with two inputs and three steps? (b) Which derivatives of…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Self-test: functionals learned from data</h1>
+    <div class="selftest">
+      <p>(a) How many parameters has a network with one input and three steps, and how many has a network with
+      two inputs and three steps? (b) Which derivatives of a network functional are needed during the training
+      only, and which in every calculation? (c) To which rung of the ladder of section 7 do the ingredients of
+      Skala belong, and why is Skala nevertheless not a meta-GGA? (d) Why is a neural network that reproduces
+      the energies of its training molecules for given densities not yet a usable functional?</p>
+      <details><summary>Show the answer</summary>
+      <p>(a) One input: three weights <i>w</i>, three constants <i>b</i>, three weights <i>v</i> and the
+      constant <i>c</i>, 10 parameters. Two inputs: each step has two weights <i>w</i>, so that there are
+      6 + 3 + 3 + 1 = 13 parameters. (b) During the training only: the derivatives of the deviation <i>D</i> with
+      respect to the parameters. In every calculation: the derivatives of <i>e</i> with respect to the inputs,
+      such as ∂<i>e</i>/∂ρ and ∂<i>e</i>/∂σ, which enter <b>V</b><sup>xc</sup>. (c) To the third rung: ρ, ∇ρ
+      and τ. In a meta-GGA the energy per volume at a point depends on the ingredients at this point alone. In
+      Skala it also depends on the surroundings, because the network passes information between the grid
+      points by way of the atoms. (d) In a calculation the functional determines the density through its
+      derivatives. If these are poor, the cycles lead to a poor density, or do not converge, and the energy for
+      this density may be far from the reference. The functional must also behave sensibly for molecules that
+      were not among the training data.</p></details>
+    </div>
+  </div>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

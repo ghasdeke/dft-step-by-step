@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-test: implementing a functional – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="(a) For the LDA exchange, e = −Cxρ4/3, write down the numbers that the routine of a GGA returns. (b) At a grid point the gradient of the density is zero.…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/self-test-implement.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Self-test: implementing a functional – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/self-test-implement.html">
+<meta property="og:description" content="(a) For the LDA exchange, e = −Cxρ4/3, write down the numbers that the routine of a GGA returns. (b) At a grid point the gradient of the density is zero.…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Self-test: implementing a functional</h1>
+    <div class="selftest">
+      <p>(a) For the LDA exchange, <i>e</i> = −<i>C</i><sub>x</sub>ρ<sup>4/3</sup>, write down the numbers that the
+      routine of a GGA returns. (b) At a grid point the gradient of the density is zero. What do the five lines
+      of the routine for the exchange of PBE give there? (c) You have written the routine for a new GGA with
+      <i>e</i>, ∂<i>e</i>/∂ρ and ∂<i>e</i>/∂σ. Which of the following can a program now do with it: a geometry
+      optimization, a polarizability, a UV/Vis spectrum with time-dependent DFT? (d) Carry out automatic
+      differentiation for <i>y</i> = 1/(1 + <i>x</i><sup>2</sup>) at <i>x</i> = 2.</p>
+      <details><summary>Show the answer</summary>
+      <p>(a) <i>e</i> = −<i>C</i><sub>x</sub>ρ<sup>4/3</sup>, ∂<i>e</i>/∂ρ = −(4/3)<i>C</i><sub>x</sub>ρ<sup>1/3</sup>
+      and ∂<i>e</i>/∂σ = 0, since <i>e</i> does not contain σ. (b) Line 1: <i>s</i><sup>2</sup> = 0. Line 2:
+      <i>F</i><sub>x</sub> = 1 and <i>F</i>′<sub>x</sub> = μ. Line 3: <i>e</i> = <i>e</i><sub>x</sub><sup>LDA</sup>.
+      Line 4: ∂<i>e</i>/∂ρ = (4/3) <i>e</i>/ρ, the second term being zero. Line 5:
+      ∂<i>e</i>/∂σ = μ <i>e</i><sub>x</sub><sup>LDA</sup>/(4<i>k</i><sub>F</sub><sup>2</sup>ρ<sup>2</sup>), which is
+      not zero. (c) The geometry optimization: energy, cycles and forces need the first derivatives only. The
+      polarizability and the excitation energies describe the response of the density and need the second
+      derivatives of <i>e</i>, which the routine does not yet provide. (d) Three operations, each with its value
+      and its derivative with respect to <i>x</i>. <i>a</i> = <i>x</i><sup>2</sup> = 4 with <i>a</i>′ = 2<i>x</i> = 4.
+      <i>b</i> = 1 + <i>a</i> = 5 with <i>b</i>′ = <i>a</i>′ = 4. <i>y</i> = 1/<i>b</i> = 0.2 with
+      <i>y</i>′ = −<i>b</i>′/<i>b</i><sup>2</sup> = −0.16. The formula d<i>y</i>/d<i>x</i> = −2<i>x</i>/(1 + <i>x</i><sup>2</sup>)<sup>2</sup>
+      gives the same number.</p></details>
+    </div>
+  </div>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

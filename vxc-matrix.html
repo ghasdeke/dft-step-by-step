@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The exchange–correlation matrix – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="For the helium atom with its two basis functions, each of these matrices has two rows and two columns (figure). The buttons switch between a Hartree–Fock…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/vxc-matrix.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The exchange–correlation matrix – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/vxc-matrix.html">
+<meta property="og:description" content="For the helium atom with its two basis functions, each of these matrices has two rows and two columns (figure). The buttons switch between a Hartree–Fock…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The exchange–correlation matrix</h1>
+    <p>For the helium atom with its two basis functions, each of these matrices has two rows and two columns
+    (figure). The buttons switch between a Hartree–Fock calculation and DFT calculations with two functionals.
+    <b>h</b> is the same in all three, and the third matrix is the one that is exchanged.</p>
+    <p>The elements of <b>V</b><sup>xc</sup> are integrals over pairs of basis functions:</p>
+    <p class="eq"><i>V</i><sub>μν</sub><sup>xc</sup> = <span class="int">∫</span> χ<sub>μ</sub>(<b class="v">r</b>) <i>v</i><sub>xc</sub>(<b class="v">r</b>) χ<sub>ν</sub>(<b class="v">r</b>) d<b class="v">r</b>.</p>
+    <p>The function <i>v</i><sub>xc</sub>(<b class="v">r</b>) is the <em>exchange–correlation potential</em>. It
+    states how strongly <i>E</i><sub>xc</sub> changes when the density at the point <b class="v">r</b> changes, and
+    it is obtained from the functional by a derivative. Section 4 introduces this derivative step by step.</p>
+    <p><b>J</b> and <b>V</b><sup>xc</sup> are calculated from the density, and the density from the orbitals that
+    the equation is to give. The equation is therefore solved repeatedly, each time with the matrices of the latest
+    orbitals, until the orbitals no longer change. This is the self-consistent field procedure of Hartree–Fock
+    theory.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl"><span class="lab">method</span><div class="seg" id="segM"><button data-v="HF">Hartree–Fock</button><button data-v="LDA" class="on">DFT, LDA</button><button data-v="PBE">DFT, PBE</button></div></div></div>
+    <div id="mKS"></div>
+    <div class="readout" id="rM" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The matrices <b>h</b>, <b>J</b>, <b>V</b><sup>xc</sup> (in Hartree–Fock theory −½&thinsp;<b>K</b>) and their sum <b>F</b> for a helium atom with two basis functions (basis set 6-31G), in hartree, at the end of the calculation.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/s1.js"></script>
+</body>
+</html>

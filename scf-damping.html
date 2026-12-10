@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Damping the overshoot – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="An overshoot that shrinks from cycle to cycle, as on the last page, only costs cycles. In larger molecules the overshoot can also grow, and the…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/scf-damping.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Damping the overshoot – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/scf-damping.html">
+<meta property="og:description" content="An overshoot that shrinks from cycle to cycle, as on the last page, only costs cycles. In larger molecules the overshoot can also grow, and the…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Damping the overshoot</h1>
+    <p>An overshoot that shrinks from cycle to cycle, as on the last page, only costs cycles. In larger molecules
+    the overshoot can also grow, and the calculation then never converges. The simplest remedy is not to take
+    the new density matrix as it is, but to mix it with the old one:</p>
+    <p class="eq"><b>P</b> (for the next cycle) = (1 − <i>a</i>) <b>P</b><sub>new</sub> + <i>a</i> <b>P</b><sub>old</sub>.</p>
+    <p>Here <b>P</b><sub>new</sub> is the matrix that step 5 delivers, <b>P</b><sub>old</sub> the one with which
+    the cycle began, and <i>a</i> the share of the old matrix in the mixture. With <i>a</i> = 0 the cycles are
+    those of the last page. A share <i>a</i> &gt; 0 pulls every step back towards the old matrix, that is, against
+    the direction of the overshoot.</p>
+    <p>The figure shows the effect for the helium atom. With a share of 10 per cent the overshoot is smaller, and
+    the calculation needs 12 cycles instead of 17. With 25 per cent the values no longer alternate around the
+    final value, but the calculation again needs 17 cycles, and with larger shares it needs more and more.</p>
+    <p>The reason is that every mixed matrix still contains the share <i>a</i> of its predecessor, the share
+    <i>a</i><sup>2</sup> of the matrix before that, and so on. With a large share the early, poor matrices are
+    given up only slowly.</p>
+    <p>The share has to be chosen for each case. Programs make this choice automatically, with more refined
+    versions of the same idea (page “What programs for larger molecules add”).</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sMix">share <i>a</i> of the old density matrix in the mixture: <span class="val" id="vMix"></span></label><input type="range" id="sMix" min="0" max="0.8" step="0.05" value="0.1"></div></div>
+    <div class="keys"><span class="key"><span class="sw grey"></span>without mixing</span><span class="key"><span class="sw thin"></span>with the chosen share</span><span class="key"><span class="sw dash"></span>final value</span></div>
+    <div class="sub">the element <i>P</i><sub>22</sub> at the start of the cycle against the number of the cycle (first 12 cycles)</div>
+    <canvas class="plot low" id="cM5" role="img" aria-label="The element P22 against the number of the cycle with and without mixing"></canvas>
+    <div class="readout" id="rM5" aria-live="polite"></div>
+    <div class="tablewrap" style="margin-top:12px"><table class="data" id="tM5"></table></div>
+    <figcaption><b class="fignum"></b>The calculation on the helium atom (LDA, 6-31G) with mixing of the density matrix. The mixing begins after the first cycle. The table gives the number of cycles until no element of the density matrix changes by more than 10<sup>−7</sup> and the energy by less than 10<sup>−10</sup>&nbsp;<i>E</i><sub>h</sub>.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s5.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A network with several inputs – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="A functional has several ingredients. When a network has several inputs x1, x2, …, each step receives a weighted sum of all of them:">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/network-inputs.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A network with several inputs – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/network-inputs.html">
+<meta property="og:description" content="A functional has several ingredients. When a network has several inputs x1, x2, …, each step receives a weighted sum of all of them:">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>A network with several inputs</h1>
+    <p>A functional has several ingredients. When a network has several inputs <i>x</i><sub>1</sub>,
+    <i>x</i><sub>2</sub>, …, each step receives a weighted sum of all of them:</p>
+    <p class="eq"><i>h</i><sub><i>j</i></sub> = <i>g</i>(<i>w</i><sub><i>j</i>1</sub><i>x</i><sub>1</sub> + <i>w</i><sub><i>j</i>2</sub><i>x</i><sub>2</sub> + … + <i>b</i><sub><i>j</i></sub>),</p>
+    <p class="eq"><i>y</i> = <i>c</i> + <i>v</i><sub>1</sub><i>h</i><sub>1</sub> + <i>v</i><sub>2</sub><i>h</i><sub>2</sub> + …</p>
+    <p>The scheme shows a network with three inputs and four steps. Every line stands for one of the numbers
+    <i>w</i> or <i>v</i>, which are called weights. Every step has its constant <i>b</i> in addition, and the
+    output has the constant <i>c</i>. This network has 21 parameters.</p>
+    <p>Larger networks repeat the construction. The numbers <i>h</i> are not added up at once but serve as the
+    inputs of a second set of steps, and so on; each set is called a layer. The number of parameters grows
+    quickly. A network with seven inputs and two layers of 100 steps each has 11,001 parameters.</p>
+    <p>In the power series of B97, the author chose the variable <i>u</i> and the form of the series for the
+    purpose, and the fit determined three coefficients. In a network nothing in the form refers to the problem.
+    What the function looks like is decided by the parameters alone, and so by the data.</p>
+  </div>
+  <figure class="fig">
+    <svg class="pic" viewBox="0 0 440 236" style="display:block;width:100%;max-width:500px;height:auto;margin:0 auto 12px" role="img" aria-label="A neural network with three inputs, four steps and one output; every input is joined to every step by a line, and every step to the output">
+      <g stroke="#9aa3ae" stroke-width="1.2">
+        <path d="M90 58L220 33M90 58L220 83M90 58L220 133M90 58L220 183M90 108L220 33M90 108L220 83M90 108L220 133M90 108L220 183M90 158L220 33M90 158L220 83M90 158L220 133M90 158L220 183"/>
+        <path d="M220 33L350 108M220 83L350 108M220 133L350 108M220 183L350 108"/>
+      </g>
+      <g fill="#fff" stroke="#1244b8" stroke-width="2">
+        <circle cx="90" cy="58" r="15"/><circle cx="90" cy="108" r="15"/><circle cx="90" cy="158" r="15"/>
+        <circle cx="220" cy="33" r="15"/><circle cx="220" cy="83" r="15"/><circle cx="220" cy="133" r="15"/><circle cx="220" cy="183" r="15"/>
+        <circle cx="350" cy="108" r="15"/>
+      </g>
+      <g style="font-size:15px;font-style:italic">
+        <text x="89" y="63">x<tspan dy="4" style="font-size:10.5px;font-style:normal">1</tspan></text>
+        <text x="89" y="113">x<tspan dy="4" style="font-size:10.5px;font-style:normal">2</tspan></text>
+        <text x="89" y="163">x<tspan dy="4" style="font-size:10.5px;font-style:normal">3</tspan></text>
+        <text x="219" y="38">h<tspan dy="4" style="font-size:10.5px;font-style:normal">1</tspan></text>
+        <text x="219" y="88">h<tspan dy="4" style="font-size:10.5px;font-style:normal">2</tspan></text>
+        <text x="219" y="138">h<tspan dy="4" style="font-size:10.5px;font-style:normal">3</tspan></text>
+        <text x="219" y="188">h<tspan dy="4" style="font-size:10.5px;font-style:normal">4</tspan></text>
+        <text x="350" y="113">y</text>
+      </g>
+      <g style="font-size:14px">
+        <text x="90" y="228">3 inputs</text><text x="220" y="228">4 steps</text><text x="350" y="228">1 output</text>
+        <text x="150" y="16">12 weights <tspan style="font-style:italic">w</tspan></text><text x="296" y="48">4 weights <tspan style="font-style:italic">v</tspan></text>
+      </g>
+    </svg>
+    <div class="cards" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+      <div class="card"><span class="num">12</span>weights <i>w</i>: lines from the inputs to the steps</div>
+      <div class="card"><span class="num">4</span>constants <i>b</i>: one in each step</div>
+      <div class="card"><span class="num">4</span>weights <i>v</i>: lines from the steps to the output</div>
+      <div class="card"><span class="num">1</span>constant <i>c</i>: at the output</div>
+    </div>
+    <figcaption><b class="fignum"></b>A network with three inputs and four steps, and the count of its parameters: 12 + 4 + 4 + 1 = 21. For the network with two layers in the text the count is 7 × 100 + 100 for the first layer, 100 × 100 + 100 for the second, and 100 + 1 for the output.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

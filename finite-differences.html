@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why the derivatives are not taken from differences – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="If differences of two values of e are good enough for the test, the program could obtain all derivatives in this way and do without formulas. There are…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/finite-differences.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why the derivatives are not taken from differences – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/finite-differences.html">
+<meta property="og:description" content="If differences of two values of e are good enough for the test, the program could obtain all derivatives in this way and do without formulas. There are…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Why the derivatives are not taken from differences</h1>
+    <p>If differences of two values of <i>e</i> are good enough for the test, the program could obtain all
+    derivatives in this way and do without formulas. There are three reasons why it does not.</p>
+    <p><em>The accuracy is limited.</em> The computer stores a number with about 16 significant digits. With a
+    large step <i>h</i> the difference divided by 2<i>h</i> is not yet the derivative. With a small step the two
+    values of <i>e</i> agree in most of their digits, and their difference retains only the few digits in which
+    they differ. Between the two there is a best step (figure). It gives 11 digits in this example, but it is
+    different for every density and is not known beforehand.</p>
+    <p><em>Higher derivatives lose more.</em> A second derivative from three values of <i>e</i> is right to
+    7 digits at best (red curve).</p>
+    <p><em>The cost.</em> Each derivative takes two further calls of the routine at every grid point, where a
+    formula needs a few more operations.</p>
+    <p>For a test, a few digits are enough. In the calculation itself, the derivatives come from formulas or from
+    automatic differentiation.</p>
+  </div>
+  <figure class="fig">
+    <div class="keys"><span class="key"><span class="sw blue"></span>∂<i>e</i>/∂ρ from two values of <i>e</i></span><span class="key"><span class="sw red"></span>∂<sup>2</sup><i>e</i>/∂ρ<sup>2</sup> from three values of <i>e</i></span></div>
+    <canvas class="plot low" id="cD8" role="img" aria-label="Relative errors of a first and of a second derivative obtained from differences of energies, against the size of the step, on logarithmic scales"></canvas>
+    <div class="readout" id="rD8" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The relative error of derivatives obtained from differences, against the step <i>h</i> divided by ρ, for the exchange functional of PBE at ρ = 0.3 and <i>s</i> = 1. First derivative: [<i>e</i>(ρ + <i>h</i>) − <i>e</i>(ρ − <i>h</i>)]/2<i>h</i>. Second derivative: [<i>e</i>(ρ + <i>h</i>) − 2<i>e</i>(ρ) + <i>e</i>(ρ − <i>h</i>)]/<i>h</i><sup>2</sup>. The errors are measured against the derivatives from formulas. Both scales are logarithmic. With steps below 10<sup>−8</sup>ρ the error of the second derivative reaches 100 per cent and more; these points are not drawn.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s8.js"></script>
+</body>
+</html>

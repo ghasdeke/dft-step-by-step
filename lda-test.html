@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A test of the LDA: the exchange energy of an atom – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="For the exchange energy the LDA can be tested point by point, because the exact value is known: it is the Ex of Hartree–Fock theory.">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/lda-test.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A test of the LDA: the exchange energy of an atom – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/lda-test.html">
+<meta property="og:description" content="For the exchange energy the LDA can be tested point by point, because the exact value is known: it is the Ex of Hartree–Fock theory.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>A test of the LDA: the exchange energy of an atom</h1>
+    <p>For the exchange energy the LDA can be tested point by point, because the exact value is known: it is the
+    <i>E</i><sub>x</sub> of Hartree–Fock theory.</p>
+    <p>For the helium atom this energy can be written as an integral over space in two steps. Section 1 gave
+    <i>E</i><sub>x</sub> = −(<i>J</i><sub>↑↑</sub> + <i>J</i><sub>↓↓</sub>); as the two electrons have the same
+    density, each of the four contributions to <i>J</i> is a quarter of <i>J</i>, and <i>E</i><sub>x</sub> =
+    −½<i>J</i>. The Coulomb energy in turn is <i>J</i> = ½&thinsp;∫&thinsp;ρ&thinsp;<i>v</i><sub>H</sub>&thinsp;d<b class="v">r</b>,
+    which is the formula for <i>J</i> of section 1 with its inner integral written as the Hartree potential
+    <i>v</i><sub>H</sub> of section 2. Together:</p>
+    <p class="eq"><i>E</i><sub>x</sub> = <span class="int">∫</span> <i>e</i><sub>x</sub>(<b class="v">r</b>) d<b class="v">r</b>,
+    <span class="eqnote"><i>e</i><sub>x</sub> = −¼&thinsp;ρ&thinsp;<i>v</i><sub>H</sub>.</span></p>
+    <p>The LDA has −<i>C</i><sub>x</sub>ρ<sup>4/3</sup> in the place of this <i>e</i><sub>x</sub>. The upper plot
+    compares the two as energies per electron, ε<sub>x</sub> = <i>e</i><sub>x</sub>/ρ: this is −¼<i>v</i><sub>H</sub>
+    for the exact exchange and −<i>C</i><sub>x</sub>ρ<sup>1/3</sup> for the LDA. Close to the nucleus the LDA value
+    is too negative. From about 0.35 bohr outwards it is not negative enough, and in relation to the exact value
+    the deviation grows steadily with the distance. The two formulas show why. Far from the nucleus
+    <i>v</i><sub>H</sub> becomes 2/<i>r</i>, the potential of two electrons seen from a distance, so that the
+    exact ε<sub>x</sub> falls off as −1/(2<i>r</i>). The LDA value falls off with ρ<sup>1/3</sup>, which is much
+    faster.</p>
+    <p>For the energy, <i>e</i><sub>x</sub> counts with the volume 4π<i>r</i><sup>2</sup>&thinsp;d<i>r</i> of the
+    shell at the distance <i>r</i> (lower plot). Far out there are few electrons, and the large relative deviation
+    contributes little. Most of the missing energy comes from the region between 0.4 and 1.5 bohr, where most of
+    the electrons are.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl"><span class="lab">atom</span><div class="seg" id="segT7"><button data-v="He" class="on">He</button><button data-v="Be">Be</button></div></div></div>
+    <div class="keys"><span class="key"><span class="sw black"></span>exact exchange</span><span class="key"><span class="sw thin"></span>LDA</span></div>
+    <div class="sub">exchange energy per electron, ε<sub>x</sub>(<i>r</i>) = <i>e</i><sub>x</sub>/ρ (<i>E</i><sub>h</sub>)</div>
+    <canvas class="plot half" id="cT7a" role="img" aria-label="The exchange energy per electron against the distance from the nucleus: exact and in the local density approximation"></canvas>
+    <div class="sub">what is integrated: 4π<i>r</i><sup>2</sup><i>e</i><sub>x</sub>(<i>r</i>) (<i>E</i><sub>h</sub> per bohr); the area is <i>E</i><sub>x</sub></div>
+    <canvas class="plot half" id="cT7" role="img" aria-label="The integrand of the exchange energy against the distance from the nucleus: exact and in the local density approximation"></canvas>
+    <div class="readout" id="rT7" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The exchange energy of an atom, exact and in the LDA, for the same density (Hartree–Fock calculation, large basis set of s functions). For helium the exact curves are −¼<i>v</i><sub>H</sub> and −¼ρ<i>v</i><sub>H</sub>. For beryllium, which has two occupied orbitals, <i>e</i><sub>x</sub> follows from the formula for <i>E</i><sub>x</sub> of section 1 in the same manner. Only the integral of the exact <i>e</i><sub>x</sub> is defined uniquely; the form shown is the usual one.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s7.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is prepared once – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Three kinds of quantities do not depend on the orbitals. They are calculated before the first cycle and stored.">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/prepared-once.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What is prepared once – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/prepared-once.html">
+<meta property="og:description" content="Three kinds of quantities do not depend on the orbitals. They are calculated before the first cycle and stored.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>What is prepared once</h1>
+    <p>Three kinds of quantities do not depend on the orbitals. They are calculated before the first cycle and
+    stored.</p>
+    <p><em>The integrals over the basis functions</em> (section 2). These are the overlap matrix <b>S</b>, the
+    matrix <b>h</b> = <b>T</b> + <b>V</b><sup>ne</sup> of the kinetic energy and the attraction to the nucleus, and
+    the two-electron integrals (μν|κλ). With two basis functions the matrices have two rows and two columns, and
+    there are six different two-electron integrals.</p>
+    <p><em>The grid</em> (section 3): the positions <b class="v">r</b><sub><i>g</i></sub> of the 60 points and
+    their weights <i>w</i><sub><i>g</i></sub>.</p>
+    <p><em>The values of the basis functions at the grid points</em>,
+    χ<sub>μ</sub>(<b class="v">r</b><sub><i>g</i></sub>). They form a table with one row for each grid point and
+    one column for each basis function.</p>
+    <p>This table connects the two kinds of quantities with which the calculation works: matrices, whose elements
+    belong to pairs of basis functions, and lists of numbers at the grid points. In step 1 the table turns the
+    density matrix into the density at the grid points. In step 3 it turns numbers at the grid points back into a
+    matrix.</p>
+    <p>One more thing is needed before the first cycle, a first density matrix. The next page deals with it.</p>
+  </div>
+  <figure class="fig">
+    <div class="mxrow" id="mEx"></div>
+    <div class="note" id="nEx"></div>
+    <div class="controls" style="margin-top:18px"><div class="ctl"><span class="lab">grid points shown</span><div class="seg" id="segEx"><button data-v="9" class="on">nine of them</button><button data-v="60">all 60</button></div></div></div>
+    <div class="tablewrap"><table class="data" id="tEx"></table></div>
+    <figcaption><b class="fignum"></b>What is stored before the first cycle of the calculation on the helium atom: the matrices <b>S</b> and <b>h</b>, the six different two-electron integrals, and for each of the 60 grid points its distance <i>r</i><sub><i>g</i></sub> from the nucleus, its weight <i>w</i><sub><i>g</i></sub> and the values of the two basis functions. All quantities in atomic units.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s5.js"></script>
+</body>
+</html>

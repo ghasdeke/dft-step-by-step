@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the gradient of the energy is needed for – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The gradient of the energy has three main uses (scheme).">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/gradient-uses.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What the gradient of the energy is needed for – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/gradient-uses.html">
+<meta property="og:description" content="The gradient of the energy has three main uses (scheme).">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>What the gradient of the energy is needed for</h1>
+    <p>The gradient of the energy has three main uses (scheme).</p>
+    <p>A <em>geometry optimization</em> follows the forces to a minimum of the energy, where all components of
+    the gradient are zero. The next page shows how.</p>
+    <p><em>Vibrational frequencies</em> follow from the second derivatives of the energy, the force constants.
+    They tell how the forces change when the nuclei are displaced, and they can be obtained from gradients at
+    slightly different geometries. For the hydrogen molecule this was the slope of d<i>E</i>/d<i>R</i> at the
+    bond length.</p>
+    <p>In <em>molecular dynamics</em> the forces move the nuclei step by step in time, according to Newton's
+    equations. Every step in time needs a gradient.</p>
+    <p>All three uses need the gradient many times. How a program calculates it at little cost is the subject of
+    the last pages of this section.</p>
+  </div>
+  <figure class="fig">
+    <div class="cards" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+      <div class="card"><svg viewBox="0 0 120 64" aria-hidden="true"><path d="M16 8Q60 100 104 8" fill="none" stroke="#1244b8" stroke-width="2"/><circle cx="37" cy="29" r="5.5" fill="#222"/><path d="M45 39Q51 47 58 49" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/></svg><b class="t">geometry optimization</b>following the forces to the minimum of the energy</div>
+      <div class="card"><svg viewBox="0 0 120 64" aria-hidden="true"><path d="M33 32L37 23L45 41L53 23L61 41L69 23L77 41L83 23L87 32" fill="none" stroke="#444" stroke-width="1.6" stroke-linejoin="round"/><circle cx="26" cy="32" r="8" fill="#222"/><circle cx="94" cy="32" r="8" fill="#222"/></svg><b class="t">vibrational frequencies</b>from the second derivatives of the energy</div>
+      <div class="card"><svg viewBox="0 0 120 64" aria-hidden="true"><path d="M28 44L60 26L92 44" fill="none" stroke="#999" stroke-width="2"/><circle cx="28" cy="44" r="6.5" fill="#222"/><circle cx="60" cy="26" r="6.5" fill="#222"/><circle cx="92" cy="44" r="6.5" fill="#222"/><path d="M22 38L11 27" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/><path d="M64 19L72 7" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/><path d="M99 47L112 53" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/></svg><b class="t">molecular dynamics</b>moving the nuclei according to the forces</div>
+    </div>
+    <figcaption><b class="fignum"></b>Three uses of the gradient of the energy.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

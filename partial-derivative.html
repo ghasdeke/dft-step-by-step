@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The derivative with respect to the density at one point – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="If the density is changed at the point k alone, only one term of the sum changes, the term wke(ρk). The partial derivative of the energy with respect to…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/partial-derivative.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The derivative with respect to the density at one point – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/partial-derivative.html">
+<meta property="og:description" content="If the density is changed at the point k alone, only one term of the sum changes, the term wke(ρk). The partial derivative of the energy with respect to…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The derivative with respect to the density at one point</h1>
+    <p>If the density is changed at the point <i>k</i> alone, only one term of the sum changes, the term
+    <i>w</i><sub><i>k</i></sub><i>e</i>(ρ<sub><i>k</i></sub>). The partial derivative of the energy with respect to
+    ρ<sub><i>k</i></sub> is therefore</p>
+    <p class="eq"><span class="frac"><span>∂<i>E</i><sub>x</sub></span><span>∂ρ<sub><i>k</i></sub></span></span> = <i>w</i><sub><i>k</i></sub> <i>e</i>′(ρ<sub><i>k</i></sub>),
+    <span class="eqnote"><i>e</i>′(ρ) = <span class="frac"><span>d<i>e</i></span><span>dρ</span></span> = −<span class="frac"><span>4</span><span>3</span></span><i>C</i><sub>x</sub>ρ<sup>1/3</sup>.</span></p>
+    <p>It has two factors. The factor <i>e</i>′(ρ<sub><i>k</i></sub>) belongs to the functional: it is the slope
+    of the function <i>e</i>(ρ) at the density that the point has. The factor <i>w</i><sub><i>k</i></sub> is the
+    weight of the point and belongs to the grid.</p>
+    <p>As for every function, the derivative predicts the effect of a small change (figure). If several variables
+    change, their effects add up:</p>
+    <p class="eq">Δ<i>E</i><sub>x</sub> ≈ <span class="sum"><span>∑</span><span><i>g</i></span></span> <span class="frac"><span>∂<i>E</i><sub>x</sub></span><span>∂ρ<sub><i>g</i></sub></span></span> Δρ<sub><i>g</i></sub>
+    = <span class="sum"><span>∑</span><span><i>g</i></span></span> <i>w</i><sub><i>g</i></sub> <i>e</i>′(ρ<sub><i>g</i></sub>) Δρ<sub><i>g</i></sub>.</p>
+    <p>This is the total differential that is familiar from thermodynamics.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl"><label for="sPk">point <i>k</i>: <span class="val" id="vPk"></span></label><input type="range" id="sPk" min="1" max="9" step="1" value="5"></div>
+    <div class="ctl wide"><label for="sPd">change of the density at the point <i>k</i>: <span class="val" id="vPd"></span></label><input type="range" id="sPd" min="-80" max="80" step="1" value="40"></div></div>
+    <div class="keys"><span class="key"><span class="sw thin"></span><i>E</i><sub>x</sub> as a function of ρ<sub><i>k</i></sub></span><span class="key"><span class="sw black"></span>its tangent</span><span class="key"><span class="dot" style="background:var(--a)"></span>the sum itself</span><span class="key"><span class="ring"></span>prediction of the derivative</span></div>
+    <canvas class="plot" id="cPD" role="img" aria-label="The exchange energy as a function of the density at one grid point, with its tangent"></canvas>
+    <div class="readout" id="rPD" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The LDA exchange energy of a helium atom on a grid of twelve radii when the density at the point <i>k</i> is changed and all others are kept. The dashed line marks the density that the atom has at this point; the tangent touches the curve there, and its slope is ∂<i>E</i><sub>x</sub>/∂ρ<sub><i>k</i></sub>.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s4.js"></script>
+</body>
+</html>

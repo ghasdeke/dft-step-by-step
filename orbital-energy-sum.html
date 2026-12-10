@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The energy is not the sum of the orbital energies – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Step 5 delivers an orbital energy, ε1 = −0.5564 Eh in the finished calculation. It is tempting to take 2ε1, the sum over the two electrons, as the energy…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/orbital-energy-sum.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The energy is not the sum of the orbital energies – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/orbital-energy-sum.html">
+<meta property="og:description" content="Step 5 delivers an orbital energy, ε1 = −0.5564 Eh in the finished calculation. It is tempting to take 2ε1, the sum over the two electrons, as the energy…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The energy is not the sum of the orbital energies</h1>
+    <p>Step 5 delivers an orbital energy, ε<sub>1</sub> = −0.5564&nbsp;<i>E</i><sub>h</sub> in the finished
+    calculation. It is tempting to take 2ε<sub>1</sub>, the sum over the two electrons, as the energy of the
+    atom. This is wrong, and the reason can be read from the equations.</p>
+    <p>Multiplying the first equation of step 5 by <i>c</i><sub>1</sub>, the second by <i>c</i><sub>2</sub> and
+    adding them gives, with the normalization of the orbital,
+    ε<sub>1</sub> = ∑ <i>c</i><sub>μ</sub><i>F</i><sub>μν</sub><i>c</i><sub>ν</sub>. For two electrons, with
+    <i>P</i><sub>μν</sub> = 2<i>c</i><sub>μ</sub><i>c</i><sub>ν</sub>:</p>
+    <p class="eq">2ε<sub>1</sub> = <span class="sum"><span>∑</span><span>μν</span></span> <i>P</i><sub>μν</sub> <i>F</i><sub>μν</sub>.</p>
+    <p>In the finished calculation, <b>F</b> = <b>h</b> + <b>J</b> + <b>V</b><sup>xc</sup> is the matrix of this
+    same <b>P</b>, and the sum can be taken apart:</p>
+    <ul>
+      <li>∑ <i>P</i><sub>μν</sub><i>h</i><sub>μν</sub> = <i>T</i><sub>s</sub> + <i>V</i><sub>ne</sub>, as in the
+      energy;</li>
+      <li>∑ <i>P</i><sub>μν</sub><i>J</i><sub>μν</sub> = 2<i>J</i>, twice the Coulomb energy, because the energy
+      has the factor ½ in front of this sum;</li>
+      <li>∑ <i>P</i><sub>μν</sub><i>V</i><sub>μν</sub><sup>xc</sup> =
+      ∑ <i>w</i><sub><i>g</i></sub><i>v</i><sub><i>g</i></sub>ρ<sub><i>g</i></sub>, that is,
+      ∫ <i>v</i><sub>xc</sub>ρ d<b class="v">r</b> on the grid. This is not <i>E</i><sub>xc</sub>.</li>
+    </ul>
+    <p>The sum of the orbital energies thus counts the Coulomb energy twice. The orbital energy of each electron
+    contains the repulsion by the whole density, so that the repulsion between the two electrons is counted
+    once for each of them.</p>
+    <p>It also contains ∫ <i>v</i><sub>xc</sub>ρ d<b class="v">r</b> where the energy has <i>E</i><sub>xc</sub>.
+    For the exchange part of the LDA, for example, <i>v</i><sub>x</sub>ρ = (4/3)<i>e</i><sub>x</sub> at every
+    point (step 2), so that the integral is (4/3)<i>E</i><sub>x</sub>.</p>
+  </div>
+  <figure class="fig">
+    <div class="tablewrap"><table class="data wrap" id="tQ5"></table></div>
+    <div class="readout" id="rQ5" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The finished LDA calculation on the helium atom (6-31G): the parts of the energy and the parts of the sum of the orbital energies of the two electrons, in <i>E</i><sub>h</sub>.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s5.js"></script>
+</body>
+</html>

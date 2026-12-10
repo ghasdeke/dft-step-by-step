@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How fine does the grid have to be? – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="More points give a more accurate sum and cost more computer time. How fine the grid has to be is found by trial, and there are two checks.">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/grid-size.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How fine does the grid have to be? – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/grid-size.html">
+<meta property="og:description" content="More points give a more accurate sum and cost more computer time. How fine the grid has to be is found by trial, and there are two checks.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>How fine does the grid have to be?</h1>
+    <p>More points give a more accurate sum and cost more computer time. How fine the grid has to be is found by
+    trial, and there are two checks.</p>
+    <p>The first is cheap: the sum ∑&thinsp;<i>w</i><sub><i>g</i></sub>&thinsp;ρ<sub><i>g</i></sub> must give the
+    number of electrons. The second is the one that counts: the energy must no longer change when the grid is
+    refined. The table shows both for the hydrogen molecule. With 10 radii and 6 directions for each atom,
+    <i>E</i><sub>xc</sub> is wrong by 1.2&nbsp;×&nbsp;10<sup>−3</sup>&nbsp;<i>E</i><sub>h</sub>, about
+    3&nbsp;kJ&nbsp;mol<sup>−1</sup>. With 20 radii and 10 directions the error is
+    6&nbsp;×&nbsp;10<sup>−6</sup>&nbsp;<i>E</i><sub>h</sub>.</p>
+    <p>Programs offer a few named grids of increasing size and use one of medium size unless another is asked for.
+    The error of a grid is irregular: the grid moves with the atoms, so that the error changes from one geometry
+    to the next. Quantities that depend on small changes of the energy with the geometry, such as vibrational
+    frequencies, are therefore the first to suffer from a grid that is too coarse.</p>
+  </div>
+  <figure class="fig">
+    <div class="tablewrap"><table class="data wrap" id="tGS"></table></div>
+    <figcaption><b class="fignum"></b>The grid of a hydrogen molecule in four sizes (calculation with the LDA, distance 1.4&nbsp;bohr, basis set 6-31G; the density is the same in all rows). The error of <i>E</i><sub>xc</sub> is the difference from a grid of 120 radii and 60 directions for each atom.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s3.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a neural network is – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="A neural network is a function with adjustable parameters, like the power series of the previous page, but put together from a different building block.…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/neural-network.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What a neural network is – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/neural-network.html">
+<meta property="og:description" content="A neural network is a function with adjustable parameters, like the power series of the previous page, but put together from a different building block.…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>What a neural network is</h1>
+    <p>A neural network is a function with adjustable parameters, like the power series of the previous page,
+    but put together from a different building block. The block is a smooth step. The function
+    <i>g</i>(<i>z</i>) = 1/(1 + e<sup>−<i>z</i></sup>) rises from 0 to 1 as <i>z</i> goes from large negative to
+    large positive values. The term <i>v</i> <i>g</i>(<i>wx</i> + <i>b</i>) is then a step of height <i>v</i>
+    along <i>x</i>; the number <i>w</i> sets how steep it is and <i>b</i> where it lies.</p>
+    <p>The simplest network, for one input <i>x</i> and one output <i>y</i>, is a constant plus a sum of such
+    steps:</p>
+    <p class="eq"><i>y</i> = <i>c</i> + <i>v</i><sub>1</sub> <i>g</i>(<i>w</i><sub>1</sub><i>x</i> + <i>b</i><sub>1</sub>) + <i>v</i><sub>2</sub> <i>g</i>(<i>w</i><sub>2</sub><i>x</i> + <i>b</i><sub>2</sub>) + …</p>
+    <p>The numbers <i>c</i>, <i>v</i>, <i>w</i> and <i>b</i> are its parameters; a network with <i>n</i> steps
+    has 3<i>n</i> + 1 of them. With enough steps, such a sum can follow any continuous curve on a given interval
+    as closely as wanted.</p>
+    <p>The figure shows this for a curve of section 7, the enhancement factor <i>F</i><sub>x</sub>(<i>s</i>) of
+    PBE between <i>s</i> = 0 and <i>s</i> = 3. The parameters were chosen so that the network follows the curve
+    as closely as possible; how such parameters are found is described on the page on training. With two steps,
+    that is with seven parameters, the network differs from <i>F</i><sub>x</sub> by about 0.005 at most.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl"><span class="lab">number of steps</span><div class="seg" id="segN8"><button data-v="1">1</button><button data-v="2" class="on">2</button><button data-v="3">3</button></div></div></div>
+    <div class="keys"><span class="key"><span class="sw c"></span><i>F</i><sub>x</sub> of PBE</span><span class="key"><span class="sw blue"></span>the network</span><span class="key"><span class="sw d"></span>its steps <i>v</i> <i>g</i>(<i>ws</i> + <i>b</i>)</span><span class="key"><span class="sw dash"></span>its constant <i>c</i></span></div>
+    <canvas class="plot" id="cN8" role="img" aria-label="The enhancement factor of PBE against the reduced gradient, a small neural network that follows it, and the steps of which the network is the sum"></canvas>
+    <div class="readout" id="rN8" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>A network with one input, the reduced gradient <i>s</i>, that reproduces the enhancement factor of PBE. The network (blue) is the sum of the constant (dashed) and the steps (green); it lies on the curve of PBE (yellow).</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s8.js"></script>
+</body>
+</html>

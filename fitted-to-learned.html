@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From one fitted parameter to many – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Sections 7 and 8 dealt with functionals that are given by a formula with a few constants. This section deals with functionals in which the formula is…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/fitted-to-learned.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="From one fitted parameter to many – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/fitted-to-learned.html">
+<meta property="og:description" content="Sections 7 and 8 dealt with functionals that are given by a formula with a few constants. This section deals with functionals in which the formula is…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>From one fitted parameter to many</h1>
+    <p>Sections 7 and 8 dealt with functionals that are given by a formula with a few constants. This section
+    deals with functionals in which the formula is replaced by a function with very many adjustable parameters,
+    all of which are determined from reference data.</p>
+    <p>The development began with a few fitted parameters. B88 has one, β (section 7), and B3LYP has three.
+    Becke's functional B97 of 1997 writes each enhancement factor as a short power series,</p>
+    <p class="eq"><i>F</i> = <i>c</i><sub>0</sub> + <i>c</i><sub>1</sub><i>u</i> + <i>c</i><sub>2</sub><i>u</i><sup>2</sup>,
+    <span class="eqnote"><i>u</i> = <span class="frac"><span>γ<i>x</i><sup>2</sup></span><span>1 + γ<i>x</i><sup>2</sup></span></span>,</span></p>
+    <p>where <i>x</i> is the measure of the gradient used in B88 and γ a fixed constant, so that <i>u</i> rises
+    from 0 to 1 as the gradient grows. There are three such series, one for exchange and two for correlation.
+    Their nine coefficients and the fraction of exact exchange, ten parameters in all, were fitted to
+    thermochemical data.</p>
+    <p>For ωB97M-V (2016), Mardirossian and Head-Gordon examined a very large number of combinations of such
+    terms, kept twelve parameters, and used nearly 5000 reference energies to fit and to test the result.</p>
+    <p>In all these functionals the authors chose the form of the function, and the data fixed a few numbers in
+    it. A neural network is a function of so general a form that the data fix nearly everything. The next pages
+    describe it.</p>
+  </div>
+  <figure class="fig">
+    <canvas class="plot" id="cF8" style="aspect-ratio:auto;height:290px" role="img" aria-label="Number of fitted parameters of five functionals on a logarithmic scale, from 1 for B88 to 385,217 for Skala"></canvas>
+    <figcaption><b class="fignum"></b>The number of fitted parameters of five functionals, on a logarithmic scale. PBE (1996), with no fitted parameter, cannot be shown on this scale. Skala is described on later pages of this section.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s8.js"></script>
+</body>
+</html>

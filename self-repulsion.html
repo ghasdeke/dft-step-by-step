@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The self-repulsion contained in the Coulomb energy – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The Coulomb energy is not yet the repulsion between the electrons. What it contains becomes visible when the density is written as a sum over the…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/self-repulsion.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The self-repulsion contained in the Coulomb energy – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/self-repulsion.html">
+<meta property="og:description" content="The Coulomb energy is not yet the repulsion between the electrons. What it contains becomes visible when the density is written as a sum over the…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The self-repulsion contained in the Coulomb energy</h1>
+    <p>The Coulomb energy is not yet the repulsion between the electrons. What it contains becomes visible when
+    the density is written as a sum over the electrons. In the helium atom the electron with spin up and the
+    electron with spin down occupy the same orbital φ, and each of them has the density |φ|<sup>2</sup>:</p>
+    <p class="eq">ρ = ρ<sub>↑</sub> + ρ<sub>↓</sub>,
+    <span class="eqnote">ρ<sub>↑</sub> = ρ<sub>↓</sub> = |φ|<sup>2</sup>.</span></p>
+    <p>In the formula for <i>J</i> the density occurs twice, at the point <b class="v">r</b> and at the point
+    <b class="v">r</b>′. With the sum inserted in both places, the product ρ(<b class="v">r</b>)&thinsp;ρ(<b class="v">r</b>′)
+    becomes four products,</p>
+    <p class="eq"><span class="nw">ρ<sub>↑</sub>(<b class="v">r</b>)&thinsp;ρ<sub>↑</sub>(<b class="v">r</b>′)</span> + <span class="nw">ρ<sub>↑</sub>(<b class="v">r</b>)&thinsp;ρ<sub>↓</sub>(<b class="v">r</b>′)</span> + <span class="nw">ρ<sub>↓</sub>(<b class="v">r</b>)&thinsp;ρ<sub>↑</sub>(<b class="v">r</b>′)</span> + <span class="nw">ρ<sub>↓</sub>(<b class="v">r</b>)&thinsp;ρ<sub>↓</sub>(<b class="v">r</b>′)</span>,</p>
+    <p>and each of them gives one contribution to <i>J</i> (figure). The two mixed contributions,
+    <i>J</i><sub>↑↓</sub> and <i>J</i><sub>↓↑</sub>, are together the repulsion between the cloud of one electron
+    and the cloud of the other. The other two, <i>J</i><sub>↑↑</sub> and <i>J</i><sub>↓↓</sub>, are the repulsion
+    of the cloud of a single electron with itself.</p>
+    <p>This <em>self-repulsion</em> does not exist in reality: an electron does not repel itself. The hydrogen
+    atom shows it most plainly. It has one electron and therefore no repulsion between electrons, and yet the
+    formula for <i>J</i> gives 0.3125&nbsp;<i>E</i><sub>h</sub> for its density.</p>
+  </div>
+  <figure class="fig">
+    <div class="pairgrid">
+      <span></span><span class="h">ρ<sub>↑</sub>(<b class="v">r</b>′)</span><span class="h">ρ<sub>↓</sub>(<b class="v">r</b>′)</span>
+      <span class="h">ρ<sub>↑</sub>(<b class="v">r</b>)</span><div class="cell self"><span class="v"><i>J</i><sub>↑↑</sub> = <span data-q="1"></span></span><small>electron ↑ with itself</small></div><div class="cell"><span class="v"><i>J</i><sub>↑↓</sub> = <span data-q="1"></span></span><small>electron ↑ with electron ↓</small></div>
+      <span class="h">ρ<sub>↓</sub>(<b class="v">r</b>)</span><div class="cell"><span class="v"><i>J</i><sub>↓↑</sub> = <span data-q="1"></span></span><small>electron ↓ with electron ↑</small></div><div class="cell self"><span class="v"><i>J</i><sub>↓↓</sub> = <span data-q="1"></span></span><small>electron ↓ with itself</small></div>
+    </div>
+    <div class="readout" id="rSR" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The four contributions to the Coulomb energy <i>J</i> of a helium atom, in hartree (Hartree–Fock calculation, basis set 6-31G). The rows give the part of the density that is taken at the point <b class="v">r</b>, the columns the part taken at <b class="v">r</b>′. The four contributions are equal because both electrons have the same density. Those with a red frame are self-repulsions. In an atom or molecule with <i>N</i> electrons the same step gives <i>N</i>&thinsp;×&thinsp;<i>N</i> contributions, of which <i>N</i> are self-repulsions.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/s1.js"></script>
+</body>
+</html>

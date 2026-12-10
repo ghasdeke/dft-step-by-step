@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why the stretched bond goes wrong – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="In all these calculations the two electrons occupy the same orbital. At large distances this orbital consists of two equal parts, one at each atom. Each…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/static-correlation.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why the stretched bond goes wrong – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/static-correlation.html">
+<meta property="og:description" content="In all these calculations the two electrons occupy the same orbital. At large distances this orbital consists of two equal parts, one at each atom. Each…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Why the stretched bond goes wrong</h1>
+    <p>In all these calculations the two electrons occupy the same orbital. At large distances this orbital
+    consists of two equal parts, one at each atom. Each electron is then found at either atom with a probability
+    of one half, independently of the other electron. Four arrangements are equally probable (scheme), and in
+    two of them both electrons are at the same atom. In reality these two do not occur at large distances: there
+    is one electron at each atom.</p>
+    <p>The energy shows the consequence. The density consists of one electron's worth of cloud at each atom, and
+    its Coulomb energy is</p>
+    <p class="eq"><i>J</i> = 0.3125 + 0.3125 + <span class="frac"><span>1</span><span><i>R</i></span></span>
+    <span class="eqnote">(in <i>E</i><sub>h</sub>, with <i>R</i> in bohr).</span></p>
+    <p>The first two terms are the self-repulsion of each of the two clouds, as in the hydrogen atom, and the
+    third is the repulsion between them. In reality only 1/<i>R</i> exists.</p>
+    <p>The exchange energy of Hartree–Fock theory removes the self-repulsion of each electron. For two electrons
+    in one orbital this is <i>E</i><sub>x</sub> = −½<i>J</i>, as in helium: half of <i>J</i> is removed, and half
+    remains, 0.3125&nbsp;<i>E</i><sub>h</sub> + 1/(2<i>R</i>). In helium the half that remains is the repulsion
+    between the two electrons. Here it is the repulsion averaged over the four arrangements:
+    0.625&nbsp;<i>E</i><sub>h</sub> when both electrons are at the same atom, 1/<i>R</i> when they are not, each
+    in half of the cases.</p>
+    <p>Compared with the true repulsion 1/<i>R</i>, the energy is too high by
+    0.3125&nbsp;<i>E</i><sub>h</sub> − 1/(2<i>R</i>). At 10 bohr this is 0.26&nbsp;<i>E</i><sub>h</sub>, close to
+    the 0.25&nbsp;<i>E</i><sub>h</sub> found for Hartree–Fock theory on the previous page.</p>
+    <p>That the two electrons stay at different atoms is a form of correlation. It is called <em>static</em> or
+    strong correlation, as distinct from the correlation of the earlier pages, in which electrons avoid each
+    other at short distances.</p>
+  </div>
+  <figure class="fig">
+    <div class="schemelab">One orbital for both electrons: four arrangements, each with a probability of one quarter</div>
+    <div class="cards" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+      <div class="card x"><svg viewBox="0 0 120 44" aria-hidden="true"><circle cx="30" cy="22" r="19" fill="url(#cl)"/><circle cx="90" cy="22" r="19" fill="url(#cl)"/><circle cx="30" cy="22" r="3" fill="#222"/><circle cx="90" cy="22" r="3" fill="#222"/><circle cx="22" cy="13" r="5" fill="#a80f18"/><circle cx="39" cy="31" r="5" fill="#008a6c"/></svg>both at the left atom<span class="num">0.625&nbsp;<i>E</i><sub>h</sub></span></div>
+      <div class="card"><svg viewBox="0 0 120 44" aria-hidden="true"><circle cx="30" cy="22" r="19" fill="url(#cl)"/><circle cx="90" cy="22" r="19" fill="url(#cl)"/><circle cx="30" cy="22" r="3" fill="#222"/><circle cx="90" cy="22" r="3" fill="#222"/><circle cx="22" cy="13" r="5" fill="#a80f18"/><circle cx="99" cy="31" r="5" fill="#008a6c"/></svg>one at each atom<span class="num">1/<i>R</i></span></div>
+      <div class="card"><svg viewBox="0 0 120 44" aria-hidden="true"><circle cx="30" cy="22" r="19" fill="url(#cl)"/><circle cx="90" cy="22" r="19" fill="url(#cl)"/><circle cx="30" cy="22" r="3" fill="#222"/><circle cx="90" cy="22" r="3" fill="#222"/><circle cx="82" cy="13" r="5" fill="#a80f18"/><circle cx="39" cy="31" r="5" fill="#008a6c"/></svg>one at each atom<span class="num">1/<i>R</i></span></div>
+      <div class="card x"><svg viewBox="0 0 120 44" aria-hidden="true"><circle cx="30" cy="22" r="19" fill="url(#cl)"/><circle cx="90" cy="22" r="19" fill="url(#cl)"/><circle cx="30" cy="22" r="3" fill="#222"/><circle cx="90" cy="22" r="3" fill="#222"/><circle cx="82" cy="13" r="5" fill="#a80f18"/><circle cx="99" cy="31" r="5" fill="#008a6c"/></svg>both at the right atom<span class="num">0.625&nbsp;<i>E</i><sub>h</sub></span></div>
+    </div>
+    <div class="schemelab">The real molecule at a large distance: only two of them</div>
+    <div class="cards" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+      <div class="card" style="grid-column:2"><svg viewBox="0 0 120 44" aria-hidden="true"><circle cx="30" cy="22" r="19" fill="url(#cl)"/><circle cx="90" cy="22" r="19" fill="url(#cl)"/><circle cx="30" cy="22" r="3" fill="#222"/><circle cx="90" cy="22" r="3" fill="#222"/><circle cx="22" cy="13" r="5" fill="#a80f18"/><circle cx="99" cy="31" r="5" fill="#008a6c"/></svg>one at each atom<span class="num">1/<i>R</i></span></div>
+      <div class="card"><svg viewBox="0 0 120 44" aria-hidden="true"><circle cx="30" cy="22" r="19" fill="url(#cl)"/><circle cx="90" cy="22" r="19" fill="url(#cl)"/><circle cx="30" cy="22" r="3" fill="#222"/><circle cx="90" cy="22" r="3" fill="#222"/><circle cx="82" cy="13" r="5" fill="#a80f18"/><circle cx="39" cy="31" r="5" fill="#008a6c"/></svg>one at each atom<span class="num">1/<i>R</i></span></div>
+    </div>
+    <figcaption><b class="fignum"></b>Two hydrogen atoms far apart, with the repulsion between the two electrons in each arrangement. The electrons are drawn in two colours only so that the arrangements can be counted. Two electrons at the same atom (red frames) repel each other with 0.625&nbsp;<i>E</i><sub>h</sub>, which is twice the self-repulsion 0.3125&nbsp;<i>E</i><sub>h</sub> of one cloud.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

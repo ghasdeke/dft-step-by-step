@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learned functionals: exact conditions – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="An exact condition is a property that the exact functional is known to have. A formula can be constructed so that it has the property for every density.…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/learned-conditions.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Learned functionals: exact conditions – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/learned-conditions.html">
+<meta property="og:description" content="An exact condition is a property that the exact functional is known to have. A formula can be constructed so that it has the property for every density.…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Learned functionals: exact conditions</h1>
+    <p>An exact condition is a property that the exact functional is known to have. A formula can be constructed
+    so that it has the property for every density. The enhancement factor of PBE is exactly 1 at <i>s</i> = 0,
+    whatever the values of κ and μ, and the uniform electron gas is therefore described correctly.</p>
+    <p>A network has such a property exactly only if it is built into its form, as the range of <i>f</i> is in
+    Skala. Otherwise it has the property approximately, as far as the data enforce it. The network with two
+    steps of the earlier pages gives 0.995 at <i>s</i> = 0 and not 1, although <i>s</i> = 0 was among its
+    reference data.</p>
+    <p>According to its authors, three exact conditions are built into the form of Skala (table), and
+    everything else is left to the data. They show for one further condition what this means. The correction
+    to the kinetic energy that is contained in <i>E</i><sub>xc</sub> (section 1) can never be negative. A
+    version trained on atomization energies alone violated this condition; the version trained on all data
+    satisfies it.</p>
+  </div>
+  <figure class="fig">
+    <div class="tablewrap"><table class="data wrap">
+      <thead><tr><th class="l">exact condition</th><th class="l">what it says</th><th class="l">in Skala</th></tr></thead>
+      <tbody>
+        <tr><td class="l">Lieb–Oxford bound</td><td class="l"><i>E</i><sub>xc</sub> is never more negative than 2.273 times the LDA exchange energy</td><td class="l">built in: <i>f</i> lies between 0 and 2</td></tr>
+        <tr><td class="l">size-consistency</td><td class="l">two molecules far apart have the sum of the energies of the single molecules</td><td class="l">built in</td></tr>
+        <tr><td class="l">uniform scaling to high density</td><td class="l">when a density is compressed so that all distances shrink by a factor γ, <i>E</i><sub>xc</sub> becomes γ times as large, in the limit of large γ</td><td class="l">built in</td></tr>
+        <tr><td class="l">kinetic part of <i>E</i><sub>xc</sub></td><td class="l">the correction to the kinetic energy is never negative</td><td class="l">not built in; satisfied after the training on all data</td></tr>
+      </tbody></table></div>
+    <figcaption><b class="fignum"></b>Four exact conditions and how Skala-1.1 meets them, according to its authors.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

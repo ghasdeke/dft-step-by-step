@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the program obtains the force – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The force can always be obtained from energies alone, as dE/dR ≈ [E(R + δ) − E(R − δ)]/2δ with a small step δ. This takes two complete calculations for…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/analytic-gradient.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How the program obtains the force – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/analytic-gradient.html">
+<meta property="og:description" content="The force can always be obtained from energies alone, as dE/dR ≈ [E(R + δ) − E(R − δ)]/2δ with a small step δ. This takes two complete calculations for…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>How the program obtains the force</h1>
+    <p>The force can always be obtained from energies alone, as
+    d<i>E</i>/d<i>R</i> ≈ [<i>E</i>(<i>R</i> + δ) − <i>E</i>(<i>R</i> − δ)]/2δ with a small step δ. This takes two
+    complete calculations for one coordinate. A molecule of <i>N</i> atoms has 3<i>N</i> coordinates, so that one
+    gradient would take 6<i>N</i> complete calculations.</p>
+    <p>Programs therefore do not take differences. They use a formula for the derivative, which is evaluated once
+    after the cycles have converged and costs about as much as a few cycles. A gradient obtained from such a
+    formula is called an analytic gradient.</p>
+    <p>The formula starts from the energy of section 5, to which a molecule adds <i>V</i><sub>nn</sub>:</p>
+    <p class="eq"><i>E</i> = <span class="sum"><span>∑</span><span>μν</span></span> <i>P</i><sub>μν</sub> <i>h</i><sub>μν</sub>
+    + <span class="frac"><span>1</span><span>2</span></span> <span class="sum"><span>∑</span><span>μνκλ</span></span> <i>P</i><sub>μν</sub> <i>P</i><sub>κλ</sub> (μν|κλ)
+    + <i>E</i><sub>xc</sub> + <i>V</i><sub>nn</sub>.</p>
+    <p>The distance <i>R</i> enters this expression in two ways (scheme).</p>
+    <p><em>Directly.</em> <i>V</i><sub>nn</sub> = 1/<i>R</i> contains the distance. The matrix <b>h</b> contains
+    the attraction to the nuclei at their positions. And the basis functions are attached to the nuclei and move
+    with them, so that every integral over basis functions and every value
+    χ<sub>μ</sub>(<b class="v">r</b><sub><i>g</i></sub>) in <i>E</i><sub>xc</sub> changes. The grid moves with the
+    nuclei as well.</p>
+    <p><em>Through the orbital.</em> At another distance the cycles deliver other coefficients
+    <i>c</i><sub>μ</sub>, and with them another density matrix.</p>
+    <p>The chain rule adds the two contributions:</p>
+    <p class="eq"><span class="frac"><span>d<i>E</i></span><span>d<i>R</i></span></span> =
+    <span class="frac"><span>∂<i>E</i></span><span>∂<i>R</i></span></span>
+    + <span class="sum"><span>∑</span><span>μ</span></span> <span class="frac"><span>∂<i>E</i></span><span>∂<i>c</i><sub>μ</sub></span></span> <span class="frac"><span>d<i>c</i><sub>μ</sub></span><span>d<i>R</i></span></span>.</p>
+    <p>In the first term the coefficients are kept as they are. It can be calculated from the quantities of the
+    converged calculation. The second term seems to need the derivatives of the coefficients, and thus the result
+    of the cycles at a second distance. The next page shows that it does not.</p>
+  </div>
+  <figure class="fig">
+    <div class="flow" style="margin-bottom:18px">
+      <div class="box once">the distance <i>R</i> between the nuclei changes</div>
+      <div class="cols2" style="gap:10px">
+        <div style="display:grid;gap:10px;align-content:start"><div class="down">↓</div><div class="box hl"><b>Directly</b><i>V</i><sub>nn</sub>; the integrals <i>h</i><sub>μν</sub>, (μν|κλ) and <i>S</i><sub>μν</sub>; in <i>E</i><sub>xc</sub> the values χ<sub>μ</sub>(<b class="m">r</b><sub><i>g</i></sub>) and the grid</div></div>
+        <div style="display:grid;gap:10px;align-content:start"><div class="down">↓</div><div class="box"><b>Through the orbital</b>the cycles deliver other coefficients <i>c</i><sub>μ</sub> and another density matrix <b class="m">P</b></div></div>
+      </div>
+      <div class="down">↓</div>
+      <div class="box once">the energy <i>E</i> changes</div>
+    </div>
+    <div class="cards" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+      <div class="card"><svg viewBox="0 0 120 64" aria-hidden="true"><circle cx="44" cy="32" r="7" fill="#222"/><circle cx="76" cy="32" r="7" fill="#222"/><path d="M34 32H16" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/><path d="M86 32H104" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/></svg><b class="t">in <i>V</i><sub>nn</sub></b>the repulsion between the nuclei</div>
+      <div class="card"><svg viewBox="0 0 120 64" aria-hidden="true"><ellipse cx="48" cy="32" rx="40" ry="26" fill="url(#cl)"/><circle cx="96" cy="32" r="7" fill="#222"/><path d="M86 32H66" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/></svg><b class="t">in <b>h</b></b>the attraction between the density and the nuclei, which have moved</div>
+      <div class="card"><svg viewBox="0 0 120 64" aria-hidden="true"><path d="M8 52H112" stroke="#555" stroke-width="1.3"/><path d="M16 52C38 52 38 14 48 14C58 14 58 52 80 52" fill="none" stroke="#1244b8" stroke-width="1.7"/><path d="M38 52C60 52 60 14 70 14C80 14 80 52 102 52" fill="none" stroke="#1244b8" stroke-width="1.7" stroke-dasharray="4 3"/><circle cx="48" cy="52" r="3.5" fill="#222"/><circle cx="70" cy="52" r="3.5" fill="#fff" stroke="#222" stroke-width="1.3"/><path d="M50 8H68" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/></svg><b class="t">in all integrals</b>the basis functions move with the nuclei</div>
+    </div>
+    <figcaption><b class="fignum"></b>Above: the two ways in which the distance between the nuclei enters the energy. Below: the three kinds of direct dependence.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

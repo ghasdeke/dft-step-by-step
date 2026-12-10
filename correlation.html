@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Hartree–Fock theory leaves out – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="In the Hartree–Fock energy, two electrons of different spin repel each other as two clouds of charge do. Each electron thus feels only the average…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/correlation.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What Hartree–Fock theory leaves out – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/correlation.html">
+<meta property="og:description" content="In the Hartree–Fock energy, two electrons of different spin repel each other as two clouds of charge do. Each electron thus feels only the average…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>What Hartree–Fock theory leaves out</h1>
+    <p>In the Hartree–Fock energy, two electrons of different spin repel each other as two clouds of charge do.
+    Each electron thus feels only the average distribution of the other one. Real electrons avoid each other at
+    every moment: where one of them is, the other is less likely to be found nearby. Their repulsion is therefore
+    smaller than Hartree–Fock theory states, and the exact energy lies below the Hartree–Fock energy.</p>
+    <p>The difference is called the <em>correlation energy</em>,</p>
+    <p class="eq"><i>E</i><sub>c</sub> = <i>E</i><sub>exact</sub> − <i>E</i><sub>HF</sub>.</p>
+    <p>Compared with the total energy it is small: 3.5 per cent for the hydrogen molecule. On the scale of
+    chemistry it is large. The figure shows this for the bond energy of H<sub>2</sub>. A hydrogen atom has a
+    single electron and no correlation energy, so that the correlation energy of the molecule is missing in full
+    from the bond energy. Hartree–Fock theory gives about three quarters of the bond energy; the missing quarter
+    amounts to 107&nbsp;kJ&nbsp;mol<sup>−1</sup>.</p>
+    <p>Methods that calculate the correlation energy from an improved wavefunction, such as MP2 or coupled-cluster
+    theory, need far more computer time than a Hartree–Fock calculation. DFT takes another route, which the next
+    page describes.</p>
+  </div>
+  <figure class="fig">
+    <canvas class="plot" id="cCorr" role="img" aria-label="Energy levels: two separate hydrogen atoms, the hydrogen molecule in Hartree–Fock theory, and the exact energy of the hydrogen molecule"></canvas>
+    <div class="readout" id="rCorr" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The energy of two separate hydrogen atoms and of the hydrogen molecule at its bond length of 1.4&nbsp;bohr: in Hartree–Fock theory with a large basis set, and exactly. The numbers at the black arrows are the bond energies in kJ&nbsp;mol<sup>−1</sup>, the number at the blue arrow is the correlation energy; the zero-point vibration of the molecule is not included.</figcaption>
+    <p class="source">Hartree–Fock energy: own calculation with PySCF (basis set cc-pV5Z). Exact energy: J. S. Sims and S. A. Hagstrom, <i>J. Chem. Phys.</i>, 2006, <b>124</b>, 094101 (−1.174476&nbsp;<i>E</i><sub>h</sub> at 1.4&nbsp;bohr); it was first calculated to about a millionth of a hartree by W. Kołos and L. Wolniewicz, <i>J. Chem. Phys.</i>, 1968, <b>49</b>, 404–410.</p>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/s1.js"></script>
+</body>
+</html>

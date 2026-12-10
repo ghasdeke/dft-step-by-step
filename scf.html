@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repeat until nothing changes – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The density matrix that step 5 delivers is not the one with which the cycle began. The element P22, for example, has changed from 0.195 to 0.725. The…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/scf.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Repeat until nothing changes – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/scf.html">
+<meta property="og:description" content="The density matrix that step 5 delivers is not the one with which the cycle began. The element P22, for example, has changed from 0.195 to 0.725. The…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Repeat until nothing changes</h1>
+    <p>The density matrix that step 5 delivers is not the one with which the cycle began. The element
+    <i>P</i><sub>22</sub>, for example, has changed from 0.195 to 0.725. The matrices <b>J</b> and
+    <b>V</b><sup>xc</sup> in <b>F</b> were calculated for the old density, so that they do not fit the new
+    orbital.</p>
+    <p>The five steps are therefore repeated with the new density matrix, and again with the next one, until the
+    density matrix that comes out agrees with the one that went in and the energy no longer changes. The result
+    is called self-consistent: the orbital gives the density, the density gives the matrix <b>F</b>, and
+    <b>F</b> gives the same orbital again. Programs call the whole procedure SCF, for self-consistent field.</p>
+    <p>The plot follows the element <i>P</i><sub>22</sub> through the cycles. Because χ<sub>2</sub> is the wider
+    of the two basis functions, <i>P</i><sub>22</sub> tells how far out the density reaches.</p>
+    <p>The cycles do not approach the final value from one side. They overshoot it, alternately to both sides.
+    The guess is too compact (<i>P</i><sub>22</sub> too small). In the field of a too compact density the
+    repulsion between the electrons is too strong, and the new orbital comes out too diffuse
+    (<i>P</i><sub>22</sub> too large). A too diffuse density repels too little, so that the next orbital is too
+    compact again, and so on. With every cycle the distance from the final value shrinks to about a third.</p>
+    <p>After 17 cycles no element of the density matrix changes by more than 10<sup>−7</sup> and the energy by
+    less than 10<sup>−10</sup>&nbsp;<i>E</i><sub>h</sub>. The calculation is then taken as finished; it is said
+    to have converged.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl"><span class="lab">the cycles one at a time</span><div><button class="btn" id="bReset">Start again</button> <button class="btn primary" id="bNext">Next cycle</button> <button class="btn" id="bRun">To the end</button></div></div></div>
+    <div class="keys"><span class="key"><span class="dot" style="background:var(--a)"></span><i>P</i><sub>22</sub> at the start of the cycle</span><span class="key"><span class="sw dash"></span>final value</span></div>
+    <div class="sub">the element <i>P</i><sub>22</sub> of the density matrix against the number of the cycle</div>
+    <canvas class="plot low" id="cS5" role="img" aria-label="The element P22 of the density matrix against the number of the cycle; it alternates around the final value"></canvas>
+    <div class="tablewrap" style="max-height:300px;overflow-y:auto"><table class="data wrap" id="tS5"></table></div>
+    <div class="readout" id="rS5" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The cycles of the calculation on the helium atom (LDA, 6-31G). The table gives, for every cycle, <i>P</i><sub>22</sub> at its start, <i>P</i><sub>22</sub> of the orbital that step 5 delivers, the energy of step 4 in <i>E</i><sub>h</sub>, and the changes that decide whether the calculation has converged.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s5.js"></script>
+</body>
+</html>

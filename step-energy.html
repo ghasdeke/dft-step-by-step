@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 4: the energy – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="All parts of the energy of the density matrix P, the one with which the cycle began, are now there:">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/step-energy.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Step 4: the energy – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/step-energy.html">
+<meta property="og:description" content="All parts of the energy of the density matrix P, the one with which the cycle began, are now there:">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Step 4: the energy</h1>
+    <p>All parts of the energy of the density matrix <b>P</b>, the one with which the cycle began, are now
+    there:</p>
+    <p class="eq"><i>E</i> = <span class="sum"><span>∑</span><span>μν</span></span> <i>P</i><sub>μν</sub> <i>h</i><sub>μν</sub>
+    + <span class="frac"><span>1</span><span>2</span></span> <span class="sum"><span>∑</span><span>μν</span></span> <i>P</i><sub>μν</sub> <i>J</i><sub>μν</sub>
+    + <i>E</i><sub>xc</sub>.</p>
+    <p>The three terms are those of sections 2 and 3:</p>
+    <ul>
+      <li>∑ <i>P</i><sub>μν</sub><i>h</i><sub>μν</sub> = <i>T</i><sub>s</sub> + <i>V</i><sub>ne</sub>, the kinetic
+      energy and the attraction to the nucleus, because <b>h</b> = <b>T</b> + <b>V</b><sup>ne</sup>;</li>
+      <li>½ ∑ <i>P</i><sub>μν</sub><i>J</i><sub>μν</sub> = <i>J</i>, the Coulomb energy, with the matrix <b>J</b>
+      of step 3;</li>
+      <li><i>E</i><sub>xc</sub> = ∑ <i>w</i><sub><i>g</i></sub><i>e</i><sub><i>g</i></sub>, the sum over the grid
+      with the numbers <i>e</i><sub><i>g</i></sub> of step 2.</li>
+    </ul>
+    <p>For a molecule the repulsion between the nuclei, <i>V</i><sub>nn</sub>, is added. An atom has none.</p>
+    <p>The energy is calculated before the new orbitals, because <b>P</b>, <b>J</b> and the numbers
+    <i>e</i><sub><i>g</i></sub> all belong to the same density, that of the beginning of the cycle.</p>
+    <p>In the first cycle the energy is −2.6882&nbsp;<i>E</i><sub>h</sub>, well above the final value of
+    −2.8267&nbsp;<i>E</i><sub>h</sub>. This must be so. The orbital of the finished calculation is the one of
+    lowest energy (section 4), and every other density matrix gives a higher energy. The energy therefore also
+    tells how far the calculation still is from its end.</p>
+  </div>
+  <figure class="fig">
+    <div class="cycle" style="margin-bottom:20px"><span class="st"><b>1</b>density</span><span class="st"><b>2</b>functional</span><span class="st"><b>3</b>matrix</span><span class="st on"><b>4</b>energy</span><span class="st"><b>5</b>orbitals</span><span class="back">repeated with the new density matrix until it no longer changes</span></div>
+    <div class="readout" id="rE5" aria-live="polite" style="margin:0 0 16px"></div>
+    <div class="tablewrap"><table class="data" id="tE5"></table></div>
+    <figcaption><b class="fignum"></b>Step 4: the terms of the energy in the first cycle and in the finished calculation, in <i>E</i><sub>h</sub>. Above the table, the first term of the first cycle is written out.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s5.js"></script>
+</body>
+</html>

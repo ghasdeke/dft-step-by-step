@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Line 4: the derivative with respect to ρ – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The density occurs in both factors of e = exLDA(ρ) Fx(s2): in exLDA directly, and in Fx by way of s2. The product rule therefore gives two terms,">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/pbe-derivative-rho.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Line 4: the derivative with respect to ρ – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/pbe-derivative-rho.html">
+<meta property="og:description" content="The density occurs in both factors of e = exLDA(ρ) Fx(s2): in exLDA directly, and in Fx by way of s2. The product rule therefore gives two terms,">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Line 4: the derivative with respect to ρ</h1>
+    <p>The density occurs in both factors of <i>e</i> = <i>e</i><sub>x</sub><sup>LDA</sup>(ρ) <i>F</i><sub>x</sub>(<i>s</i><sup>2</sup>):
+    in <i>e</i><sub>x</sub><sup>LDA</sup> directly, and in <i>F</i><sub>x</sub> by way of <i>s</i><sup>2</sup>. The
+    product rule therefore gives two terms,</p>
+    <p class="eq"><span class="frac"><span>∂<i>e</i></span><span>∂ρ</span></span> = <span class="frac"><span>d<i>e</i><sub>x</sub><sup>LDA</sup></span><span>dρ</span></span> <i>F</i><sub>x</sub> + <i>e</i><sub>x</sub><sup>LDA</sup> <i>F</i>′<sub>x</sub> <span class="frac"><span>∂(<i>s</i><sup>2</sup>)</span><span>∂ρ</span></span>.</p>
+    <p>Both derivatives are derivatives of a power of ρ, and the derivative of ρ<sup><i>n</i></sup> is <i>n</i>/ρ
+    times ρ<sup><i>n</i></sup> itself.</p>
+    <p><em>First term.</em> <i>e</i><sub>x</sub><sup>LDA</sup> is proportional to ρ<sup>4/3</sup>, so that
+    d<i>e</i><sub>x</sub><sup>LDA</sup>/dρ = (4/3) <i>e</i><sub>x</sub><sup>LDA</sup>/ρ. Multiplied by
+    <i>F</i><sub>x</sub> this is (4/3) <i>e</i>/ρ.</p>
+    <p><em>Second term.</em> In line 1, <i>k</i><sub>F</sub><sup>2</sup> is proportional to ρ<sup>2/3</sup>. The
+    denominator 4<i>k</i><sub>F</sub><sup>2</sup>ρ<sup>2</sup> is then proportional to ρ<sup>8/3</sup> and
+    <i>s</i><sup>2</sup> to ρ<sup>−8/3</sup>, so that ∂(<i>s</i><sup>2</sup>)/∂ρ = −(8/3) <i>s</i><sup>2</sup>/ρ.</p>
+    <p>Inserted into the product rule, the two terms give line 4:</p>
+    <p class="eq"><span class="frac"><span>∂<i>e</i></span><span>∂ρ</span></span> = <span class="frac"><span>4</span><span>3</span></span> <span class="frac"><span><i>e</i></span><span>ρ</span></span> − <span class="frac"><span>8</span><span>3</span></span> <i>e</i><sub>x</sub><sup>LDA</sup> <i>F</i>′<sub>x</sub> <span class="frac"><span><i>s</i><sup>2</sup></span><span>ρ</span></span>.</p>
+  </div>
+  <figure class="fig">
+    <div class="tablewrap"><table class="data" id="tR8"></table></div>
+    <figcaption><b class="fignum"></b>The two terms of line 4 for ρ = 0.316 and <i>s</i> = 1, the first setting of the figure on the page with the routine (atomic units). The first term is negative: with more density there is more exchange energy. The second is positive: when ρ grows and σ stays the same, the reduced gradient becomes smaller, and <i>F</i><sub>x</sub> with it.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s8.js"></script>
+</body>
+</html>

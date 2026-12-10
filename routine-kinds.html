@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The routines of other functionals – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="For other kinds of functional the routine has the same task with other inputs (table). For every quantity that it receives, it returns the partial…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/routine-kinds.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The routines of other functionals – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/routine-kinds.html">
+<meta property="og:description" content="For other kinds of functional the routine has the same task with other inputs (table). For every quantity that it receives, it returns the partial…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The routines of other functionals</h1>
+    <p>For other kinds of functional the routine has the same task with other inputs (table). For every quantity
+    that it receives, it returns the partial derivative of <i>e</i> with respect to this quantity.</p>
+    <p>A meta-GGA receives the kinetic energy density τ of section 7 as well and returns ∂<i>e</i>/∂τ. The
+    program uses it in a third term of the sum for <i>V</i><sub>μν</sub><sup>xc</sup>,
+    ½ (∂<i>e</i>/∂τ) ∇χ<sub>μ</sub> · ∇χ<sub>ν</sub>.</p>
+    <p>A hybrid functional needs no routine of a new kind. Its definition contains the fraction <i>a</i> of exact
+    exchange, and the program multiplies the exchange matrix <b>K</b> by this number (section 7). The routine
+    supplies the rest of the functional, (1 − <i>a</i>) <i>E</i><sub>x</sub><sup>GGA</sup> + <i>E</i><sub>c</sub><sup>GGA</sup>.</p>
+    <p>In a molecule with unpaired electrons, the electrons with spin up and the electrons with spin down have
+    different densities, ρ<sub>α</sub> and ρ<sub>β</sub>, and ρ = ρ<sub>α</sub> + ρ<sub>β</sub>. The routine then
+    receives both densities and the products of their gradients, and returns a derivative for each of them. In a
+    closed-shell molecule ρ<sub>α</sub> = ρ<sub>β</sub> = ρ/2, and the routine can be written for ρ alone, as on
+    these pages.</p>
+  </div>
+  <figure class="fig">
+    <div class="tablewrap"><table class="data wrap">
+      <thead><tr><th class="l">functional</th><th class="l">the routine receives</th><th class="l">the routine returns</th></tr></thead>
+      <tbody>
+        <tr><td class="l">LDA</td><td class="l">ρ</td><td class="l"><i>e</i>, <span class="nw">∂<i>e</i>/∂ρ</span></td></tr>
+        <tr><td class="l">GGA</td><td class="l">ρ, σ</td><td class="l"><i>e</i>, <span class="nw">∂<i>e</i>/∂ρ</span>, <span class="nw">∂<i>e</i>/∂σ</span></td></tr>
+        <tr><td class="l">meta-GGA</td><td class="l">ρ, σ, τ</td><td class="l"><i>e</i>, <span class="nw">∂<i>e</i>/∂ρ</span>, <span class="nw">∂<i>e</i>/∂σ</span>, <span class="nw">∂<i>e</i>/∂τ</span></td></tr>
+        <tr><td class="l">GGA, unpaired electrons</td><td class="l">ρ<sub>α</sub>, ρ<sub>β</sub>, σ<sub>αα</sub>, σ<sub>αβ</sub>, σ<sub>ββ</sub></td><td class="l"><i>e</i> and five derivatives</td></tr>
+      </tbody></table></div>
+    <figcaption><b class="fignum"></b>What the routine of a functional receives and returns at a grid point. In the last row, σ<sub>αα</sub> = |∇ρ<sub>α</sub>|<sup>2</sup>, σ<sub>αβ</sub> = ∇ρ<sub>α</sub> · ∇ρ<sub>β</sub> and σ<sub>ββ</sub> = |∇ρ<sub>β</sub>|<sup>2</sup>.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

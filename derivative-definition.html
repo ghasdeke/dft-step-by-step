@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The definition without a grid – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The functional derivative can be defined without any reference to a grid. The starting point is the sum for a small change of the energy, ΔEx ≈ ∑…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/derivative-definition.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The definition without a grid – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/derivative-definition.html">
+<meta property="og:description" content="The functional derivative can be defined without any reference to a grid. The starting point is the sum for a small change of the energy, ΔEx ≈ ∑…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The definition without a grid</h1>
+    <p>The functional derivative can be defined without any reference to a grid. The starting point is the sum for
+    a small change of the energy, Δ<i>E</i><sub>x</sub> ≈ ∑ (∂<i>E</i><sub>x</sub>/∂ρ<sub><i>g</i></sub>)&thinsp;Δρ<sub><i>g</i></sub>.
+    With ∂<i>E</i><sub>x</sub>/∂ρ<sub><i>g</i></sub> = <i>w</i><sub><i>g</i></sub>&thinsp;<i>v</i><sub>x</sub>(<b class="v">r</b><sub><i>g</i></sub>)
+    it reads</p>
+    <p class="eq">Δ<i>E</i><sub>x</sub> ≈ <span class="sum"><span>∑</span><span><i>g</i></span></span> <i>w</i><sub><i>g</i></sub> <i>v</i><sub>x</sub>(<b class="v">r</b><sub><i>g</i></sub>) Δρ<sub><i>g</i></sub>.</p>
+    <p>Section 3 replaced an integral by a sum of exactly this kind, ∫ <i>f</i>(<b class="v">r</b>) d<b class="v">r</b>
+    ≈ ∑ <i>w</i><sub><i>g</i></sub> <i>f</i>(<b class="v">r</b><sub><i>g</i></sub>). Read in the other direction,
+    the sum is an integral:</p>
+    <p class="eq">δ<i>E</i><sub>x</sub> = <span class="int">∫</span> <i>v</i><sub>x</sub>(<b class="v">r</b>) δρ(<b class="v">r</b>) d<b class="v">r</b>.</p>
+    <p>Here δρ(<b class="v">r</b>) is a small change of the density, which may be different at every place, and
+    δ<i>E</i><sub>x</sub> is the change of the energy that it causes. Terms that contain δρ twice are left out,
+    as in every derivative.</p>
+    <p>For any functional <i>E</i>[ρ] the functional derivative is defined in this way. It is the function
+    δ<i>E</i>/δρ(<b class="v">r</b>) that gives the change of <i>E</i> when it is multiplied by a small change of
+    the density and integrated (last line of the scheme).</p>
+  </div>
+  <figure class="fig">
+    <div class="analogy">
+      <div class="h">what is varied</div><div class="h">change of the result</div>
+      <div class="lab"><b>a function</b> <i>f</i>(<i>x</i>)<small>one number, <i>x</i></small></div>
+      <div class="eqn"><span>d<i>f</i> = <span class="frac"><span>d<i>f</i></span><span>d<i>x</i></span></span> d<i>x</i></span></div>
+      <div class="lab"><b>a function of several variables</b> <i>F</i>(<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, …)<small>several numbers, <i>x</i><sub><i>i</i></sub></small></div>
+      <div class="eqn"><span>d<i>F</i> = <span class="sum"><span>∑</span><span><i>i</i></span></span> <span class="frac"><span>∂<i>F</i></span><span>∂<i>x</i><sub><i>i</i></sub></span></span> d<i>x</i><sub><i>i</i></sub></span></div>
+      <div class="lab"><b>a functional on a grid</b> <i>E</i>(ρ<sub>1</sub>, ρ<sub>2</sub>, …)<small>one number ρ<sub><i>g</i></sub> for every grid point</small></div>
+      <div class="eqn"><span>Δ<i>E</i> ≈ <span class="sum"><span>∑</span><span><i>g</i></span></span> <span class="term c"><i>w</i><sub><i>g</i></sub></span> <span class="term a" style="display:inline-block"><span class="frac"><span>1</span><span><i>w</i><sub><i>g</i></sub></span></span><span class="frac"><span>∂<i>E</i></span><span>∂ρ<sub><i>g</i></sub></span></span></span> <span class="term d">Δρ<sub><i>g</i></sub></span></span></div>
+      <div class="lab new"><b>a functional</b> <i>E</i>[ρ]<small>a function: one number ρ(<span style="font-weight:700">r</span>) for every position <span style="font-weight:700">r</span></small></div>
+      <div class="eqn new"><span>δ<i>E</i> = <span class="int">∫</span> <span class="term a" style="display:inline-block"><span class="frac"><span>δ<i>E</i></span><span>δρ(<b class="v">r</b>)</span></span></span> <span class="term d">δρ(<b class="v">r</b>)</span> <span class="term c">d<b class="v">r</b></span></span></div>
+    </div>
+    <figcaption><b class="fignum"></b>Four kinds of derivative. Each states how the result changes when what goes in is changed a little. In the last two lines, parts that correspond to each other are underlined in the same colour: the weight of a point and the volume d<b class="v">r</b> (ochre), the partial derivative divided by the weight and the functional derivative (blue), the change of the density (green).</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

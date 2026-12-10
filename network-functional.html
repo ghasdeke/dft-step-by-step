@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A neural network as a functional – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="As a functional, a network takes the place of the formula in the routine (scheme). Its inputs are the ingredients at a grid point. Its output is the…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/network-functional.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A neural network as a functional – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/network-functional.html">
+<meta property="og:description" content="As a functional, a network takes the place of the formula in the routine (scheme). Its inputs are the ingredients at a grid point. Its output is the…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>A neural network as a functional</h1>
+    <p>As a functional, a network takes the place of the formula in the routine (scheme). Its inputs are the
+    ingredients at a grid point. Its output is the energy per volume <i>e</i> at this point, or an enhancement
+    factor from which <i>e</i> follows.</p>
+    <p>The rest of the program stays as it was. <i>E</i><sub>xc</sub> is the sum over the grid, and
+    <b>V</b><sup>xc</sup> needs the derivatives of <i>e</i> with respect to the inputs. A network consists of
+    additions, multiplications and the function <i>g</i>, whose derivative is
+    <i>g</i>′ = <i>g</i>(1 − <i>g</i>). Automatic differentiation therefore gives its derivatives in the way
+    shown for line 2 of the routine of PBE. For the network with one input the result is</p>
+    <p class="eq"><span class="frac"><span>d<i>y</i></span><span>d<i>x</i></span></span> = <i>v</i><sub>1</sub><i>w</i><sub>1</sub> <i>g</i>′(<i>w</i><sub>1</sub><i>x</i> + <i>b</i><sub>1</sub>) + <i>v</i><sub>2</sub><i>w</i><sub>2</sub> <i>g</i>′(<i>w</i><sub>2</sub><i>x</i> + <i>b</i><sub>2</sub>) + …</p>
+    <p>What differs is the origin of the function. The constants κ and μ of PBE follow from exact conditions and
+    have a meaning. The parameters of a network have no meaning one by one; they are found from reference data.
+    The next pages describe how.</p>
+  </div>
+  <figure class="fig">
+    <div class="schemelab">A functional given by a formula</div>
+    <div class="machine"><div class="io">ρ, σ<small>at a grid point</small></div><span class="ar">→</span><div class="box"><i>e</i> = <i>e</i><sub>x</sub><sup>LDA</sup>(ρ) <i>F</i><sub>x</sub>(<i>s</i>)<small>a formula with two constants</small></div><span class="ar">→</span><div class="io"><i>e</i><small>energy per volume</small></div></div>
+    <div class="schemelab">A functional given by a neural network</div>
+    <div class="machine"><div class="io">ρ, σ<small>at a grid point</small></div><span class="ar">→</span><div class="box"><svg viewBox="0 0 120 72" aria-hidden="true"><path d="M22 16L60 10M22 16L60 27M22 16L60 45M22 16L60 62M22 36L60 10M22 36L60 27M22 36L60 45M22 36L60 62M22 56L60 10M22 56L60 27M22 56L60 45M22 56L60 62M60 10L98 36M60 27L98 36M60 45L98 36M60 62L98 36" stroke="#9aa3ae" stroke-width="1" fill="none"/><g fill="#fff" stroke="#1244b8" stroke-width="1.8"><circle cx="22" cy="16" r="5.5"/><circle cx="22" cy="36" r="5.5"/><circle cx="22" cy="56" r="5.5"/><circle cx="60" cy="10" r="5.5"/><circle cx="60" cy="27" r="5.5"/><circle cx="60" cy="45" r="5.5"/><circle cx="60" cy="62" r="5.5"/><circle cx="98" cy="36" r="5.5"/></g></svg><small>a network with thousands of parameters</small></div><span class="ar">→</span><div class="io"><i>e</i><small>energy per volume</small></div></div>
+    <figcaption><b class="fignum"></b>The network takes the place of the formula. The inputs, the output and the rest of the calculation are unchanged.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

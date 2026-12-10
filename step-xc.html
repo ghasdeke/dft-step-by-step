@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 2: the functional at every point – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="In step 2 the functional is evaluated, once for every grid point. It receives the density ρg at the point and returns two numbers:">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/step-xc.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Step 2: the functional at every point – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/step-xc.html">
+<meta property="og:description" content="In step 2 the functional is evaluated, once for every grid point. It receives the density ρg at the point and returns two numbers:">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Step 2: the functional at every point</h1>
+    <p>In step 2 the functional is evaluated, once for every grid point. It receives the density
+    ρ<sub><i>g</i></sub> at the point and returns two numbers:</p>
+    <ul>
+      <li><i>e</i><sub><i>g</i></sub> = <i>e</i><sub>xc</sub>(ρ<sub><i>g</i></sub>), the exchange–correlation energy
+      per volume at this density;</li>
+      <li><i>v</i><sub><i>g</i></sub>, the derivative d<i>e</i><sub>xc</sub>/dρ at this density. Section 4 showed
+      that for the LDA this derivative is the potential <i>v</i><sub>xc</sub>.</li>
+    </ul>
+    <p>For the LDA, <i>e</i><sub>xc</sub> is the sum of an exchange part and a correlation part. The exchange part
+    is <i>e</i><sub>x</sub> = −<i>C</i><sub>x</sub>ρ<sup>4/3</sup> with <i>C</i><sub>x</sub> = 0.7386, and its
+    derivative is −(4/3)<i>C</i><sub>x</sub>ρ<sup>1/3</sup>. The correlation part is a longer formula of the same
+    kind (section 7). The figure evaluates both for one grid point.</p>
+    <p>The two numbers go separate ways. The numbers <i>v</i><sub><i>g</i></sub> are used in step 3 for the matrix
+    <b>V</b><sup>xc</sup>, the numbers <i>e</i><sub><i>g</i></sub> in step 4 for the energy.</p>
+    <p>Step 2 is the only place in the calculation at which the formula of the functional occurs. For another
+    functional of the same kind, only this formula changes. A functional that uses the gradient of the density
+    receives σ<sub><i>g</i></sub> as well and returns three numbers, <i>e</i><sub><i>g</i></sub>,
+    ∂<i>e</i>/∂ρ and ∂<i>e</i>/∂σ (section 4). Step 1 then has to supply σ<sub><i>g</i></sub>, and the sum in
+    step 3 has a second term.</p>
+  </div>
+  <figure class="fig">
+    <div class="cycle" style="margin-bottom:20px"><span class="st"><b>1</b>density</span><span class="st on"><b>2</b>functional</span><span class="st"><b>3</b>matrix</span><span class="st"><b>4</b>energy</span><span class="st"><b>5</b>orbitals</span><span class="back">repeated with the new density matrix until it no longer changes</span></div>
+    <div class="machine"><div class="io">ρ<sub><i>g</i></sub><small>the density at the point <i>g</i></small></div><span class="ar">→</span><div class="box">the functional<small>here: the LDA</small></div><span class="ar">→</span><div class="io"><i>e</i><sub><i>g</i></sub>, <i>v</i><sub><i>g</i></sub><small>the energy per volume and its derivative</small></div></div>
+    <div class="readout" id="rX5" aria-live="polite" style="margin:0 0 16px"></div>
+    <div class="controls"><div class="ctl"><span class="lab">grid points shown</span><div class="seg" id="segX5"><button data-v="9" class="on">nine of them</button><button data-v="60">all 60</button></div></div></div>
+    <div class="tablewrap"><table class="data" id="tX5"></table></div>
+    <figcaption><b class="fignum"></b>Step 2 in the first cycle: the LDA functional at the grid points, for the density of the first guess. ρ<sub><i>g</i></sub> in electrons per bohr<sup>3</sup>, <i>e</i><sub><i>g</i></sub> in <i>E</i><sub>h</sub> per bohr<sup>3</sup>, <i>v</i><sub><i>g</i></sub> in <i>E</i><sub>h</sub>. The marked row is the point for which the numbers are written out above the table.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s5.js"></script>
+</body>
+</html>

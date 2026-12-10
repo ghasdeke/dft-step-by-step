@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Coulomb energy and the two-electron integrals – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="In the Coulomb energy the density occurs twice, at the point r and at the point r′ (section 1). Each of the two is replaced by its sum over the density…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/two-electron.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Coulomb energy and the two-electron integrals – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/two-electron.html">
+<meta property="og:description" content="In the Coulomb energy the density occurs twice, at the point r and at the point r′ (section 1). Each of the two is replaced by its sum over the density…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The Coulomb energy and the two-electron integrals</h1>
+    <p>In the Coulomb energy the density occurs twice, at the point <b class="v">r</b> and at the point
+    <b class="v">r</b>′ (section 1). Each of the two is replaced by its sum over the density matrix; in the second
+    sum the indices are called κ and λ:</p>
+    <p class="eq"><i>J</i> = <span class="frac"><span>1</span><span>2</span></span> <span class="int">∫</span><span class="int">∫</span> <span class="frac"><span>ρ(<b class="v">r</b>) ρ(<b class="v">r</b>′)</span><span>|<b class="v">r</b> − <b class="v">r</b>′|</span></span> d<b class="v">r</b> d<b class="v">r</b>′
+    = <span class="frac"><span>1</span><span>2</span></span> <span class="sum"><span>∑</span><span>μν</span></span> <span class="sum"><span>∑</span><span>κλ</span></span> <i>P</i><sub>μν</sub> <i>P</i><sub>κλ</sub> (μν|κλ),</p>
+    <p class="eq">(μν|κλ) = <span class="int">∫</span><span class="int">∫</span> χ<sub>μ</sub>(<b class="v">r</b>) χ<sub>ν</sub>(<b class="v">r</b>)
+    <span class="frac"><span>1</span><span>|<b class="v">r</b> − <b class="v">r</b>′|</span></span>
+    χ<sub>κ</sub>(<b class="v">r</b>′) χ<sub>λ</sub>(<b class="v">r</b>′) d<b class="v">r</b> d<b class="v">r</b>′.</p>
+    <p>The integral (μν|κλ) is the repulsion between two clouds of charge: the product
+    χ<sub>μ</sub>χ<sub>ν</sub>, whose indices stand to the left of the bar, and the product
+    χ<sub>κ</sub>χ<sub>λ</sub> to the right of it. It is called a <em>two-electron integral</em>, because it runs
+    over the coordinates of two electrons. For Gaussian functions there are formulas for these integrals too.</p>
+    <p>In large molecules the difficulty is their number. With <i>n</i> basis functions there are
+    <i>m</i> = <i>n</i>(<i>n</i> + 1)/2 different products, because χ<sub>μ</sub>χ<sub>ν</sub> =
+    χ<sub>ν</sub>χ<sub>μ</sub>, and <i>m</i>(<i>m</i> + 1)/2 different integrals, because the two clouds can be
+    interchanged. For the two basis functions of helium these are 6 integrals (figure). For large <i>n</i> the
+    number approaches <i>n</i><sup>4</sup>/8, which exceeds 10<sup>11</sup> for 1000 basis functions.</p>
+  </div>
+  <figure class="fig">
+    <div class="picrow">
+      <div class="pic"><svg viewBox="0 0 120 64" aria-hidden="true"><ellipse cx="60" cy="32" rx="46" ry="26" fill="url(#cl)"/></svg>χ<sub>μ</sub>χ<sub>ν</sub> at <b class="v">r</b></div>
+      <div class="mid"><svg viewBox="0 0 120 30" aria-hidden="true"><path d="M44 15H10" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/><path d="M76 15H110" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/></svg>repulsion (μν|κλ)</div>
+      <div class="pic"><svg viewBox="0 0 120 64" aria-hidden="true"><ellipse cx="60" cy="32" rx="46" ry="26" fill="url(#cl)"/></svg>χ<sub>κ</sub>χ<sub>λ</sub> at <b class="v">r</b>′</div>
+    </div>
+    <div class="tablewrap" style="margin-top:18px"><table class="data" id="tEri"></table></div>
+    <figcaption><b class="fignum"></b>Above: a two-electron integral is the repulsion between two clouds of charge, each the product of two basis functions. Below: the six different two-electron integrals of the helium atom with its two basis functions (basis set 6-31G).</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s2.js"></script>
+</body>
+</html>

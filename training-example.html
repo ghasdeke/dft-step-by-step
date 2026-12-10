@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training: a small example – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The procedure can be followed with the network of two steps. The reference data are here the values of Fx(s) of PBE at the 31 points s = 0, 0.1, …, 3…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/training-example.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Training: a small example – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/training-example.html">
+<meta property="og:description" content="The procedure can be followed with the network of two steps. The reference data are here the values of Fx(s) of PBE at the 31 points s = 0, 0.1, …, 3…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Training: a small example</h1>
+    <p>The procedure can be followed with the network of two steps. The reference data are here the values of
+    <i>F</i><sub>x</sub>(<i>s</i>) of PBE at the 31 points <i>s</i> = 0, 0.1, …, 3 (dots), and <i>D</i> is the sum
+    of the squared deviations of the network from these values.</p>
+    <p>At the start <i>v</i><sub>1</sub> = <i>v</i><sub>2</sub> = 0, so that the network gives <i>y</i> = 1 for
+    every <i>s</i>, the enhancement factor of the LDA. Each step of the training calculates the seven derivatives
+    ∂<i>D</i>/∂<i>p</i><sub><i>i</i></sub> and changes every parameter by −η ∂<i>D</i>/∂<i>p</i><sub><i>i</i></sub>,
+    with η = 0.01. The table shows the parameters, their derivatives and the changes that follow from them.</p>
+    <p>The first step lowers <i>D</i> from 3.75 to 0.41. After that the progress becomes slower. After 10,000
+    steps the network differs from <i>F</i><sub>x</sub> by less than 0.005, and the parameters are close to
+    those of the page “What a neural network is”.</p>
+    <p>The training of a functional proceeds in the same way, with hundreds of thousands of parameters, and each
+    value of <i>D</i> requires the energies of all molecules of the reference data.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl"><span class="lab">training</span><div id="bT8"><button class="btn primary" data-n="1">1 step</button> <button class="btn" data-n="10">10 steps</button> <button class="btn" data-n="100">100 steps</button> <button class="btn" data-n="1000">1000 steps</button> <button class="btn" data-n="10000">10,000 steps</button> <button class="btn" data-n="0">Start again</button></div></div></div>
+    <div class="keys"><span class="key"><span class="dot" style="background:#c98500"></span>reference data: <i>F</i><sub>x</sub> of PBE at 31 points</span><span class="key"><span class="sw blue"></span>the network</span></div>
+    <canvas class="plot low" id="cT8" role="img" aria-label="The reference data, 31 values of the enhancement factor of PBE, and the network at the present stage of the training"></canvas>
+    <div class="readout" id="rP8" aria-live="polite"></div>
+    <div class="tablewrap"><table class="data" id="tP8"></table></div>
+    <figcaption><b class="fignum"></b>The training of a network with two steps and seven parameters, <i>y</i> = <i>c</i> + <i>v</i><sub>1</sub> <i>g</i>(<i>w</i><sub>1</sub><i>s</i> + <i>b</i><sub>1</sub>) + <i>v</i><sub>2</sub> <i>g</i>(<i>w</i><sub>2</sub><i>s</i> + <i>b</i><sub>2</sub>). The last column of the table is −η ∂<i>D</i>/∂<i>p</i> with η = 0.01, the amount by which the parameter changes in the next step.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s8.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources and further reading – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/sources.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sources and further reading – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/sources.html">
+<meta property="og:description" content="">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Sources and further reading</h1>
+    <h2>Textbooks and overviews</h2>
+    <ol class="refs">
+      <li>W. Koch and M. C. Holthausen, <i>A Chemist's Guide to Density Functional Theory</i>, Wiley-VCH, Weinheim, 2nd edn, 2001.</li>
+      <li>A. Szabo and N. S. Ostlund, <i>Modern Quantum Chemistry</i>, Dover, Mineola, 1996. (Hartree–Fock theory, integrals over Gaussian functions.)</li>
+      <li>T. Helgaker, P. Jørgensen and J. Olsen, <i>Molecular Electronic-Structure Theory</i>, Wiley, Chichester, 2000.</li>
+      <li>K. Burke, <i>J. Chem. Phys.</i>, 2012, <b>136</b>, 150901. (Perspective on density functional theory.)</li>
+      <li>A. J. Cohen, P. Mori-Sánchez and W. Yang, <i>Chem. Rev.</i>, 2012, <b>112</b>, 289–320. (Self-interaction and static correlation.)</li>
+      <li>N. Mardirossian and M. Head-Gordon, <i>Mol. Phys.</i>, 2017, <b>115</b>, 2315–2372. (Overview and test of 200 functionals.)</li>
+      <li>M. Bursch, J.-M. Mewes, A. Hansen and S. Grimme, <i>Angew. Chem., Int. Ed.</i>, 2022, <b>61</b>, e202205735. (Practical guide to the choice of method.)</li>
+    </ol>
+    <h2>The theory and its implementation</h2>
+    <ol class="refs" start="8">
+      <li>P. Hohenberg and W. Kohn, <i>Phys. Rev.</i>, 1964, <b>136</b>, B864–B871.</li>
+      <li>W. Kohn and L. J. Sham, <i>Phys. Rev.</i>, 1965, <b>140</b>, A1133–A1138.</li>
+      <li>J. A. Pople, P. M. W. Gill and B. G. Johnson, <i>Chem. Phys. Lett.</i>, 1992, <b>199</b>, 557–560. (The Kohn–Sham equations in a basis set; the matrix <b>V</b><sup>xc</sup> for GGAs.)</li>
+      <li>B. G. Johnson, P. M. W. Gill and J. A. Pople, <i>J. Chem. Phys.</i>, 1993, <b>98</b>, 5612–5626. (A test of six functionals; the paper also describes the implementation, including the forces.)</li>
+      <li>A. D. Becke, <i>J. Chem. Phys.</i>, 1988, <b>88</b>, 2547–2553. (Grids for molecules.)</li>
+      <li>V. I. Lebedev and D. N. Laikov, <i>Dokl. Math.</i>, 1999, <b>59</b>, 477–481. (Points on the sphere.)</li>
+      <li>P. Pulay, <i>Mol. Phys.</i>, 1969, <b>17</b>, 197–204. (Analytic forces.)</li>
+      <li>P. Pulay, <i>Chem. Phys. Lett.</i>, 1980, <b>73</b>, 393–398. (DIIS, the common method to speed up the convergence of the cycles.)</li>
+      <li>S. Lehtola, C. Steigemann, M. J. T. Oliveira and M. A. L. Marques, <i>SoftwareX</i>, 2018, <b>7</b>, 1–5. (The library Libxc.)</li>
+    </ol>
+    <h2>Functionals</h2>
+    <ol class="refs" start="17">
+      <li>P. A. M. Dirac, <i>Proc. Cambridge Philos. Soc.</i>, 1930, <b>26</b>, 376–385. (Exchange in the Thomas–Fermi model of the atom; the formula for the exchange energy of the uniform electron gas goes back to this paper.)</li>
+      <li>D. M. Ceperley and B. J. Alder, <i>Phys. Rev. Lett.</i>, 1980, <b>45</b>, 566–569.</li>
+      <li>S. H. Vosko, L. Wilk and M. Nusair, <i>Can. J. Phys.</i>, 1980, <b>58</b>, 1200–1211.</li>
+      <li>J. P. Perdew and Y. Wang, <i>Phys. Rev. B</i>, 1992, <b>45</b>, 13244–13249.</li>
+      <li>A. D. Becke, <i>Phys. Rev. A</i>, 1988, <b>38</b>, 3098–3100. (B88.)</li>
+      <li>J. P. Perdew, <i>Phys. Rev. B</i>, 1986, <b>33</b>, 8822–8824. (P86, the correlation part of BP86.)</li>
+      <li>C. Lee, W. Yang and R. G. Parr, <i>Phys. Rev. B</i>, 1988, <b>37</b>, 785–789. (LYP.)</li>
+      <li>E. H. Lieb and S. Oxford, <i>Int. J. Quantum Chem.</i>, 1981, <b>19</b>, 427–439. (The Lieb–Oxford bound.)</li>
+      <li>J. P. Perdew, K. Burke and M. Ernzerhof, <i>Phys. Rev. Lett.</i>, 1996, <b>77</b>, 3865–3868. (PBE.)</li>
+      <li>A. D. Becke, <i>J. Chem. Phys.</i>, 1993, <b>98</b>, 5648–5652. (B3, the hybrid functional with three parameters.)</li>
+      <li>P. J. Stephens, F. J. Devlin, C. F. Chabalowski and M. J. Frisch, <i>J. Phys. Chem.</i>, 1994, <b>98</b>, 11623–11627. (B3LYP.)</li>
+      <li>C. Adamo and V. Barone, <i>J. Chem. Phys.</i>, 1999, <b>110</b>, 6158–6170. (PBE0.)</li>
+      <li>A. D. Becke, <i>J. Chem. Phys.</i>, 1997, <b>107</b>, 8554–8560. (B97.)</li>
+      <li>J. Tao, J. P. Perdew, V. N. Staroverov and G. E. Scuseria, <i>Phys. Rev. Lett.</i>, 2003, <b>91</b>, 146401. (TPSS.)</li>
+      <li>J. Sun, A. Ruzsinszky and J. P. Perdew, <i>Phys. Rev. Lett.</i>, 2015, <b>115</b>, 036402. (SCAN.)</li>
+      <li>J. W. Furness, A. D. Kaplan, J. Ning, J. P. Perdew and J. Sun, <i>J. Phys. Chem. Lett.</i>, 2020, <b>11</b>, 8208–8215. (r<sup>2</sup>SCAN.)</li>
+      <li>J. Heyd, G. E. Scuseria and M. Ernzerhof, <i>J. Chem. Phys.</i>, 2003, <b>118</b>, 8207–8215; A. V. Krukau, O. A. Vydrov, A. F. Izmaylov and G. E. Scuseria, <i>J. Chem. Phys.</i>, 2006, <b>125</b>, 224106. (HSE06.)</li>
+      <li>T. Yanai, D. P. Tew and N. C. Handy, <i>Chem. Phys. Lett.</i>, 2004, <b>393</b>, 51–57. (CAM-B3LYP.)</li>
+      <li>Y. Zhao and D. G. Truhlar, <i>Theor. Chem. Acc.</i>, 2008, <b>120</b>, 215–241. (M06-2X.)</li>
+      <li>N. Mardirossian and M. Head-Gordon, <i>Phys. Chem. Chem. Phys.</i>, 2014, <b>16</b>, 9904–9924 (ωB97X-V); <i>J. Chem. Phys.</i>, 2015, <b>142</b>, 074111 (B97M-V); <i>J. Chem. Phys.</i>, 2016, <b>144</b>, 214110 (ωB97M-V).</li>
+      <li>S. Grimme, J. Antony, S. Ehrlich and H. Krieg, <i>J. Chem. Phys.</i>, 2010, <b>132</b>, 154104 (D3); S. Grimme, S. Ehrlich and L. Goerigk, <i>J. Comput. Chem.</i>, 2011, <b>32</b>, 1456–1465 (damping); E. Caldeweyher, S. Ehlert, A. Hansen, H. Neugebauer, S. Spicher, C. Bannwarth and S. Grimme, <i>J. Chem. Phys.</i>, 2019, <b>150</b>, 154122 (D4).</li>
+      <li>O. A. Vydrov and T. Van Voorhis, <i>J. Chem. Phys.</i>, 2010, <b>133</b>, 244103. (VV10.)</li>
+      <li>S. Grimme, <i>J. Chem. Phys.</i>, 2006, <b>124</b>, 034108. (B2PLYP, a double-hybrid functional.)</li>
+      <li>J. P. Perdew and K. Schmidt, <i>AIP Conf. Proc.</i>, 2001, <b>577</b>, 1–20. (The ladder of functionals.)</li>
+      <li>L. Goerigk, A. Hansen, C. Bauer, S. Ehrlich, A. Najibi and S. Grimme, <i>Phys. Chem. Chem. Phys.</i>, 2017, <b>19</b>, 32184–32215. (The test set GMTKN55.)</li>
+      <li>A. Karton, N. Sylvetsky and J. M. L. Martin, <i>J. Comput. Chem.</i>, 2017, <b>38</b>, 2063–2075. (The test set W4-17.)</li>
+      <li>J. Kirkpatrick <i>et al.</i>, <i>Science</i>, 2021, <b>374</b>, 1385–1389. (DM21.)</li>
+      <li>H. Zhao, T. Gould and S. Vuckovic, <i>Phys. Chem. Chem. Phys.</i>, 2024, <b>26</b>, 12289–12298. (DM21 for compounds of transition metals.)</li>
+      <li>G. Luise, C.-W. Huang, T. Vogels <i>et al.</i>, arXiv:2506.14665, version 6 of 21 April 2026. (Skala.)</li>
+    </ol>
+    <h2>Data and programs</h2>
+    <ol class="refs" start="46">
+      <li>S. J. Chakravorty, S. R. Gwaltney, E. R. Davidson, F. A. Parpia and C. Froese Fischer, <i>Phys. Rev. A</i>, 1993, <b>47</b>, 3649–3670. (Total and correlation energies of atoms.)</li>
+      <li>W. Kołos and L. Wolniewicz, <i>J. Chem. Phys.</i>, 1968, <b>49</b>, 404–410; J. S. Sims and S. A. Hagstrom, <i>J. Chem. Phys.</i>, 2006, <b>124</b>, 094101. (Energy of the hydrogen molecule.)</li>
+      <li>S. Kotochigova, Z. H. Levine, E. L. Shirley, M. D. Stiles and C. W. Clark, <i>Phys. Rev. A</i>, 1997, <b>55</b>, 191–199. (LDA energies of atoms; the atomic reference data of NIST.)</li>
+      <li>K. P. Huber and G. Herzberg, <i>Constants of Diatomic Molecules</i>, Van Nostrand Reinhold, New York, 1979. (Bond length and vibrational wavenumber of H<sub>2</sub>.)</li>
+      <li>R. A. Aziz, <i>J. Chem. Phys.</i>, 1993, <b>99</b>, 4518–4525 (interaction of two argon atoms); A. Kumar and W. J. Meath, <i>Mol. Phys.</i>, 1985, <b>54</b>, 823–833 (<i>C</i><sub>6</sub> coefficients).</li>
+      <li>Q. Sun <i>et al.</i>, <i>J. Chem. Phys.</i>, 2020, <b>153</b>, 024109. (The program PySCF.)</li>
+      <li>F. Neese, <i>WIREs Comput. Mol. Sci.</i>, 2022, <b>12</b>, e1606. (The program ORCA.)</li>
+      <li>D. B. Williams-Young, W. A. de Jong, H. J. J. van Dam and C. Yang, <i>Front. Chem.</i>, 2020, <b>8</b>, 581058. (The library GauXC.)</li>
+    </ol>
+  </div>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

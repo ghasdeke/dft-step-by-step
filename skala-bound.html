@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skala: a factor between 0 and 2 – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The last operation of the network is f = 2g(z/2). Here z is the number that the stages before deliver for the grid point, and g is the smooth step of the…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/skala-bound.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Skala: a factor between 0 and 2 – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/skala-bound.html">
+<meta property="og:description" content="The last operation of the network is f = 2g(z/2). Here z is the number that the stages before deliver for the grid point, and g is the smooth step of the…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Skala: a factor between 0 and 2</h1>
+    <p>The last operation of the network is <i>f</i> = 2<i>g</i>(<i>z</i>/2). Here <i>z</i> is the number that
+    the stages before deliver for the grid point, and <i>g</i> is the smooth step of the page “What a neural
+    network is”. Since <i>g</i> lies between 0 and 1, <i>f</i> lies between 0 and 2, whatever the values of the
+    parameters are (figure). For <i>z</i> = 0 the factor is 1, and the energy per volume is that of the LDA
+    exchange.</p>
+    <p>According to the authors, this keeps the functional within the Lieb–Oxford bound, the exact condition
+    that also fixes κ in PBE (section 7). Section 7 stated the bound for the exchange energy; it holds for
+    exchange and correlation together as well: <i>E</i><sub>xc</sub> of no density can be more negative than
+    2.273 times its LDA exchange energy, <span class="nw">−<i>C</i><sub>x</sub>&thinsp;∫&thinsp;ρ<sup>4/3</sup>&thinsp;d<b class="v">r</b></span>.</p>
+    <p>For a closed-shell molecule the connection can be seen from the form of the previous page. If <i>f</i>
+    does not exceed 2 at any point, <i>E</i><sub>xc</sub> cannot be more negative than twice the LDA exchange
+    energy. The bound then holds for every closed-shell density, whatever the values of the parameters are.
+    In PBE the same is achieved by the limit 1 + κ = 1.804 of <i>F</i><sub>x</sub>.</p>
+    <p>A condition that is built into the form in this way does not have to be learned from data and cannot be
+    lost in the training.</p>
+  </div>
+  <figure class="fig">
+    <canvas class="plot low" id="cS8" role="img" aria-label="The function 2 g of z over 2 against z; it rises from 0 to 2"></canvas>
+    <figcaption><b class="fignum"></b>The last operation of the network of Skala: <i>f</i> = 2<i>g</i>(<i>z</i>/2) with <i>g</i>(<i>z</i>) = 1/(1 + e<sup>−<i>z</i></sup>). Whatever number <i>z</i> the earlier stages deliver, <i>f</i> lies between 0 and 2 (dashed lines).</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s8.js"></script>
+</body>
+</html>

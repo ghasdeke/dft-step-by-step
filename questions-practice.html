@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questions that often come up: practice – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Why does the energy change with the grid? Exc is a numerical integral, and its error becomes smaller as points are added. Energies should therefore only…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/questions-practice.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Questions that often come up: practice – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/questions-practice.html">
+<meta property="og:description" content="Why does the energy change with the grid? Exc is a numerical integral, and its error becomes smaller as points are added. Energies should therefore only…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Questions that often come up: practice</h1>
+    <p><b>Why does the energy change with the grid?</b> <i>E</i><sub>xc</sub> is a numerical integral, and its
+    error becomes smaller as points are added. Energies should therefore only be compared if they were
+    calculated with the same grid. Meta-GGA functionals and properties that depend on small energy differences,
+    such as low vibrational frequencies, need finer grids.</p>
+    <p><b>Why is a calculation with a GGA often faster than a Hartree–Fock calculation, although it needs a
+    grid?</b> It needs no exchange matrix. The Coulomb matrix alone can be calculated by fast approximate methods
+    (density fitting), and the work on the grid grows only in proportion to the size of the molecule. Hybrid
+    functionals need the exchange matrix again and lose this advantage.</p>
+    <p><b>Which functional should I use?</b> There is no general answer, but there is a common strategy. The
+    geometry is optimized with a GGA or meta-GGA and a dispersion correction, and the energy is then calculated
+    at this geometry with a hybrid functional and a larger basis set. For a new class of compounds it is worth
+    checking the literature for tests, or comparing a few cases with a more accurate method. A practical guide is
+    the article by Bursch <i>et al.</i> in the list of sources.</p>
+    <p><b>What about molecules with unpaired electrons?</b> The electrons of the two spins are given separate
+    orbitals and densities. The functional then receives the ingredients for each spin (section 8), and there are
+    two Kohn–Sham matrices. The program of these pages is restricted to closed shells.</p>
+  </div>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

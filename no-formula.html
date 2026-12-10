@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why this integral has no formula – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The integrals of section 2 are obtained from formulas. The integral for Exc is not, and the reason lies in the way in which the density enters.">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/no-formula.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why this integral has no formula – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/no-formula.html">
+<meta property="og:description" content="The integrals of section 2 are obtained from formulas. The integral for Exc is not, and the reason lies in the way in which the density enters.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Why this integral has no formula</h1>
+    <p>The integrals of section 2 are obtained from formulas. The integral for <i>E</i><sub>xc</sub> is not, and
+    the reason lies in the way in which the density enters.</p>
+    <p>In the Coulomb energy the density occurs as the product ρ(<b class="v">r</b>)&thinsp;ρ(<b class="v">r</b>′).
+    Each of the two densities is a sum over products of basis functions, and the product of the two sums can be
+    multiplied out. Every term then contains four Gaussian functions and is a two-electron integral, for which a
+    formula exists.</p>
+    <p>In the exchange energy of the LDA the density occurs as the power ρ<sup>4/3</sup>:</p>
+    <p class="eq">ρ(<b class="v">r</b>)<sup>4/3</sup> = <span class="bigp">(</span><span class="sum"><span>∑</span><span>μν</span></span> <i>P</i><sub>μν</sub> χ<sub>μ</sub>(<b class="v">r</b>) χ<sub>ν</sub>(<b class="v">r</b>)<span class="bigp">)</span><sup>4/3</sup>.</p>
+    <p>A sum that is raised to the power 4/3 cannot be multiplied out. The result is not a sum of Gaussians, and
+    no formula is known for its integral. The same is true of the correlation part and of the other
+    functionals.</p>
+    <p>The integral is therefore calculated numerically. The next page describes how.</p>
+  </div>
+  <figure class="fig">
+    <div class="cards" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div class="card"><b class="t">Coulomb energy <i>J</i></b>the density enters as a product<span class="sym">ρ(<b class="v">r</b>)&thinsp;ρ(<b class="v">r</b>′)</span>the two sums can be multiplied out<span class="sym" style="font-size:17px">∑&thinsp;∑&thinsp;<i>P</i><sub>μν</sub><i>P</i><sub>κλ</sub>&thinsp;χ<sub>μ</sub>χ<sub>ν</sub>&thinsp;χ<sub>κ</sub>χ<sub>λ</sub></span>every term is a two-electron integral with a formula</div>
+      <div class="card new"><b class="t">exchange energy of the LDA</b>the density enters as a power<span class="sym">ρ(<b class="v">r</b>)<sup>4/3</sup></span>the sum cannot be multiplied out<span class="sym" style="font-size:17px">(∑&thinsp;<i>P</i><sub>μν</sub>&thinsp;χ<sub>μ</sub>χ<sub>ν</sub>)<sup>4/3</sup></span>no formula: the integral is calculated numerically</div>
+    </div>
+    <figcaption><b class="fignum"></b>The density in the Coulomb energy and in the exchange energy of the LDA. In both, ρ is the sum ∑&thinsp;<i>P</i><sub>μν</sub>&thinsp;χ<sub>μ</sub>χ<sub>ν</sub> over products of Gaussian basis functions.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s3.js"></script>
+</body>
+</html>

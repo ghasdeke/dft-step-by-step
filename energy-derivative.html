@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The matrix F is the derivative of the energy – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The other terms of the energy can be differentiated with respect to the density matrix in the same way. Section 2 wrote them with P:">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/energy-derivative.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The matrix F is the derivative of the energy – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/energy-derivative.html">
+<meta property="og:description" content="The other terms of the energy can be differentiated with respect to the density matrix in the same way. Section 2 wrote them with P:">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The matrix <b>F</b> is the derivative of the energy</h1>
+    <p>The other terms of the energy can be differentiated with respect to the density matrix in the same way.
+    Section 2 wrote them with <b>P</b>:</p>
+    <p class="eq"><i>T</i><sub>s</sub> + <i>V</i><sub>ne</sub> = <span class="sum"><span>∑</span><span>μν</span></span> <i>P</i><sub>μν</sub> <i>h</i><sub>μν</sub>,
+    <span style="display:inline-block;margin-left:2em"><i>J</i> = <span class="frac"><span>1</span><span>2</span></span> <span class="sum"><span>∑</span><span>μν</span></span> <i>P</i><sub>μν</sub> <i>J</i><sub>μν</sub>,</span>
+    <span class="eqnote"><i>J</i><sub>μν</sub> = <span class="sum"><span>∑</span><span>κλ</span></span> <i>P</i><sub>κλ</sub> (μν|κλ).</span></p>
+    <p>The first sum contains each element <i>P</i><sub>μν</sub> once, and its derivative is
+    <i>h</i><sub>μν</sub>. The Coulomb energy contains the density matrix twice, in the sum and in
+    <i>J</i><sub>μν</sub>. A change of one element acts in both places. The two contributions are equal, because
+    (μν|κλ) = (κλ|μν), and together they cancel the factor ½, as they did for the Hartree potential. The derivative of <i>J</i> is
+    <i>J</i><sub>μν</sub>.</p>
+    <p>Together with the result of the previous page, the derivative of the whole energy is</p>
+    <p class="eq"><span class="frac"><span>∂<i>E</i></span><span>∂<i>P</i><sub>μν</sub></span></span> = <i>h</i><sub>μν</sub> + <i>J</i><sub>μν</sub> + <i>V</i><sub>μν</sub><sup>xc</sup> = <i>F</i><sub>μν</sub>.</p>
+    <p>The matrix <b>F</b> of section 1 is the derivative of the energy with respect to the density matrix. When
+    the density matrix changes by small amounts Δ<i>P</i><sub>μν</sub>, the energy therefore changes by
+    Δ<i>E</i> ≈ ∑ <i>F</i><sub>μν</sub> Δ<i>P</i><sub>μν</sub>.</p>
+  </div>
+  <figure class="fig">
+    <div class="tablewrap"><table class="data" id="tED"></table></div>
+    <div class="readout" id="rED" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The three parts of the matrix <b>F</b> and their sum for a helium atom (LDA, basis set 6-31G, end of the calculation), in hartree. The last column is the derivative of the energy with respect to <i>P</i><sub>μν</sub>, obtained from two values of the energy without the use of any matrix.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s4.js"></script>
+</body>
+</html>

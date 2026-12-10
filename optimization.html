@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding the geometry – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="A geometry optimization searches for the geometry at which the gradient of the energy is zero. It starts from a guessed geometry and repeats four steps:">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/optimization.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Finding the geometry – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/optimization.html">
+<meta property="og:description" content="A geometry optimization searches for the geometry at which the gradient of the energy is zero. It starts from a guessed geometry and repeats four steps:">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Finding the geometry</h1>
+    <p>A geometry optimization searches for the geometry at which the gradient of the energy is zero. It starts
+    from a guessed geometry and repeats four steps:</p>
+    <ol>
+      <li>a complete calculation of the energy for the present geometry;</li>
+      <li>the gradient of the energy;</li>
+      <li>if all components of the gradient are smaller than a threshold, the geometry is accepted;</li>
+      <li>otherwise the nuclei are moved, and the procedure starts again.</li>
+    </ol>
+    <p>How far should the nuclei be moved? Near the minimum the curve is nearly a parabola, for which
+    d<i>E</i>/d<i>R</i> = <i>k</i>(<i>R</i> − <i>R</i><sub>e</sub>) (page “Bond length, force constant and
+    vibration”). Solved for the bond length, this is
+    <i>R</i><sub>e</sub> = <i>R</i> − (d<i>E</i>/d<i>R</i>)/<i>k</i>. If the force constant <i>k</i> were known,
+    one step of the length</p>
+    <p class="eq">Δ<i>R</i> = −<span class="frac"><span>d<i>E</i>/d<i>R</i></span><span><i>k</i></span></span></p>
+    <p>would lead straight to the minimum.</p>
+    <p>The force constant is not known at the start, so that the first step uses a guess. From the second
+    geometry on, <i>k</i> is estimated from the last two gradients. With <i>g</i> = d<i>E</i>/d<i>R</i> at the
+    geometries <i>R</i><sub>1</sub> and <i>R</i><sub>2</sub>, the slope of <i>g</i> between them is</p>
+    <p class="eq"><i>k</i> ≈ <span class="frac"><span><i>g</i>(<i>R</i><sub>2</sub>) − <i>g</i>(<i>R</i><sub>1</sub>)</span><span><i>R</i><sub>2</sub> − <i>R</i><sub>1</sub></span></span>.</p>
+    <p>Far from the minimum the curve is not a parabola, and the estimate can mislead. At large distances the
+    curve bends the other way. The estimate of <i>k</i> is then negative or very small. With a negative
+    <i>k</i> the formula would send the nuclei away from the minimum, and with a very small one much too far.
+    Two simple rules guard against this. An estimate below 0.05&nbsp;<i>E</i><sub>h</sub>&nbsp;bohr<sup>−2</sup> is
+    replaced by this value, so that the step always goes downhill. And no step is longer than
+    0.5&nbsp;bohr.</p>
+    <p>For molecules with many atoms the force constants form a matrix, the Hessian, which is built up from the
+    gradients of successive geometries in the same way. An optimization of a molecule with a few dozen atoms
+    typically needs 10 to 50 steps, each of them a complete calculation with its gradient.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl"><span class="lab">method</span><div class="seg" id="segO6"><button data-v="HF">Hartree–Fock</button><button data-v="LDA">LDA</button><button data-v="PBE" class="on">PBE</button><button data-v="PBE0">PBE0</button></div></div>
+    <div class="ctl wide"><label for="sO6">starting distance: <span class="val" id="vO6"></span></label><input type="range" id="sO6" min="0.8" max="3.6" step="0.05" value="2.6"></div>
+    <div class="ctl"><span class="lab">&nbsp;</span><div><button class="btn primary" id="bO6n">Next step</button> <button class="btn" id="bO6r">To the end</button></div></div></div>
+    <div class="sub">energy <i>E</i> (<i>E</i><sub>h</sub>) against the distance <i>R</i> between the nuclei (bohr); the dots are the geometries visited</div>
+    <canvas class="plot low" id="cO6" role="img" aria-label="The energy curve of the hydrogen molecule with the geometries visited by the optimization"></canvas>
+    <div class="tablewrap"><table class="data wrap" id="tO6"></table></div>
+    <div class="readout" id="rO6" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>Optimization of the bond length of a hydrogen molecule (basis set 6-31G). The first step uses a guessed force constant of 0.5&nbsp;<i>E</i><sub>h</sub>&nbsp;bohr<sup>−2</sup>. The optimization ends when |d<i>E</i>/d<i>R</i>| is below 3 × 10<sup>−4</sup>&nbsp;<i>E</i><sub>h</sub>&nbsp;bohr<sup>−1</sup>. Force constants in <i>E</i><sub>h</sub>&nbsp;bohr<sup>−2</sup>.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s6.js"></script>
+</body>
+</html>

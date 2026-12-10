@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Line 5: the derivative with respect to σ – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Line 3 of the routine is a product, e = exLDA(ρ) Fx(s2). The input σ occurs in it at one place only, in s2 (scheme). When σ changes and ρ stays the same,…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/pbe-derivative-sigma.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Line 5: the derivative with respect to σ – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/pbe-derivative-sigma.html">
+<meta property="og:description" content="Line 3 of the routine is a product, e = exLDA(ρ) Fx(s2). The input σ occurs in it at one place only, in s2 (scheme). When σ changes and ρ stays the same,…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Line 5: the derivative with respect to σ</h1>
+    <p>Line 3 of the routine is a product, <i>e</i> = <i>e</i><sub>x</sub><sup>LDA</sup>(ρ) <i>F</i><sub>x</sub>(<i>s</i><sup>2</sup>).
+    The input σ occurs in it at one place only, in <i>s</i><sup>2</sup> (scheme). When σ changes and ρ stays the
+    same, <i>e</i><sub>x</sub><sup>LDA</sup> stays the same, and the chain rule gives</p>
+    <p class="eq"><span class="frac"><span>∂<i>e</i></span><span>∂σ</span></span> = <i>e</i><sub>x</sub><sup>LDA</sup> <span class="frac"><span>d<i>F</i><sub>x</sub></span><span>d(<i>s</i><sup>2</sup>)</span></span> <span class="frac"><span>∂(<i>s</i><sup>2</sup>)</span><span>∂σ</span></span>.</p>
+    <p>The first of the two derivatives is <i>F</i>′<sub>x</sub> of line 2. With the abbreviation
+    <i>u</i> = 1 + μ<i>s</i><sup>2</sup>/κ, line 2 reads <i>F</i><sub>x</sub> = 1 + κ − κ/<i>u</i>. The derivative of
+    −κ/<i>u</i> with respect to <i>u</i> is κ/<i>u</i><sup>2</sup>, the derivative of <i>u</i> with respect to
+    <i>s</i><sup>2</sup> is μ/κ, and their product is <i>F</i>′<sub>x</sub> = μ/<i>u</i><sup>2</sup>.</p>
+    <p>The second follows from line 1. There <i>s</i><sup>2</sup> is σ multiplied by a factor that does not
+    contain σ, so that ∂(<i>s</i><sup>2</sup>)/∂σ = 1/(4<i>k</i><sub>F</sub><sup>2</sup>ρ<sup>2</sup>). Together,</p>
+    <p class="eq"><span class="frac"><span>∂<i>e</i></span><span>∂σ</span></span> = <span class="frac"><span><i>e</i><sub>x</sub><sup>LDA</sup> <i>F</i>′<sub>x</sub></span><span>4<i>k</i><sub>F</sub><sup>2</sup>ρ<sup>2</sup></span></span>,</p>
+    <p>which is line 5. The formula contains no division by σ and can be used at points where the gradient is
+    zero.</p>
+  </div>
+  <figure class="fig">
+    <div class="schemelab">How <i>e</i> depends on σ: one path</div>
+    <div class="chain four"><div class="tb new">σ</div><span class="ar"></span><div class="tb"><i>s</i><sup>2</sup><small>line 1</small></div><span class="ar"></span><div class="tb"><i>F</i><sub>x</sub><small>line 2</small></div><span class="ar"></span><div class="tb"><i>e</i><small>line 3</small></div></div>
+    <div class="schemelab">How <i>e</i> depends on ρ: two paths</div>
+    <div class="chain four"><div class="tb new">ρ</div><span class="ar"></span><div class="tb"><i>s</i><sup>2</sup><small>line 1</small></div><span class="ar"></span><div class="tb"><i>F</i><sub>x</sub><small>line 2</small></div><span class="ar"></span><div class="tb"><i>e</i><small>line 3</small></div></div>
+    <div class="chain" style="margin-top:8px"><div class="tb new">ρ</div><span class="ar"></span><div class="tb"><i>e</i><sub>x</sub><sup>LDA</sup><small>line 3</small></div><span class="ar"></span><div class="tb"><i>e</i><small>line 3</small></div></div>
+    <figcaption><b class="fignum"></b>The paths by which the two inputs of the routine reach its result <i>e</i>. Each arrow contributes one derivative to the chain rule. The two paths of ρ are the subject of the next page.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

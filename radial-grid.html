@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where to place the points – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Equally spaced points do not suit an atom well. The integrand changes rapidly near the nucleus and slowly far from it, so that points are missing in the…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/radial-grid.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Where to place the points – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/radial-grid.html">
+<meta property="og:description" content="Equally spaced points do not suit an atom well. The integrand changes rapidly near the nucleus and slowly far from it, so that points are missing in the…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Where to place the points</h1>
+    <p>Equally spaced points do not suit an atom well. The integrand changes rapidly near the nucleus and slowly
+    far from it, so that points are missing in the one region and wasted in the other.</p>
+    <p>Becke (1988) obtained better points by a substitution. The distance, in bohr, is written as
+    <i>r</i> = (1 + <i>t</i>)/(1 − <i>t</i>). While the new variable <i>t</i> runs from −1 to 1, <i>r</i> runs
+    from 0 to infinity, and for any integrand <i>f</i>(<i>r</i>)</p>
+    <p class="eq"><span class="int">∫</span><span class="lim"><span>∞</span><span>0</span></span> <i>f</i>(<i>r</i>) d<i>r</i> = <span class="int">∫</span><span class="lim"><span>1</span><span>−1</span></span> <i>f</i>(<i>r</i>(<i>t</i>)) <span class="frac"><span>d<i>r</i></span><span>d<i>t</i></span></span> d<i>t</i>,
+    <span class="eqnote"><span class="frac"><span>d<i>r</i></span><span>d<i>t</i></span></span> = <span class="frac"><span>2</span><span>(1 − <i>t</i>)<sup>2</sup></span></span>.</span></p>
+    <p>The points are now chosen on the <i>t</i> axis, as the cosines of equally spaced angles. Converted to
+    <i>r</i>, they lie close together near the nucleus and far apart at large distances; the outermost ones lie
+    so far out that no part of the density is left out. The weight of every point contains the factor
+    d<i>r</i>/d<i>t</i>, which grows with <i>r</i> and makes up for the wider spacing.</p>
+    <p>With 20 radii, Becke's points give the exchange energy of the helium atom to about
+    10<sup>−6</sup>&nbsp;<i>E</i><sub>h</sub>. Twenty equally spaced points between 0 and 6&nbsp;bohr are wrong by
+    0.016&nbsp;<i>E</i><sub>h</sub>.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl"><span class="lab">radii</span><div class="seg" id="segQ"><button data-v="u">equally spaced</button><button data-v="b" class="on">Becke</button></div></div>
+    <div class="ctl wide"><label for="sQ">number of points: <span class="val" id="vQ"></span></label><input type="range" id="sQ" min="4" max="60" step="1" value="12"></div></div>
+    <div class="sub">the integrand 4π<i>r</i><sup>2</sup><i>e</i><sub>x</sub>(<i>r</i>) and the points at which it is evaluated; for Becke's radii, the upper line shows the points on the <i>t</i> axis</div>
+    <canvas class="plot low" id="cQa" role="img" aria-label="The integrand of the exchange energy of the helium atom with the grid points"></canvas>
+    <div class="sub">error of the sum against the number of points</div>
+    <div class="keys"><span class="key"><span class="sw red"></span>equally spaced, 0 to 6 bohr</span><span class="key"><span class="sw thin"></span>Becke</span></div>
+    <canvas class="plot half" id="cQb" role="img" aria-label="Error of the numerical integration against the number of points for the two choices of radii"></canvas>
+    <div class="readout" id="rQ" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>Numerical integration of the LDA exchange energy of a helium atom with two kinds of radii. Above: the integrand (grey curve) and the points; for Becke's radii each point on the <i>t</i> axis is joined to its radius <i>r</i>, and radii beyond 6&nbsp;bohr lie outside the plot. Below: the error of the sum for both kinds, on a logarithmic scale; the black dot marks the present choice.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s3.js"></script>
+</body>
+</html>

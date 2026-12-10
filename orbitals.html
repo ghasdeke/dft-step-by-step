@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electrons in molecular orbitals – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Hartree–Fock theory and DFT describe the electrons of a molecule in the same way: every electron occupies a molecular orbital. A molecular orbital φi(r)…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/orbitals.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Electrons in molecular orbitals – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/orbitals.html">
+<meta property="og:description" content="Hartree–Fock theory and DFT describe the electrons of a molecule in the same way: every electron occupies a molecular orbital. A molecular orbital φi(r)…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Electrons in molecular orbitals</h1>
+    <p>Hartree–Fock theory and DFT describe the electrons of a molecule in the same way: every electron occupies a
+    <em>molecular orbital</em>. A molecular orbital φ<sub><i>i</i></sub>(<b class="v">r</b>) is a function of the
+    position <b class="v">r</b> in space. Its square states where an electron in this orbital is likely to be found:
+    |φ<sub><i>i</i></sub>(<b class="v">r</b>)|<sup>2</sup>&thinsp;d<b class="v">r</b> is the probability of finding
+    it in a small volume d<b class="v">r</b> at the point <b class="v">r</b>. Integrated over all space,
+    |φ<sub><i>i</i></sub>|<sup>2</sup> gives 1.</p>
+    <p>All atoms and molecules on these pages have an even number of electrons, and all electrons are paired. Each
+    occupied orbital then holds two electrons, one with spin up (↑) and one with spin down (↓), so that <i>N</i>
+    electrons occupy <i>N</i>/2 orbitals.</p>
+    <p>The hydrogen molecule has two electrons and therefore one occupied molecular orbital. The figure shows this
+    orbital and its square along the axis through the two nuclei.</p>
+  </div>
+  <figure class="fig">
+    <div class="sub">the molecular orbital φ</div>
+    <canvas class="plot half" id="cOrb" role="img" aria-label="The occupied molecular orbital of the hydrogen molecule along the axis through the nuclei"></canvas>
+    <div class="sub">its square |φ|<sup>2</sup></div>
+    <canvas class="plot half" id="cOrb2" role="img" aria-label="The square of the occupied molecular orbital of the hydrogen molecule along the axis through the nuclei"></canvas>
+    <div class="readout" id="rOrb" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The occupied molecular orbital of the hydrogen molecule of the first page (above) and its square (below), along the axis through the two nuclei. The dashed lines mark the positions of the nuclei, which are 1.4&nbsp;bohr apart. Calculated with the functional PBE and the basis set 6-31G.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/s1.js"></script>
+</body>
+</html>

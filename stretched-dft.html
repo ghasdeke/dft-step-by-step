@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The stretched bond in density functional theory – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="In Hartree–Fock theory the orbitals are the whole description of the electrons, and the four arrangements cannot be avoided. In DFT the orbital has a more…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/stretched-dft.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The stretched bond in density functional theory – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/stretched-dft.html">
+<meta property="og:description" content="In Hartree–Fock theory the orbitals are the whole description of the electrons, and the four arrangements cannot be avoided. In DFT the orbital has a more…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The stretched bond in density functional theory</h1>
+    <p>In Hartree–Fock theory the orbitals are the whole description of the electrons, and the four arrangements
+    cannot be avoided. In DFT the orbital has a more modest task: it supplies the density and the kinetic energy
+    <i>T</i><sub>s</sub>. The repulsion between the electrons beyond <i>J</i> is the business of
+    <i>E</i><sub>xc</sub>[ρ] alone.</p>
+    <p>The density that the one orbital supplies is correct: one electron's worth of cloud at each atom, which
+    is the density of two hydrogen atoms. For this density the exact functional has to give
+    <i>E</i><sub>xc</sub> = −0.625&nbsp;<i>E</i><sub>h</sub> at large distances, so that of <i>J</i> only the true
+    repulsion 1/<i>R</i> remains. A calculation with one doubly occupied orbital would then give the right
+    energy. The fault lies with the approximate functional and not with the single orbital.</p>
+    <p>The table shows what the functionals give for this density. The exact exchange of Hartree–Fock theory
+    removes half of what it should, as the previous page found. The LDA and PBE remove more than four fifths. What
+    remains, 0.12 and 0.09&nbsp;<i>E</i><sub>h</sub>, is the amount by which their energies at 10 bohr on the page
+    before last (−0.883 and −0.910&nbsp;<i>E</i><sub>h</sub>) lie above the exact energy of two hydrogen atoms,
+    −1&nbsp;<i>E</i><sub>h</sub>.</p>
+    <p>The density functionals do better than exact exchange here because they are local. At each atom they find
+    a cloud with the density of a hydrogen atom and assign it an exchange–correlation energy of −0.25 to
+    −0.27&nbsp;<i>E</i><sub>h</sub>, whether or not each electron is only half there. They thereby include a
+    part of the static correlation, although they were not designed for it. A fraction of exact exchange takes
+    this part away again, which is why the curve of PBE0 lies above that of PBE at large distances.</p>
+    <p>Programs can reach the correct limit by giving the two electrons different orbitals, one at each atom
+    (an unrestricted calculation). The energy is then right, but the electron with spin up is at one atom and
+    the electron with spin down at the other, which is not true of the real molecule. The problem itself
+    remains. It is met wherever bonds are broken, in many compounds of transition metals and in biradicals, and
+    it is one of the main open problems of density functional theory.</p>
+  </div>
+  <figure class="fig">
+    <div class="tablewrap"><table class="data" id="tSd"></table></div>
+    <figcaption><b class="fignum"></b>The exchange–correlation energy <i>E</i><sub>xc</sub> for the density of two hydrogen atoms far apart with both electrons in one orbital, in <i>E</i><sub>h</sub>, and what it leaves of the self-repulsion 0.625&nbsp;<i>E</i><sub>h</sub> contained in <i>J</i>. The functionals were evaluated for the exact density of the hydrogen atom, with half an electron of each spin at each atom.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s7.js"></script>
+</body>
+</html>

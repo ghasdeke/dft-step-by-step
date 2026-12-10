@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a functional is – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="A function assigns a number to a number. A functional assigns a number to a whole function. The definite integral is the most familiar example: it assigns…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/functional.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What a functional is – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/functional.html">
+<meta property="og:description" content="A function assigns a number to a number. A functional assigns a number to a whole function. The definite integral is the most familiar example: it assigns…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>What a functional is</h1>
+    <p>A function assigns a number to a number. A <em>functional</em> assigns a number to a whole function. The
+    definite integral is the most familiar example: it assigns to a curve the area beneath it (figure).</p>
+    <p>Two functionals of the electron density have already appeared on these pages: the attraction to the nuclei,
+    <i>V</i><sub>ne</sub>[ρ] = ∫&thinsp;ρ&thinsp;<i>v</i><sub>ne</sub>&thinsp;d<b class="v">r</b>, and the Coulomb
+    energy <i>J</i>[ρ]. Each of them assigns an energy to the function ρ(<b class="v">r</b>), whatever density is
+    inserted. The exchange–correlation energy <i>E</i><sub>xc</sub>[ρ] is a third one.</p>
+  </div>
+  <figure class="fig">
+    <div class="schemelab">A function: a number goes in, a number comes out</div>
+    <div class="machine"><div class="io"><span class="big">3</span></div><span class="ar">→</span><div class="box"><i>f</i>(<i>x</i>) = <i>x</i><sup>2</sup></div><span class="ar">→</span><div class="io"><span class="big">9</span></div></div>
+    <div class="schemelab">A functional: a function goes in, a number comes out</div>
+    <div class="machine"><div class="io"><svg viewBox="0 0 100 60" aria-hidden="true"><path d="M10 50Q50 50 90 10V50Z" fill="rgba(18,68,184,0.16)"/><path d="M10 50Q50 50 90 10" fill="none" stroke="#1244b8" stroke-width="2.4"/><path d="M6 50H94" stroke="#555" stroke-width="1.2"/></svg><small><i>f</i>(<i>x</i>) = <i>x</i><sup>2</sup></small></div><span class="ar">→</span><div class="box"><i>A</i>[<i>f</i>] = <span class="int">∫</span><span class="lim"><span>1</span><span>0</span></span><i>f</i>(<i>x</i>) d<i>x</i></div><span class="ar">→</span><div class="io"><span class="big">0.333</span></div></div>
+    <div class="machine"><div class="io"><svg viewBox="0 0 100 60" aria-hidden="true"><path d="M10 50C36 -3.3 64 -3.3 90 50Z" fill="rgba(18,68,184,0.16)"/><path d="M10 50C36 -3.3 64 -3.3 90 50" fill="none" stroke="#1244b8" stroke-width="2.4"/><path d="M6 50H94" stroke="#555" stroke-width="1.2"/></svg><small><i>f</i>(<i>x</i>) = sin π<i>x</i></small></div><span class="ar">→</span><div class="box"><i>A</i>[<i>f</i>] = <span class="int">∫</span><span class="lim"><span>1</span><span>0</span></span><i>f</i>(<i>x</i>) d<i>x</i></div><span class="ar">→</span><div class="io"><span class="big">0.637</span></div></div>
+    <div class="schemelab">In DFT: a density goes in, an energy comes out</div>
+    <div class="machine"><div class="io"><svg viewBox="0 0 100 60" aria-hidden="true"><ellipse cx="40" cy="30" rx="28" ry="25" fill="url(#cl)"/><ellipse cx="60" cy="30" rx="28" ry="25" fill="url(#cl)"/><circle cx="40" cy="30" r="2.4" fill="#000"/><circle cx="60" cy="30" r="2.4" fill="#000"/></svg><small>ρ(<b class="v">r</b>)</small></div><span class="ar">→</span><div class="box"><i>E</i><sub>xc</sub>[ρ]<small>the functional, for example PBE</small></div><span class="ar">→</span><div class="io"><span class="big" id="fnE"></span><small>hartree</small></div></div>
+    <figcaption><b class="fignum"></b>A function and a functional. The functional <i>A</i> of the example assigns to a function the area under its curve between 0 and 1. The last line shows the exchange–correlation energy that the functional PBE assigns to the density of the hydrogen molecule (distance 1.4&nbsp;bohr).</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/s1.js"></script>
+</body>
+</html>

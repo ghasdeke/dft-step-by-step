@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two kinds of derivative – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Two kinds of derivative have now occurred for a functional that is given by a network, and they serve different purposes (scheme).">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/two-derivatives.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Two kinds of derivative – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/two-derivatives.html">
+<meta property="og:description" content="Two kinds of derivative have now occurred for a functional that is given by a network, and they serve different purposes (scheme).">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Two kinds of derivative</h1>
+    <p>Two kinds of derivative have now occurred for a functional that is given by a network, and they serve
+    different purposes (scheme).</p>
+    <p>The derivatives of <i>e</i> with respect to the <em>inputs</em>, ∂<i>e</i>/∂ρ and ∂<i>e</i>/∂σ, are
+    needed in every calculation with the functional. They enter <b>V</b><sup>xc</sup> and determine the
+    orbitals. The parameters are fixed numbers while they are calculated.</p>
+    <p>The derivatives of <i>D</i> with respect to the <em>parameters</em>, ∂<i>D</i>/∂<i>p</i><sub><i>i</i></sub>,
+    are needed during the training only. Once the functional is trained, they play no further part, and a user
+    of the functional never meets them.</p>
+    <p>Both are obtained by automatic differentiation.</p>
+  </div>
+  <figure class="fig">
+    <div class="analogy">
+      <div class="h">derivative</div><div class="h">when it is needed, and for what</div>
+      <div class="eqn"><span>∂<i>e</i>/∂ρ, ∂<i>e</i>/∂σ<br><small style="font-size:14px;color:#555">with respect to the inputs</small></span></div>
+      <div class="lab"><b>in every calculation</b><small>for the matrix <b style="display:inline;font:inherit;font-weight:700;color:inherit">V</b><sup>xc</sup>, and with it for the orbitals and the forces</small></div>
+      <div class="eqn"><span>∂<i>D</i>/∂<i>p</i><sub><i>i</i></sub><br><small style="font-size:14px;color:#555">with respect to the parameters</small></span></div>
+      <div class="lab"><b>during the training only</b><small>to find the direction in which each parameter is changed</small></div>
+    </div>
+    <figcaption><b class="fignum"></b>The two kinds of derivative of a functional that is given by a neural network.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

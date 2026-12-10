@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From the energy to the orbitals – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="One question is still open: which orbitals enter the energy? Both methods give the same answer. Of all possible orbitals they use those for which the…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/ks-matrix.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="From the energy to the orbitals – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/ks-matrix.html">
+<meta property="og:description" content="One question is still open: which orbitals enter the energy? Both methods give the same answer. Of all possible orbitals they use those for which the…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>From the energy to the orbitals</h1>
+    <p>One question is still open: which orbitals enter the energy? Both methods give the same answer. Of all
+    possible orbitals they use those for which the energy is lowest.</p>
+    <p>Each orbital is written as a sum of fixed functions, the basis functions χ<sub>μ</sub>, with coefficients
+    that are to be determined. The condition for the lowest energy then becomes a matrix equation for the
+    coefficients, the equation of a Hartree–Fock calculation:</p>
+    <p class="eq"><b>F</b>&thinsp;<b>C</b> = <b>S</b>&thinsp;<b>C</b>&thinsp;<b>ε</b>.</p>
+    <p><b>C</b> contains the coefficients, <b>ε</b> the orbital energies and <b>S</b> the overlap integrals of the
+    basis functions. The matrix <b>F</b> is a sum of matrices, one for each term of the energy that depends on the
+    orbitals (figure):</p>
+    <p class="eq"><b>F</b><sup>HF</sup> = <b>h</b> + <b>J</b> − ½&thinsp;<b>K</b>,
+    <span style="display:inline-block;margin-left:2.4em"><b>F</b><sup>KS</sup> = <b>h</b> + <b>J</b> + <span class="term a"><b>V</b><sup>xc</sup></span>.</span></p>
+    <p><b>h</b> belongs to the kinetic energy and the attraction to the nuclei, <b>J</b> to the Coulomb energy;
+    both are the same in the two methods. To the exchange energy belongs the exchange matrix <b>K</b>, and to
+    <i>E</i><sub>xc</sub> the <em>exchange–correlation matrix</em> <b>V</b><sup>xc</sup>. <b>F</b><sup>HF</sup> is
+    the Fock matrix; <b>F</b><sup>KS</sup> is called the Kohn–Sham matrix. Bold letters stand for matrices
+    throughout these pages, italic letters for energies.</p>
+  </div>
+  <figure class="fig">
+    <div class="termgrid three">
+      <div class="rowlab">term of the energy</div>
+      <div class="tb"><i>T</i><sub>s</sub> + <i>V</i><sub>ne</sub><small>kinetic energy and attraction to the nuclei</small></div><div class="tb"><i>J</i><small>Coulomb energy</small></div><div class="tb new"><i>E</i><sub>xc</sub><small>in Hartree–Fock theory: <i>E</i><sub>x</sub></small></div>
+      <div class="link">↓</div><div class="link">↓</div><div class="link">↓</div>
+      <div class="tb"><b>h</b><small>the same in both methods</small></div><div class="tb"><b>J</b><small>the same in both methods</small></div><div class="tb new"><b>V</b><sup>xc</sup><small>in Hartree–Fock theory: −½&thinsp;<b>K</b></small></div>
+      <div class="rowlab">its matrix</div>
+    </div>
+    <figcaption><b class="fignum"></b>Each term of the energy that depends on the orbitals contributes one matrix to <b>F</b>. Section 2 deals with the basis functions and with <b>S</b>, <b>h</b> and <b>J</b>; sections 3 and 4 deal with <i>E</i><sub>xc</sub> and <b>V</b><sup>xc</sup>, and section 4 shows why this equation gives the orbitals of lowest energy.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/s1.js"></script>
+</body>
+</html>

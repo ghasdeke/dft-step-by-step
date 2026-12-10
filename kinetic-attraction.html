@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The kinetic energy and the attraction to the nuclei – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The attraction to the nuclei is calculated from the electron density. A nucleus with the charge ZA at the position RA attracts an electron at the point r…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/kinetic-attraction.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The kinetic energy and the attraction to the nuclei – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/kinetic-attraction.html">
+<meta property="og:description" content="The attraction to the nuclei is calculated from the electron density. A nucleus with the charge ZA at the position RA attracts an electron at the point r…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The kinetic energy and the attraction to the nuclei</h1>
+    <p>The attraction to the nuclei is calculated from the electron density. A nucleus with the charge
+    <i>Z</i><sub>A</sub> at the position <b class="v">R</b><sub>A</sub> attracts an electron at the point
+    <b class="v">r</b> with the energy −<i>Z</i><sub>A</sub>/|<b class="v">r</b> − <b class="v">R</b><sub>A</sub>|.
+    The sum over all nuclei is the potential <i>v</i><sub>ne</sub>(<b class="v">r</b>). A small volume
+    d<b class="v">r</b> contains ρ(<b class="v">r</b>)&thinsp;d<b class="v">r</b> electrons and contributes
+    ρ(<b class="v">r</b>)&thinsp;<i>v</i><sub>ne</sub>(<b class="v">r</b>)&thinsp;d<b class="v">r</b>, so that</p>
+    <p class="eq"><i>V</i><sub>ne</sub> = <span class="int">∫</span> ρ(<b class="v">r</b>) <i>v</i><sub>ne</sub>(<b class="v">r</b>) d<b class="v">r</b>,
+    <span class="eqnote"><i>v</i><sub>ne</sub>(<b class="v">r</b>) = −<span class="sum"><span>∑</span><span>A</span></span> <span class="frac"><span><i>Z</i><sub>A</sub></span><span>|<b class="v">r</b> − <b class="v">R</b><sub>A</sub>|</span></span>.</span></p>
+    <p>The kinetic energy is calculated from the orbitals themselves. It is the expectation value of the operator
+    of the kinetic energy, −½∇<sup>2</sup> in atomic units, for each orbital, counted twice because each orbital
+    holds two electrons:</p>
+    <p class="eq"><i>T</i> = 2 <span class="sum"><span>∑</span><span><i>i</i></span></span> <span class="int">∫</span> φ<sub><i>i</i></sub>(<b class="v">r</b>) <span class="bigp">(</span>−½∇<sup>2</sup><span class="bigp">)</span> φ<sub><i>i</i></sub>(<b class="v">r</b>) d<b class="v">r</b>.</p>
+    <p>An integration by parts turns the integrand into ½|∇φ<sub><i>i</i></sub>|<sup>2</sup>. The kinetic energy
+    is therefore large where the orbitals change steeply, as they do close to a nucleus (figure).</p>
+  </div>
+  <figure class="fig">
+    <div class="keys"><span class="key"><span class="box" style="background:var(--c)"></span>area: <i>T</i></span><span class="key"><span class="box" style="background:var(--a)"></span>area: <i>V</i><sub>ne</sub></span></div>
+    <canvas class="plot" id="cTV" role="img" aria-label="The integrands of the kinetic energy and of the attraction to the nucleus in a helium atom, as functions of the distance from the nucleus"></canvas>
+    <div class="readout" id="rTV" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>Where <i>T</i> and <i>V</i><sub>ne</sub> of a helium atom come from (Hartree–Fock calculation, basis set 6-31G). The curves are the integrands, ½|∇φ|<sup>2</sup> for each of the two electrons and ρ&thinsp;<i>v</i><sub>ne</sub>, as functions of the distance <i>r</i> from the nucleus. Both are multiplied by 4π<i>r</i><sup>2</sup>, the area of a sphere with the radius <i>r</i>, so that the area between a curve and the axis is the energy.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/s1.js"></script>
+</body>
+</html>

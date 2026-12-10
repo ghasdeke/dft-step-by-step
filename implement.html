@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What it means to implement a functional – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="In the program of section 5 the functional is used at one place: in every cycle, numbers are calculated from the density at every grid point. Section 4…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/implement.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What it means to implement a functional – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/implement.html">
+<meta property="og:description" content="In the program of section 5 the functional is used at one place: in every cycle, numbers are calculated from the density at every grid point. Section 4…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>What it means to implement a functional</h1>
+    <p>In the program of section 5 the functional is used at one place: in every cycle, numbers are calculated
+    from the density at every grid point. Section 4 showed which numbers these are. The program uses the functional
+    in two sums over the grid points <i>g</i>,</p>
+    <p class="eq"><i>E</i><sub>xc</sub> ≈ <span class="sum"><span>∑</span><span><i>g</i></span></span> <i>w</i><sub><i>g</i></sub> <i>e</i>,</p>
+    <p class="eq"><i>V</i><sub>μν</sub><sup>xc</sup> ≈ <span class="sum"><span>∑</span><span><i>g</i></span></span> <i>w</i><sub><i>g</i></sub> <span class="bigp">[</span><span class="frac"><span>∂<i>e</i></span><span>∂ρ</span></span> χ<sub>μ</sub>χ<sub>ν</sub> + 2 <span class="frac"><span>∂<i>e</i></span><span>∂σ</span></span> ∇ρ · ∇(χ<sub>μ</sub>χ<sub>ν</sub>)<span class="bigp">]</span>,</p>
+    <p>in which everything after the weight <i>w</i><sub><i>g</i></sub> is taken at the grid point <i>g</i>. The
+    first sum contains the energy per volume <i>e</i>. The second contains its partial derivatives with respect
+    to the density ρ and to σ = |∇ρ|<sup>2</sup>. The weights, the basis functions χ and the gradient ∇ρ are the
+    same whatever the functional is. For a GGA and a closed-shell molecule, the program therefore needs three
+    numbers from the functional at every grid point: <i>e</i>, ∂<i>e</i>/∂ρ and ∂<i>e</i>/∂σ.</p>
+    <p>A part of a program that receives numbers and returns numbers is called a <em>routine</em>. To implement a
+    functional means to write the routine that receives ρ and σ at a grid point and returns these three numbers.
+    All other parts of the program are the same for every functional (scheme).</p>
+  </div>
+  <figure class="fig">
+    <div class="schemelab">The same for every functional</div>
+    <div class="cards" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+      <div class="card grey">integrals over the basis functions</div>
+      <div class="card grey">grid points and weights</div>
+      <div class="card grey">ρ and ∇ρ at the grid points</div>
+      <div class="card grey">the two sums for <i>E</i><sub>xc</sub> and <b>V</b><sup>xc</sup></div>
+      <div class="card grey">cycles to self-consistency</div>
+      <div class="card grey">forces</div>
+    </div>
+    <div class="schemelab">Different for each functional: one routine</div>
+    <div class="machine"><div class="io">ρ, σ<small>at a grid point</small></div><span class="ar">→</span><div class="box">the routine of the functional</div><span class="ar">→</span><div class="io"><i>e</i>, <span class="nw">∂<i>e</i>/∂ρ</span>, <span class="nw">∂<i>e</i>/∂σ</span><small>three numbers</small></div></div>
+    <figcaption><b class="fignum"></b>The parts of a program for density functional theory. Only the routine in the lower row differs from one functional to another. It is called once for every grid point in every cycle.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

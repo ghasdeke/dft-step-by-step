@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The exchange energy – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Hartree–Fock theory itself does not start from a cloud of charge but from a wavefunction. This wavefunction is built from the occupied orbitals in such a…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/coulomb-exchange.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The exchange energy – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/coulomb-exchange.html">
+<meta property="og:description" content="Hartree–Fock theory itself does not start from a cloud of charge but from a wavefunction. This wavefunction is built from the occupied orbitals in such a…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The exchange energy</h1>
+    <p>Hartree–Fock theory itself does not start from a cloud of charge but from a wavefunction. This wavefunction
+    is built from the occupied orbitals in such a way that it changes its sign when two electrons are interchanged,
+    as the Pauli principle requires; it is called a Slater determinant. If the repulsion between the electrons is
+    calculated with it, the result consists of two parts: the Coulomb energy <i>J</i> and a second term, the
+    <em>exchange energy</em> <i>E</i><sub>x</sub>. With the electrons numbered <i>i</i>, <i>j</i> = 1, …, <i>N</i>
+    and φ<sub><i>i</i></sub> the orbital of electron <i>i</i>,</p>
+    <p class="eq"><i>E</i><sub>x</sub> = −<span class="frac"><span>1</span><span>2</span></span> <span class="sum"><span>∑</span><span><i>i</i>, <i>j</i></span></span> <span class="int">∫</span><span class="int">∫</span> <span class="frac"><span>φ<sub><i>i</i></sub>(<b class="v">r</b>) φ<sub><i>j</i></sub>(<b class="v">r</b>) φ<sub><i>i</i></sub>(<b class="v">r</b>′) φ<sub><i>j</i></sub>(<b class="v">r</b>′)</span><span>|<b class="v">r</b> − <b class="v">r</b>′|</span></span> d<b class="v">r</b> d<b class="v">r</b>′.</p>
+    <p>The sum runs over all pairs of electrons with the same spin, and it includes each electron paired with
+    itself. For <i>i</i> = <i>j</i> the numerator is
+    |φ<sub><i>i</i></sub>(<b class="v">r</b>)|<sup>2</sup>&thinsp;|φ<sub><i>i</i></sub>(<b class="v">r</b>′)|<sup>2</sup>,
+    and the term is the self-repulsion of electron <i>i</i> with a minus sign. The exchange energy thus removes
+    every self-repulsion from <i>J</i>.</p>
+    <p>In the helium atom the two electrons have different spins, so that these are the only terms:
+    <i>E</i><sub>x</sub> = −(<i>J</i><sub>↑↑</sub> + <i>J</i><sub>↓↓</sub>), and <i>J</i> + <i>E</i><sub>x</sub> is
+    the repulsion between the two electrons (figure).</p>
+    <p>When a molecule has several electrons of the same spin, there are terms with <i>i</i> ≠ <i>j</i> as well.
+    They are also negative: the Pauli principle keeps electrons of the same spin apart, and their repulsion is
+    smaller than that of their clouds.</p>
+  </div>
+  <figure class="fig">
+    <div class="trigrid">
+      <div><div class="tgh"><i>J</i></div><div class="mini"><span></span><span class="h">↑</span><span class="h">↓</span><span class="h">↑</span><div class="c self" data-q="1"></div><div class="c" data-q="1"></div><span class="h">↓</span><div class="c" data-q="1"></div><div class="c self" data-q="1"></div></div></div>
+      <div class="op">+</div>
+      <div><div class="tgh"><i>E</i><sub>x</sub></div><div class="mini"><span></span><span class="h">↑</span><span class="h">↓</span><span class="h">↑</span><div class="c self" data-q="-1"></div><div class="c zero" data-q="0"></div><span class="h">↓</span><div class="c zero" data-q="0"></div><div class="c self" data-q="-1"></div></div></div>
+      <div class="op">=</div>
+      <div><div class="tgh"><i>J</i> + <i>E</i><sub>x</sub></div><div class="mini"><span></span><span class="h">↑</span><span class="h">↓</span><span class="h">↑</span><div class="c zero" data-q="0"></div><div class="c" data-q="1"></div><span class="h">↓</span><div class="c" data-q="1"></div><div class="c zero" data-q="0"></div></div></div>
+    </div>
+    <div class="readout" id="rJX" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The helium atom in Hartree–Fock theory (basis set 6-31G), energies in hartree; ↑ and ↓ stand for the two electrons. Left: the four contributions to the Coulomb energy <i>J</i> of the previous page. Middle: the contributions to the exchange energy <i>E</i><sub>x</sub>, which exist only for electrons of the same spin. Right: the sum. The two self-repulsions (red frames) cancel, and the repulsion between the two electrons remains.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/s1.js"></script>
+</body>
+</html>

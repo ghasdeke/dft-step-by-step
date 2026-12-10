@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The exchange matrix of Hartree–Fock theory – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Section 1 gave the exchange energy of Hartree–Fock theory as a sum over the pairs of electrons of the same spin, with the factor ½. When every occupied…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/exchange-matrix.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The exchange matrix of Hartree–Fock theory – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/exchange-matrix.html">
+<meta property="og:description" content="Section 1 gave the exchange energy of Hartree–Fock theory as a sum over the pairs of electrons of the same spin, with the factor ½. When every occupied…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The exchange matrix of Hartree–Fock theory</h1>
+    <p>Section 1 gave the exchange energy of Hartree–Fock theory as a sum over the pairs of electrons of the same
+    spin, with the factor ½. When every occupied orbital holds one electron of each spin, every pair of occupied
+    orbitals <i>i</i> and <i>j</i> occurs twice in this sum, once for each spin, and the factor ½ disappears:</p>
+    <p class="eq"><i>E</i><sub>x</sub> = −<span class="sum"><span>∑</span><span><i>i</i>, <i>j</i></span></span> <span class="int">∫</span><span class="int">∫</span> <span class="frac"><span>φ<sub><i>i</i></sub>(<b class="v">r</b>) φ<sub><i>j</i></sub>(<b class="v">r</b>) φ<sub><i>i</i></sub>(<b class="v">r</b>′) φ<sub><i>j</i></sub>(<b class="v">r</b>′)</span><span>|<b class="v">r</b> − <b class="v">r</b>′|</span></span> d<b class="v">r</b> d<b class="v">r</b>′.</p>
+    <p>The four orbitals are now replaced by their sums over basis functions. The coefficients of the two
+    orbitals φ<sub><i>i</i></sub> combine to one density matrix and those of the two orbitals
+    φ<sub><i>j</i></sub> to a second one. Each density matrix contains the factor 2, which gives the factor
+    ¼:</p>
+    <p class="eq"><i>E</i><sub>x</sub> = −<span class="frac"><span>1</span><span>4</span></span> <span class="sum"><span>∑</span><span>μν</span></span> <i>P</i><sub>μν</sub> <i>K</i><sub>μν</sub>,
+    <span class="eqnote"><i>K</i><sub>μν</sub> = <span class="sum"><span>∑</span><span>κλ</span></span> <i>P</i><sub>κλ</sub> (μκ|νλ).</span></p>
+    <p>The two-electron integrals are those of the Coulomb energy, but two indices have changed places: (μκ|νλ)
+    stands where the Coulomb matrix has (μν|κλ). The reason can be seen in the first formula: at the point
+    <b class="v">r</b> it contains the product of two different orbitals, φ<sub><i>i</i></sub>φ<sub><i>j</i></sub>,
+    where the Coulomb energy contains the square of one orbital. The numbers <i>K</i><sub>μν</sub> form the <em>exchange matrix</em> <b>K</b>, which enters the Fock matrix of
+    section 1 as −½&thinsp;<b>K</b>.</p>
+    <p>A DFT calculation with the functionals of sections 3 to 6 does not contain <b>K</b>. The hybrid functionals
+    of section 7 use a fraction of it.</p>
+  </div>
+  <figure class="fig">
+    <div class="tablewrap"><table class="data wrap">
+      <thead><tr><th></th><th>integral</th><th>cloud at <b class="v">r</b></th><th>cloud at <b class="v">r</b>′</th><th>matrix element</th></tr></thead>
+      <tbody>
+        <tr><td>Coulomb</td><td>(μν|κλ)</td><td>χ<sub>μ</sub>χ<sub>ν</sub></td><td>χ<sub>κ</sub>χ<sub>λ</sub></td><td><i>J</i><sub>μν</sub> = ∑ <i>P</i><sub>κλ</sub> (μν|κλ)</td></tr>
+        <tr><td>exchange</td><td>(μκ|νλ)</td><td>χ<sub>μ</sub>χ<sub>κ</sub></td><td>χ<sub>ν</sub>χ<sub>λ</sub></td><td><i>K</i><sub>μν</sub> = ∑ <i>P</i><sub>κλ</sub> (μκ|νλ)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="mxrow" id="mK" style="margin-top:18px"></div>
+    <div class="readout" id="rK" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>Above: the Coulomb matrix and the exchange matrix are built from the same two-electron integrals, with the indices paired differently. Below: the two matrices of a helium atom in hartree, and the two energies (Hartree–Fock calculation, basis set 6-31G).</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s2.js"></script>
+</body>
+</html>

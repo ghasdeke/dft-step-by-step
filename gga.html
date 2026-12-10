@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A second ingredient: the gradient of the density – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The LDA receives one number at each point, the density. From this number it cannot tell whether the density around the point is nearly constant, as in the…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/gga.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A second ingredient: the gradient of the density – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/gga.html">
+<meta property="og:description" content="The LDA receives one number at each point, the density. From this number it cannot tell whether the density around the point is nearly constant, as in the…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>A second ingredient: the gradient of the density</h1>
+    <p>The LDA receives one number at each point, the density. From this number it cannot tell whether the
+    density around the point is nearly constant, as in the uniform gas, or changes rapidly, as in the outer part
+    of an atom. Its error depends on just this.</p>
+    <p>The simplest information about the surroundings of a point is the gradient of the density, ∇ρ. It is a
+    vector that points in the direction in which the density rises most steeply, and its length |∇ρ| is the rate
+    of this rise. In an atom the gradient points towards the nucleus, and |∇ρ| is the slope of the curve
+    ρ(<i>r</i>) (figure).</p>
+    <p>Functionals that calculate the energy per volume from ρ and |∇ρ| at each point are called <em>generalized
+    gradient approximations</em> (GGA):</p>
+    <p class="eq"><i>E</i><sub>xc</sub><sup>GGA</sup> = <span class="int">∫</span> <i>e</i><sub>xc</sub>(ρ(<b class="v">r</b>), |∇ρ(<b class="v">r</b>)|) d<b class="v">r</b>.</p>
+    <p>The name has a history. The first attempt added to the LDA a single correction term proportional to
+    |∇ρ|<sup>2</sup>, which is correct for a gas whose density varies only slightly. For the strongly varying
+    densities of atoms this did not work; the correlation energies even came out with the wrong sign. In a
+    generalized gradient approximation the dependence on the gradient is a more general function, chosen so that
+    the result remains reasonable when the density varies strongly.</p>
+    <p>Section 4 has shown what this means for the program: it needs σ = |∇ρ|<sup>2</sup> at the grid points, and
+    the functional has to deliver ∂<i>e</i>/∂σ in addition to <i>e</i> and ∂<i>e</i>/∂ρ.</p>
+  </div>
+  <figure class="fig">
+    <div class="cards" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:18px">
+      <div class="card"><svg viewBox="0 0 160 70" style="max-width:200px" aria-hidden="true"><path d="M10 62H152" stroke="#555" stroke-width="1.3"/><path d="M12 10Q50 56 150 58" fill="none" stroke="#1244b8" stroke-width="2"/><path d="M52.3 62V39.8" stroke="#c98500" stroke-width="2.6"/><circle cx="52.3" cy="39.8" r="4" fill="#222"/></svg><b class="t">LDA</b>uses ρ at the point</div>
+      <div class="card"><svg viewBox="0 0 160 70" style="max-width:200px" aria-hidden="true"><path d="M10 62H152" stroke="#555" stroke-width="1.3"/><path d="M12 10Q50 56 150 58" fill="none" stroke="#1244b8" stroke-width="2"/><path d="M52.3 62V39.8" stroke="#c98500" stroke-width="2.6"/><path d="M22.3 26.2L86.3 55.2" stroke="#a80f18" stroke-width="2.4"/><circle cx="52.3" cy="39.8" r="4" fill="#222"/></svg><b class="t">GGA</b>uses ρ and |∇ρ| at the point</div>
+    </div>
+    <div class="controls"><div class="ctl wide"><label for="sG7">distance <i>r</i> of the point from the nucleus: <span class="val" id="vG7"></span></label><input type="range" id="sG7" min="0.1" max="2" step="0.05" value="0.5"></div></div>
+    <div class="keys"><span class="key"><span class="sw thin"></span>ρ(<i>r</i>)</span><span class="key"><span class="sw dashc"></span>ρ at the point</span><span class="key"><span class="sw red"></span>slope at the point, |∇ρ|</span></div>
+    <canvas class="plot low" id="cG7" role="img" aria-label="The density of the helium atom against the distance from the nucleus with its value and its slope at a movable point"></canvas>
+    <div class="readout" id="rG7" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>Above: what the two kinds of functional use at a point. Below: the density ρ(<i>r</i>) of the helium atom in electrons per bohr<sup>3</sup> (Hartree–Fock density, large basis set of s functions), with its value and its slope at the chosen point.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s7.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Hartree potential – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="An element of the Coulomb matrix contains two integrations, over r and over r′. They can be carried out one after the other. In the sum for Jμν, the…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/hartree-potential.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Hartree potential – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/hartree-potential.html">
+<meta property="og:description" content="An element of the Coulomb matrix contains two integrations, over r and over r′. They can be carried out one after the other. In the sum for Jμν, the…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The Hartree potential</h1>
+    <p>An element of the Coulomb matrix contains two integrations, over <b class="v">r</b> and over
+    <b class="v">r</b>′. They can be carried out one after the other. In the sum for
+    <i>J</i><sub>μν</sub>, the products χ<sub>κ</sub>(<b class="v">r</b>′)&thinsp;χ<sub>λ</sub>(<b class="v">r</b>′)
+    with their factors <i>P</i><sub>κλ</sub> give back the density ρ(<b class="v">r</b>′). If the integration over
+    <b class="v">r</b>′ is done first, the element becomes</p>
+    <p class="eq"><i>J</i><sub>μν</sub> = <span class="int">∫</span> χ<sub>μ</sub>(<b class="v">r</b>) <i>v</i><sub>H</sub>(<b class="v">r</b>) χ<sub>ν</sub>(<b class="v">r</b>) d<b class="v">r</b>,
+    <span class="eqnote"><i>v</i><sub>H</sub>(<b class="v">r</b>) = <span class="int">∫</span> <span class="frac"><span>ρ(<b class="v">r</b>′)</span><span>|<b class="v">r</b> − <b class="v">r</b>′|</span></span> d<b class="v">r</b>′.</span></p>
+    <p><i>v</i><sub>H</sub>(<b class="v">r</b>) is the energy with which the cloud of all electrons repels an
+    electron at the point <b class="v">r</b>. It is called the <em>Hartree potential</em>. In the helium atom it
+    is 3.3&nbsp;<i>E</i><sub>h</sub> at the nucleus. Beyond about 3&nbsp;bohr, outside almost all of the density,
+    it equals 2/<i>r</i>, as if both electrons sat at the nucleus, and cancels the attraction −2/<i>r</i> of the
+    nucleus (figure).</p>
+    <p>The matrix <b>V</b><sup>ne</sup> of the one-electron integrals has the same form, with the potential
+    <i>v</i><sub>ne</sub> of the nuclei in the place of <i>v</i><sub>H</sub>. The matrix <b>V</b><sup>xc</sup> of
+    section 1 has it too, with the potential <i>v</i><sub>xc</sub>. For <i>v</i><sub>ne</sub> and
+    <i>v</i><sub>H</sub> these integrals are obtained from formulas. For <i>v</i><sub>xc</sub> they are not.
+    Section 3 explains why and calculates <i>E</i><sub>xc</sub> numerically; section 4 does the same for
+    <b>V</b><sup>xc</sup>.</p>
+  </div>
+  <figure class="fig">
+    <div class="keys"><span class="key"><span class="sw grey"></span><i>v</i><sub>ne</sub> = −2/<i>r</i> (nucleus)</span><span class="key"><span class="sw red"></span><i>v</i><sub>H</sub> (electrons)</span><span class="key"><span class="sw black"></span><i>v</i><sub>ne</sub> + <i>v</i><sub>H</sub></span></div>
+    <canvas class="plot" id="cVH" role="img" aria-label="The potential of the nucleus, the Hartree potential of the electrons and their sum against the distance from the nucleus"></canvas>
+    <figcaption><b class="fignum"></b>The potential energy of an electron at the distance <i>r</i> from the nucleus of a helium atom: the attraction to the nucleus <i>v</i><sub>ne</sub>, the Hartree potential <i>v</i><sub>H</sub> of the electron density, and their sum (density from the calculation with the LDA, basis set 6-31G). The Hartree potential is that of both electrons; it includes the share of the electron on which it acts, the self-repulsion of section 1.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s2.js"></script>
+</body>
+</html>

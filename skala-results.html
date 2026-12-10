@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skala: accuracy and cost – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The authors tested Skala-1.1 on sets of molecules that had been removed from the training data.">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/skala-results.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Skala: accuracy and cost – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/skala-results.html">
+<meta property="og:description" content="The authors tested Skala-1.1 on sets of molecules that had been removed from the training data.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Skala: accuracy and cost</h1>
+    <p>The authors tested Skala-1.1 on sets of molecules that had been removed from the training data.</p>
+    <p>For the test set GMTKN55 they report a weighted mean absolute deviation (WTMAD-2, section 7) of
+    2.80&nbsp;kcal&nbsp;mol<sup>−1</sup>. This is below the value of the best hybrid functional in their
+    comparison, ωB97M-V with 3.23&nbsp;kcal&nbsp;mol<sup>−1</sup> (figure).</p>
+    <p>W4-17 is a set of 200 small molecules whose atomization energies are known very accurately. For the 183
+    of them without strong static correlation (section 7), the authors report a mean absolute error of
+    0.92&nbsp;kcal&nbsp;mol<sup>−1</sup>.</p>
+    <p>According to the authors, the cost is that of a meta-GGA. They timed the exchange–correlation part of one
+    cycle for molecules of some tens to several hundred atoms. On a graphics processor this part takes at most
+    30 per cent longer with Skala than with the meta-GGA r<sup>2</sup>SCAN. On ordinary processors it takes about
+    twice as long for the smaller of these molecules, and the difference becomes smaller as the molecules grow.
+    With the hybrid functionals B3LYP and M06-2X, this part together with the exact exchange takes three to six
+    times as long as with Skala. For molecules of a few atoms, the documentation of the program states that a
+    cycle on ordinary processors takes about ten times as long as with r<sup>2</sup>SCAN.</p>
+    <p>The functional is freely available. It can be used with the program PySCF and, through the library GauXC,
+    with other programs.</p>
+  </div>
+  <figure class="fig">
+    <div class="keys"><span class="key"><span class="box" style="background:#b4b4b4"></span>GGA</span><span class="key"><span class="box" style="background:#7a7a7a"></span>meta-GGA</span><span class="key"><span class="box" style="background:#333333"></span>hybrid</span><span class="key"><span class="box" style="background:#1244b8"></span>Skala</span></div>
+    <canvas class="plot" id="cK8" style="aspect-ratio:auto;height:410px" role="img" aria-label="Bar chart of the weighted mean absolute deviation of nine density functionals for the GMTKN55 test set, with Skala lowest"></canvas>
+    <figcaption><b class="fignum"></b>Weighted mean absolute deviation (WTMAD-2) for the GMTKN55 test set, in kcal&nbsp;mol<sup>−1</sup> (1&nbsp;kcal&nbsp;mol<sup>−1</sup> = 4.184&nbsp;kJ&nbsp;mol<sup>−1</sup>); smaller is better. The figure of section 7 with two functionals based on neural networks added: DM21, a hybrid, and Skala-1.1. All values as given in the Skala preprint (Table 1 and section 3).</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s7.js"></script>
+<script src="js/s8.js"></script>
+</body>
+</html>

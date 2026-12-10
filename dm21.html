@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A first example: DM21 – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The functional DM21, published by DeepMind in 2021, showed that the approach can work for molecules. It is a hybrid functional of a particular kind, a…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/dm21.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A first example: DM21 – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/dm21.html">
+<meta property="og:description" content="The functional DM21, published by DeepMind in 2021, showed that the approach can work for molecules. It is a hybrid functional of a particular kind, a…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>A first example: DM21</h1>
+    <p>The functional DM21, published by DeepMind in 2021, showed that the approach can work for molecules. It is
+    a hybrid functional of a particular kind, a <em>local hybrid</em>. Besides the usual ingredients, its
+    network receives the exact exchange energy per volume at each grid point, once for the full repulsion between
+    the electrons and once for a range-separated part of it (section 7). The network decides at each point how
+    much of each enters the energy. The fraction of exact exchange is therefore not one number for the whole
+    molecule, as it is in the hybrid functionals of section 7.</p>
+    <p>It was trained on energies of molecules and, in addition, on artificial systems with fractions of an
+    electron. An example of such a system is an atom that carries half an electron of each spin. This is the
+    state of each atom of the stretched hydrogen molecule in the calculations of section 7. For such systems the
+    exact energy is known from theory. By including them in the reference data the authors aimed at curing the
+    errors of the stretched bond.</p>
+    <p>For the test set GMTKN55 of section 7, the deviation of DM21 is close to that of the hybrid functional
+    ωB97X-V; the value is shown in a figure further on. Parts of this test set were among its training data,
+    however. The limits of DM21 are taken up on the page on the range
+    of validity.</p>
+    <p class="source">J. Kirkpatrick <i>et al.</i>, <i>Science</i>, 2021, <b>374</b>, 1385–1389.</p>
+  </div>
+  <figure class="fig">
+    <div class="machine"><div class="io">the usual ingredients and the exact exchange energy per volume<small>at a grid point</small></div><span class="ar">→</span><div class="box">the network of DM21</div><span class="ar">→</span><div class="io"><i>e</i><small>energy per volume</small></div></div>
+    <div class="schemelab">The reference data of the training</div>
+    <div class="cards" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div class="card"><b class="t">molecules</b>energy differences from accurate calculations</div>
+      <div class="card new"><b class="t">artificial systems</b>atoms with fractions of an electron, for which the exact energy is known from theory</div>
+    </div>
+    <figcaption><b class="fignum"></b>The functional DM21: what its network receives, and the two kinds of reference data on which it was trained.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

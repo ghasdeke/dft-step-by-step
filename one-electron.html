@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-electron integrals – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The attraction to the nuclei is Vne = ∫ ρ(r) vne(r) dr (section 1). With the density written with the density matrix it becomes">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/one-electron.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="One-electron integrals – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/one-electron.html">
+<meta property="og:description" content="The attraction to the nuclei is Vne = ∫ ρ(r) vne(r) dr (section 1). With the density written with the density matrix it becomes">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>One-electron integrals</h1>
+    <p>The attraction to the nuclei is <i>V</i><sub>ne</sub> =
+    ∫&thinsp;ρ(<b class="v">r</b>)&thinsp;<i>v</i><sub>ne</sub>(<b class="v">r</b>)&thinsp;d<b class="v">r</b>
+    (section 1). With the density written with the density matrix it becomes</p>
+    <p class="eq"><i>V</i><sub>ne</sub> = <span class="sum"><span>∑</span><span>μν</span></span> <i>P</i><sub>μν</sub> <i>V</i><sub>μν</sub><sup>ne</sup>,
+    <span class="eqnote"><i>V</i><sub>μν</sub><sup>ne</sup> = <span class="int">∫</span> χ<sub>μ</sub>(<b class="v">r</b>) <i>v</i><sub>ne</sub>(<b class="v">r</b>) χ<sub>ν</sub>(<b class="v">r</b>) d<b class="v">r</b>.</span></p>
+    <p>The kinetic energy is calculated from the orbitals, <i>T</i><sub>s</sub> =
+    2&thinsp;∑&thinsp;∫&thinsp;φ<sub><i>i</i></sub>&thinsp;(−½∇<sup>2</sup>)&thinsp;φ<sub><i>i</i></sub>&thinsp;d<b class="v">r</b>.
+    Here each of the two orbitals φ<sub><i>i</i></sub> is replaced by its sum over basis functions. The
+    coefficients combine to the density matrix again, and</p>
+    <p class="eq"><i>T</i><sub>s</sub> = <span class="sum"><span>∑</span><span>μν</span></span> <i>P</i><sub>μν</sub> <i>T</i><sub>μν</sub>,
+    <span class="eqnote"><i>T</i><sub>μν</sub> = <span class="int">∫</span> χ<sub>μ</sub>(<b class="v">r</b>) <span class="bigp">(</span>−½∇<sup>2</sup><span class="bigp">)</span> χ<sub>ν</sub>(<b class="v">r</b>) d<b class="v">r</b>.</span></p>
+    <p>A symbol with the two indices μν, such as <i>T</i><sub>μν</sub>, is an element of the matrix that is
+    written in bold, <b>T</b>. The energies <i>T</i><sub>s</sub> and <i>V</i><sub>ne</sub> are single numbers. The
+    matrices <b>T</b> and <b>V</b><sup>ne</sup> are calculated once, from the basis functions and from the charges and
+    positions of the nuclei. Together with the overlap integrals, their elements are called <em>one-electron
+    integrals</em>, because each is an integral over the coordinates of a single electron.</p>
+    <p>The sum <b>h</b> = <b>T</b> + <b>V</b><sup>ne</sup> is the matrix <b>h</b> of section 1, so that
+    <i>T</i><sub>s</sub> + <i>V</i><sub>ne</sub> = ∑&thinsp;<i>P</i><sub>μν</sub>&thinsp;<i>h</i><sub>μν</sub>.</p>
+  </div>
+  <figure class="fig">
+    <div id="mOne"></div>
+    <div class="readout" id="rOne" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The matrices <b>T</b> and <b>V</b><sup>ne</sup> of a helium atom and their sum <b>h</b>, in hartree (basis set 6-31G). Below: the kinetic energy and the attraction to the nucleus, calculated from them with the density matrix <b>P</b> of the calculation with the LDA. The mixed element counts twice, because <i>P</i><sub>12</sub> = <i>P</i><sub>21</sub>.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s2.js"></script>
+</body>
+</html>

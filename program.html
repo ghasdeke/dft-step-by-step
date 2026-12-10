@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The whole calculation on one page – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Put together, the calculation consists of the preparation and of the five steps of the cycle.">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/program.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The whole calculation on one page – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/program.html">
+<meta property="og:description" content="Put together, the calculation consists of the preparation and of the five steps of the cycle.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The whole calculation on one page</h1>
+    <p>Put together, the calculation consists of the preparation and of the five steps of the cycle.</p>
+    <p><b>Prepared once</b></p>
+    <ul>
+      <li>The integrals over the basis functions: <b>S</b>, <b>h</b> and the two-electron integrals (μν|κλ).</li>
+      <li>The grid: the points <b class="v">r</b><sub><i>g</i></sub> and their weights <i>w</i><sub><i>g</i></sub>. <span class="tagnew">DFT</span></li>
+      <li>The values of the basis functions at the grid points, χ<sub>μ</sub>(<b class="v">r</b><sub><i>g</i></sub>). <span class="tagnew">DFT</span></li>
+      <li>A first density matrix <b>P</b>.</li>
+    </ul>
+    <p><b>The cycle</b></p>
+    <ol>
+      <li><b>Density.</b> At every grid point, ρ<sub><i>g</i></sub> = ∑ <i>P</i><sub>μν</sub> χ<sub>μ</sub>(<b class="v">r</b><sub><i>g</i></sub>) χ<sub>ν</sub>(<b class="v">r</b><sub><i>g</i></sub>). <span class="tagnew">DFT</span></li>
+      <li><b>Functional.</b> At every grid point, the numbers <i>e</i><sub><i>g</i></sub> and <i>v</i><sub><i>g</i></sub> from ρ<sub><i>g</i></sub>. <span class="tagnew">DFT</span></li>
+      <li><b>Matrix.</b> <i>V</i><sub>μν</sub><sup>xc</sup> = ∑ <i>w</i><sub><i>g</i></sub><i>v</i><sub><i>g</i></sub> χ<sub>μ</sub>(<b class="v">r</b><sub><i>g</i></sub>) χ<sub>ν</sub>(<b class="v">r</b><sub><i>g</i></sub>) <span class="tagnew">DFT</span>;
+      <i>J</i><sub>μν</sub> = ∑ <i>P</i><sub>κλ</sub> (μν|κλ); <b>F</b> = <b>h</b> + <b>J</b> + <b>V</b><sup>xc</sup>.</li>
+      <li><b>Energy.</b> <i>E</i> = ∑ <i>P</i><sub>μν</sub><i>h</i><sub>μν</sub> + ½ ∑ <i>P</i><sub>μν</sub><i>J</i><sub>μν</sub> + <i>E</i><sub>xc</sub> + <i>V</i><sub>nn</sub>,
+      with <i>E</i><sub>xc</sub> = ∑ <i>w</i><sub><i>g</i></sub><i>e</i><sub><i>g</i></sub>. <span class="tagnew">DFT</span></li>
+      <li><b>Orbitals.</b> New orbitals from <b>F</b>&thinsp;<b>C</b> = <b>S</b>&thinsp;<b>C</b>&thinsp;<b>ε</b>, and the new density
+      matrix from the occupied ones, <i>P</i><sub>μν</sub> = 2 ∑ <i>c</i><sub>μ<i>i</i></sub><i>c</i><sub>ν<i>i</i></sub>. If the density
+      matrix and the energy have changed by less than the chosen thresholds, the calculation is finished. Otherwise
+      the cycle starts again at step 1 with the new density matrix, or with a mixture of the new and the old
+      one.</li>
+    </ol>
+    <p>The parts marked <span class="tagnew">DFT</span> do not occur in a Hartree–Fock program. In their place a
+    Hartree–Fock program calculates the exchange matrix <b>K</b> from the density matrix and the two-electron
+    integrals. All other parts are the same in both programs.</p>
+    <p>In a programming language with matrix operations, each step takes one or two lines. A complete program for
+    the helium atom has about sixty lines, most of which are needed for the integrals and for the formula of the
+    functional. It is shown below for readers who would like to see it. The text does not depend on it.</p>
+    <details><summary>The calculation as a program in Python</summary>
+<pre># A complete Kohn-Sham calculation: helium atom, LDA (Slater exchange + VWN correlation), 6-31G basis.
+# This is the program shown on the page "The whole calculation on one page".
+import numpy as np
+from scipy.special import erf
+from scipy.linalg import eigh
+
+# ---- basis: two contracted s-type Gaussians (6-31G for helium)
+shells = [([38.421634, 5.778030, 1.241774], [0.023766, 0.154679, 0.469630]),
+          ([0.297964], [1.0])]
+prim = [(a, c*(2*a/np.pi)**0.75, m) for m, (al, co) in enumerate(shells) for a, c in zip(al, co)]
+n, Z = len(shells), 2.0
+
+# ---- integrals over s-type Gaussians on one centre (closed formulas)
+S = np.zeros((n, n)); T = np.zeros((n, n)); V = np.zeros((n, n)); eri = np.zeros((n, n, n, n))
+for a, ca, i in prim:
+    for b, cb, j in prim:
+        p = a + b
+        S[i, j] += ca*cb*(np.pi/p)**1.5
+        T[i, j] += ca*cb*3*a*b/p*(np.pi/p)**1.5
+        V[i, j] += -Z*ca*cb*2*np.pi/p
+        for c, cc, k in prim:
+            for d, cd, l in prim:
+                q = c + d
+                eri[i, j, k, l] += ca*cb*cc*cd*2*np.pi**2.5/(p*q*np.sqrt(p + q))
+norm = 1/np.sqrt(np.diag(S))                      # normalize the contracted functions
+S, T, V = [M*np.outer(norm, norm) for M in (S, T, V)]
+eri *= np.einsum('i,j,k,l-&gt;ijkl', norm, norm, norm, norm)
+
+# ---- radial grid (Becke's mapping of Gauss-Chebyshev points) and the basis functions on it
+ng = 60
+x = np.cos(np.arange(1, ng + 1)*np.pi/(ng + 1))
+r = (1 + x)/(1 - x)
+w = np.pi/(ng + 1)*np.sqrt(1 - x**2)*2/(1 - x)**2*4*np.pi*r**2
+chi = np.zeros((n, ng))
+for a, c, m in prim:
+    chi[m] += norm[m]*c*np.exp(-a*r**2)
+
+# ---- the functional: energy per volume e(rho) and its derivative v = de/drho
+def lda(rho):
+    ex = -0.75*(3/np.pi)**(1/3)*rho**(4/3)
+    vx = -(3/np.pi)**(1/3)*rho**(1/3)
+    A, x0, b, c = 0.0310907, -0.10498, 3.72744, 12.9352          # VWN (1980), fit to Ceperley and Alder
+    xx = np.sqrt((3/(4*np.pi*rho))**(1/3)); X = xx*xx + b*xx + c; X0 = x0*x0 + b*x0 + c
+    Q = np.sqrt(4*c - b*b); at = np.arctan(Q/(2*xx + b))
+    ec = A*(np.log(xx*xx/X) + 2*b/Q*at - b*x0/X0*(np.log((xx - x0)**2/X) + 2*(b + 2*x0)/Q*at))
+    dec = A*(2/xx - (2*xx + b)/X - 4*b/(Q*Q + (2*xx + b)**2)
+             - b*x0/X0*(2/(xx - x0) - (2*xx + b)/X - 4*(b + 2*x0)/(Q*Q + (2*xx + b)**2)))
+    return ex + rho*ec, vx + ec - xx/6*dec
+
+# ---- self-consistent field
+P = np.zeros((n, n)); E_old = 1.0                             # no electrons yet: the first matrix is T + V
+for it in range(1, 50):
+    rho = np.einsum('ij,ig,jg-&gt;g', P, chi, chi)                  # density on the grid
+    e, v = lda(np.maximum(rho, 1e-300))
+    Exc = np.sum(w*e)                                            # exchange-correlation energy
+    Vxc = np.einsum('g,ig,jg-&gt;ij', w*v, chi, chi)                # exchange-correlation matrix
+    J = np.einsum('ijkl,kl-&gt;ij', eri, P)                         # Coulomb matrix
+    E = np.sum(P*(T + V)) + 0.5*np.sum(P*J) + Exc                # energy of the density just used
+    print(f'{it:3d}  E = {E:.8f}  Exc = {Exc:.8f}')
+    if abs(E - E_old) &lt; 1e-9: break
+    E_old = E
+    F = T + V + J + Vxc                                          # Kohn-Sham matrix
+    eps, C = eigh(F, S)                                          # F C = S C eps
+    P = 2*np.outer(C[:, 0], C[:, 0])                             # one doubly occupied orbital
+
+print('orbital energies', eps)
+print('electrons on the grid', np.sum(w*rho))
+print('T', np.sum(P*T), 'V', np.sum(P*V), 'J', 0.5*np.sum(P*J), 'Exc', Exc)</pre>
+    <p>The program has no separate first guess. It starts with a density matrix of zeros, for which <b>J</b> and
+    <b>V</b><sup>xc</sup> vanish, so that its first pass through the cycle produces the guess of this section.
+    It tests only the energy for convergence, directly after step 4. It prints the energy of every cycle and ends
+    with −2.82669774&nbsp;<i>E</i><sub>h</sub>, the value that is also calculated on these pages and by the
+    programs PySCF and ORCA. It can be downloaded as a file:
+    <a href="files/helium_lda.py" download>helium_lda.py</a>.</p></details>
+  </div>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

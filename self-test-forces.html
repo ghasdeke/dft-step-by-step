@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-test: forces and geometry – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="(a) For a hydrogen molecule with R = 2.0 bohr the PBE functional gives dE/dR = +0.087 Eh bohr−1. In which direction does the force on each nucleus point?…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/self-test-forces.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Self-test: forces and geometry – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/self-test-forces.html">
+<meta property="og:description" content="(a) For a hydrogen molecule with R = 2.0 bohr the PBE functional gives dE/dR = +0.087 Eh bohr−1. In which direction does the force on each nucleus point?…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Self-test: forces and geometry</h1>
+    <div class="selftest">
+      <p>(a) For a hydrogen molecule with <i>R</i> = 2.0&nbsp;bohr the PBE functional gives
+      d<i>E</i>/d<i>R</i> = +0.087&nbsp;<i>E</i><sub>h</sub>&nbsp;bohr<sup>−1</sup>. In which direction does the force on
+      each nucleus point? Where does a first optimization step with a guessed force constant of
+      0.5&nbsp;<i>E</i><sub>h</sub>&nbsp;bohr<sup>−2</sup> lead? (b) A calculation gives the force constant
+      <i>k</i> = 0.361&nbsp;<i>E</i><sub>h</sub>&nbsp;bohr<sup>−2</sup> for the hydrogen molecule. The reduced mass is
+      918.6 electron masses, and 1&nbsp;<i>E</i><sub>h</sub> corresponds to 219&nbsp;475&nbsp;cm<sup>−1</sup>. What is
+      the harmonic wavenumber? (c) How many complete calculations would a gradient from differences of energies
+      take for a water molecule? (d) A colleague says that the LDA needs no gradients. In which sense is this
+      right, and in which is it wrong? (e) Why are the derivatives of the orbital coefficients not needed for the
+      gradient of the energy, and which effect of the changed orbital has to be included nevertheless?</p>
+      <details><summary>Show the answer</summary>
+      <p>(a) The energy rises with <i>R</i>, so that the force, −d<i>E</i>/d<i>R</i>, shortens the bond: each
+      nucleus is pulled towards the other. The step is Δ<i>R</i> = −0.087/0.5 = −0.17&nbsp;bohr and leads to
+      <i>R</i> = 1.83&nbsp;bohr. This is not yet the minimum, because the guessed force constant does not fit this
+      part of the curve, and the curve is not a parabola there. (b) (<i>k</i>/μ)<sup>1/2</sup> =
+      (0.361/918.6)<sup>1/2</sup> = 0.01982 in atomic units; multiplied by 219&nbsp;475&nbsp;cm<sup>−1</sup> this is
+      4351&nbsp;cm<sup>−1</sup>. (c) Water has three atoms and nine coordinates; two calculations for each give 18.
+      An analytic gradient needs none besides the calculation at the geometry itself. (d) The LDA does not use the
+      gradient of the density, ∇ρ. A geometry optimization with the LDA does need the gradient of the energy with
+      respect to the positions of the nuclei. (e) The converged orbital is the one of lowest energy. At a minimum
+      a small change of the orbital does not change the energy to first order, so that it contributes nothing to
+      the first derivative. What has to be included is the normalization: the overlap matrix changes with the
+      geometry, and keeping the number of electrons gives the term with the derivative of
+      <b>S</b>.</p></details>
+    </div>
+  </div>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

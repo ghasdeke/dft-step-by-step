@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Points on a sphere – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="In a molecule the density around a nucleus is not the same in all directions. For every radius the integrand is therefore evaluated in several directions,…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/sphere.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Points on a sphere – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/sphere.html">
+<meta property="og:description" content="In a molecule the density around a nucleus is not the same in all directions. For every radius the integrand is therefore evaluated in several directions,…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Points on a sphere</h1>
+    <p>In a molecule the density around a nucleus is not the same in all directions. For every radius the
+    integrand is therefore evaluated in several directions, that is, at several points on a sphere, and the
+    integral over the directions is again replaced by a weighted sum. The grid of an atom thus consists of
+    spheres: every radius is combined with every direction. The weight of a direction is the fraction of the
+    sphere for which it stands, and the weight of a point is the volume of the shell of its radius multiplied by
+    this fraction.</p>
+    <p>A good set of directions gives the exact mean value over the sphere for every polynomial in <i>x</i>,
+    <i>y</i> and <i>z</i> up to a certain degree. Polynomials are the right test because, on a sphere around the
+    nucleus, the s, p, d and f functions of the atom are polynomials of degree 0, 1, 2 and 3 in <i>x</i>,
+    <i>y</i> and <i>z</i>, and their products are polynomials of higher degree.</p>
+    <p>Most programs use the sets of Lebedev, which have the symmetry of an octahedron. The figure shows four
+    small ones. Calculations typically use 302 points (exact up to degree 29) or 590 points (degree 41) on the
+    spheres in the valence region, and fewer close to the nucleus, where the density is almost the same in all
+    directions. With 75 radii and 302 directions the grid of one atom has about 23&nbsp;000 points.</p>
+    <p class="aside">The molecules of these pages are linear, so that nothing depends on the angle about the
+    molecular axis. Their grids therefore need only directions that differ in the angle θ to the axis. The values
+    of cos&thinsp;θ are taken from a standard set of points for integrals over one variable, the Gauss–Legendre
+    points.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl"><span class="lab">number of points</span><div class="seg" id="segL"><button data-v="6">6</button><button data-v="14">14</button><button data-v="26" class="on">26</button><button data-v="50">50</button></div></div></div>
+    <div class="pair">
+      <canvas class="plot" id="cL" role="img" aria-label="A sphere with the points of a Lebedev grid; it can be turned with the pointer"></canvas>
+      <div class="tablewrap"><table class="data" id="tL"></table></div>
+    </div>
+    <div class="readout" id="rL" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>Left: the points of a Lebedev set on a sphere, which can be turned with the pointer. Right: the mean value of some polynomials over the sphere, exact and calculated as the weighted sum over these points.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s3.js"></script>
+</body>
+</html>

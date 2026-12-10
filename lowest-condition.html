@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why F C = S C ε gives the orbitals of lowest energy – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="With F as the derivative of the energy, the condition for the lowest energy can be written down. The helium atom shows how. Its occupied orbital is φ =…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/lowest-condition.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why F C = S C ε gives the orbitals of lowest energy – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/lowest-condition.html">
+<meta property="og:description" content="With F as the derivative of the energy, the condition for the lowest energy can be written down. The helium atom shows how. Its occupied orbital is φ =…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Why <b>F</b>&thinsp;<b>C</b> = <b>S</b>&thinsp;<b>C</b>&thinsp;<b>ε</b> gives the orbitals of lowest energy</h1>
+    <p>With <b>F</b> as the derivative of the energy, the condition for the lowest energy can be written down.
+    The helium atom shows how. Its occupied orbital is φ = <i>c</i><sub>1</sub>χ<sub>1</sub> +
+    <i>c</i><sub>2</sub>χ<sub>2</sub>, and its density matrix is <i>P</i><sub>μν</sub> =
+    2<i>c</i><sub>μ</sub><i>c</i><sub>ν</sub>.</p>
+    <p>If the two coefficients are changed by small amounts Δ<i>c</i><sub>μ</sub>, the density matrix changes by
+    Δ<i>P</i><sub>μν</sub> = 2(Δ<i>c</i><sub>μ</sub><i>c</i><sub>ν</sub> + <i>c</i><sub>μ</sub>Δ<i>c</i><sub>ν</sub>).
+    Inserted into Δ<i>E</i> ≈ ∑ <i>F</i><sub>μν</sub> Δ<i>P</i><sub>μν</sub>, this gives two terms. They are
+    equal, because <i>F</i><sub>μν</sub> = <i>F</i><sub>νμ</sub>, and together they are</p>
+    <p class="eq">Δ<i>E</i> ≈ 4 <span class="sum"><span>∑</span><span>μ</span></span> Δ<i>c</i><sub>μ</sub> (<b>F</b>&thinsp;<b>c</b>)<sub>μ</sub>,
+    <span class="eqnote">(<b>F</b>&thinsp;<b>c</b>)<sub>μ</sub> = <span class="sum"><span>∑</span><span>ν</span></span> <i>F</i><sub>μν</sub> <i>c</i><sub>ν</sub>.</span></p>
+    <p>Not every change is allowed, because the orbital must stay normalized,
+    ∑ <i>c</i><sub>μ</sub><i>S</i><sub>μν</sub><i>c</i><sub>ν</sub> = 1. By the same step, this sum changes by
+    2 ∑ Δ<i>c</i><sub>μ</sub> (<b>S</b>&thinsp;<b>c</b>)<sub>μ</sub>, and it must not change at all:</p>
+    <p class="eq"><span class="sum"><span>∑</span><span>μ</span></span> Δ<i>c</i><sub>μ</sub> (<b>S</b>&thinsp;<b>c</b>)<sub>μ</sub> = 0.</p>
+    <p>At the lowest energy the slope is zero in every allowed direction: Δ<i>E</i> must be zero for every
+    allowed change. This is the case if the column <b>F</b>&thinsp;<b>c</b> is a multiple of the column
+    <b>S</b>&thinsp;<b>c</b>,</p>
+    <p class="eq"><b>F</b>&thinsp;<b>c</b> = ε <b>S</b>&thinsp;<b>c</b>,</p>
+    <p>because the first sum is then ε times the second and vanishes with it. If <b>F</b>&thinsp;<b>c</b> is not
+    such a multiple, there are allowed changes for which Δ<i>E</i> is not zero, and the energy can still be
+    lowered.</p>
+    <p>The condition is the equation <b>F</b>&thinsp;<b>C</b> = <b>S</b>&thinsp;<b>C</b>&thinsp;<b>ε</b> for one
+    orbital, and the multiple ε is the orbital energy. Because <b>F</b> depends on the coefficients itself,
+    through <b>J</b> and <b>V</b><sup>xc</sup>, the equation is solved in cycles (section 5).</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sLC">share of χ<sub>2</sub> in the orbital: <span class="val" id="vLC"></span></label><input type="range" id="sLC" min="0" max="1" step="0.005" value="0.3"></div>
+    <div class="ctl"><span class="lab">&nbsp;</span><div><button class="btn" id="bLC">To the lowest energy</button></div></div></div>
+    <div class="keys"><span class="key"><span class="sw thin"></span>energy <i>E</i></span><span class="key"><span class="sw black"></span>tangent, with the slope calculated from <b>F</b></span></div>
+    <canvas class="plot low" id="cLC" role="img" aria-label="The energy of the helium atom as a function of the share of the second basis function in the orbital, with a tangent"></canvas>
+    <div class="tablewrap"><table class="data" id="tLC"></table></div>
+    <div class="readout" id="rLC" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The energy of a helium atom (LDA, basis set 6-31G) for normalized orbitals <i>c</i><sub>1</sub>χ<sub>1</sub> + <i>c</i><sub>2</sub>χ<sub>2</sub>, against the share of χ<sub>2</sub>, <i>c</i><sub>2</sub>/(<i>c</i><sub>1</sub> + <i>c</i><sub>2</sub>). The curve is the one of section 2. The slope of the tangent is calculated from <b>F</b> with the formula for Δ<i>E</i> of the text. The table gives the columns <b>F</b>&thinsp;<b>c</b> and <b>S</b>&thinsp;<b>c</b> and the ratios of their elements.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s4.js"></script>
+</body>
+</html>

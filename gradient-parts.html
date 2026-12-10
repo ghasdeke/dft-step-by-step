@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The parts of the force in numbers – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="With the density matrix kept as it is, the energy expression is differentiated term by term. The table gives the contributions for a hydrogen molecule.">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/gradient-parts.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The parts of the force in numbers – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/gradient-parts.html">
+<meta property="og:description" content="With the density matrix kept as it is, the energy expression is differentiated term by term. The table gives the contributions for a hydrogen molecule.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The parts of the force in numbers</h1>
+    <p>With the density matrix kept as it is, the energy expression is differentiated term by term. The table
+    gives the contributions for a hydrogen molecule.</p>
+    <ul>
+      <li><i>V</i><sub>nn</sub> = 1/<i>R</i> has the derivative −1/<i>R</i><sup>2</sup>.</li>
+      <li>∑ <i>P</i><sub>μν</sub><i>h</i><sub>μν</sub> changes for two reasons. The nuclei that attract the
+      electrons have moved, and the basis functions have moved. The table lists the two contributions
+      separately.</li>
+      <li>In the Coulomb energy the two-electron integrals change, because the basis functions have moved.
+      Hartree–Fock theory and PBE0 have a further term of this kind for their exchange energy.</li>
+      <li>In <i>E</i><sub>xc</sub> the values of the basis functions at the grid points change, and the grid
+      itself.</li>
+      <li>The normalization adds the term with d<i>S</i><sub>μν</sub>/d<i>R</i> of the last page.</li>
+    </ul>
+    <p>The sum agrees with the derivative obtained from two complete calculations at slightly different
+    distances.</p>
+    <p>The first two rows of the table are the forces that classical physics gives for charges: the repulsion
+    between the nuclei and the attraction of each nucleus by the electron density. The other rows exist only
+    because the basis functions move with the atoms. Individually they are as large as the first two. They
+    cancel one another in large part, but their sum is not small: for the hydrogen molecule at 2.0&nbsp;bohr with
+    PBE it is about half of d<i>E</i>/d<i>R</i> (readout below the table). They cannot be left out.</p>
+    <p>For the derivatives of the integrals there are formulas like those for the integrals themselves. The
+    derivative of <i>E</i><sub>xc</sub> is a sum over the grid like the one for <b>V</b><sup>xc</sup>, with the
+    same numbers that step 2 of the cycle takes from the functional. A functional that delivers what the cycles
+    need therefore delivers everything that the gradient needs.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl"><span class="lab">method</span><div class="seg" id="segA6"><button data-v="HF">Hartree–Fock</button><button data-v="LDA">LDA</button><button data-v="PBE" class="on">PBE</button><button data-v="PBE0">PBE0</button></div></div>
+    <div class="ctl"><span class="lab">distance between the nuclei</span><div class="seg" id="segA6R"><button data-v="1">1.0 bohr</button><button data-v="2" class="on">2.0 bohr</button><button data-v="3">3.0 bohr</button></div></div></div>
+    <div class="tablewrap"><table class="data wrap" id="tA6"></table></div>
+    <div class="readout" id="rA6" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The parts of d<i>E</i>/d<i>R</i> for a hydrogen molecule (basis set 6-31G), in <i>E</i><sub>h</sub>&nbsp;bohr<sup>−1</sup>. On this page each part is obtained by evaluating its term of the energy at <i>R</i> ± 0.0002&nbsp;bohr with the density matrix of the converged calculation at <i>R</i>; a program uses formulas for the derivatives instead.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s6.js"></script>
+</body>
+</html>

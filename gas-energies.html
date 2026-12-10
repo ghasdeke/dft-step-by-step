@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exchange and correlation in the uniform gas – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="For the uniform gas the exchange energy can be calculated exactly. Its orbitals are known – they are plane waves – and with them the formula for Ex of…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/gas-energies.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exchange and correlation in the uniform gas – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/gas-energies.html">
+<meta property="og:description" content="For the uniform gas the exchange energy can be calculated exactly. Its orbitals are known – they are plane waves – and with them the formula for Ex of…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Exchange and correlation in the uniform gas</h1>
+    <p>For the uniform gas the exchange energy can be calculated exactly. Its orbitals are known – they are plane
+    waves – and with them the formula for <i>E</i><sub>x</sub> of section 1 can be worked out on paper. This
+    was done around 1930, and the formula is usually named after Dirac. The result, per electron and in atomic
+    units, is</p>
+    <p class="eq">ε<sub>x</sub> = −<span class="frac"><span>0.4582</span><span><i>r</i><sub>s</sub></span></span>.</p>
+    <p>The form of this result can be understood without the calculation. The exchange energy is a part of the
+    Coulomb interaction between the electrons, and a Coulomb energy is inversely proportional to the distance
+    between the charges. If all distances in the gas are doubled, <i>r</i><sub>s</sub> doubles and the exchange
+    energy per electron is halved. The calculation supplies the number 0.4582.</p>
+    <p>Expressed by the density, with 1/<i>r</i><sub>s</sub> = (4πρ/3)<sup>1/3</sup>, the result reads
+    ε<sub>x</sub> = −<i>C</i><sub>x</sub>&thinsp;ρ<sup>1/3</sup> with <i>C</i><sub>x</sub> = 0.7386. The energy
+    per volume is <i>e</i><sub>x</sub> = ρ&thinsp;ε<sub>x</sub>:</p>
+    <p class="eq"><i>e</i><sub>x</sub> = −<i>C</i><sub>x</sub> ρ<sup>4/3</sup>.</p>
+    <p>This is the expression that section 1 used as a first example of a functional.</p>
+    <p>For the correlation energy no such formula exists. It was calculated numerically for a series of densities
+    by quantum Monte Carlo simulation (Ceperley and Alder, 1980), and smooth functions ε<sub>c</sub>(<i>r</i><sub>s</sub>)
+    were fitted to the results. The fits of Vosko, Wilk and Nusair (VWN) and of Perdew and Wang (PW92) are the
+    ones in use. For the atoms of the following pages the two give correlation energies that differ by less than
+    half a per cent.</p>
+    <p class="source">P. A. M. Dirac, <i>Proc. Cambridge Philos. Soc.</i>, 1930, <b>26</b>, 376–385; D. M. Ceperley
+    and B. J. Alder, <i>Phys. Rev. Lett.</i>, 1980, <b>45</b>, 566–569; S. H. Vosko, L. Wilk and M. Nusair,
+    <i>Can. J. Phys.</i>, 1980, <b>58</b>, 1200–1211; J. P. Perdew and Y. Wang, <i>Phys. Rev. B</i>, 1992,
+    <b>45</b>, 13244–13249.</p>
+  </div>
+  <figure class="fig">
+    <div class="keys"><span class="key"><span class="sw thin"></span>−ε<sub>x</sub> = 0.4582/<i>r</i><sub>s</sub></span><span class="key"><span class="sw red"></span>−ε<sub>c</sub>, fit of VWN</span><span class="key"><span class="dot" style="background:#000"></span>−ε<sub>c</sub>, Monte Carlo simulation</span></div>
+    <div class="sub">−ε<sub>x</sub> and −ε<sub>c</sub> (<i>E</i><sub>h</sub> per electron); both axes are logarithmic</div>
+    <canvas class="plot" id="cL7" role="img" aria-label="Magnitudes of the exchange and the correlation energy per electron of the uniform electron gas against the radius r s"></canvas>
+    <div class="readout" id="rL7" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The exchange energy ε<sub>x</sub> and the correlation energy ε<sub>c</sub> per electron of the uniform electron gas as functions of <i>r</i><sub>s</sub>. Both are negative; the figure shows their magnitudes. The dots are the results of Ceperley and Alder.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s7.js"></script>
+</body>
+</html>

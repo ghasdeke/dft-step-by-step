@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skala: information from the surroundings – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="In a GGA or a meta-GGA the energy per volume at a grid point follows from ρ, ∇ρ and τ at this point alone. What the molecule is like elsewhere has no…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/skala-nonlocal.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Skala: information from the surroundings – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/skala-nonlocal.html">
+<meta property="og:description" content="In a GGA or a meta-GGA the energy per volume at a grid point follows from ρ, ∇ρ and τ at this point alone. What the molecule is like elsewhere has no…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Skala: information from the surroundings</h1>
+    <p>In a GGA or a meta-GGA the energy per volume at a grid point follows from ρ, ∇ρ and τ at this point alone.
+    What the molecule is like elsewhere has no influence on it. Such functionals are called semi-local.
+    Hybrid functionals go beyond the single point by way of the exact exchange, which connects every point with
+    every other point and makes them considerably more expensive for large molecules (section 7).</p>
+    <p>According to its authors, Skala goes beyond the single point in a different way. Between its two
+    networks that treat each point by itself, the grid points of each atom pass information to the atom, where
+    it is combined and passed back to the points. This is repeated several times. The factor <i>f</i> at a point
+    then depends on the density in the surroundings of the point as well. The authors call this learned
+    non-locality: what is passed on is not prescribed but follows from parameters that are trained like all
+    others.</p>
+    <p>The authors state that the computing time nevertheless grows with the size of the molecule as for a
+    meta-GGA.</p>
+  </div>
+  <figure class="fig">
+    <div class="tablewrap"><table class="data wrap">
+      <thead><tr><th class="l">functional</th><th class="l">used at the grid point</th><th class="l">used beyond the point</th></tr></thead>
+      <tbody>
+        <tr><td class="l">LDA</td><td class="l">ρ</td><td class="l">nothing (local)</td></tr>
+        <tr><td class="l">GGA, meta-GGA</td><td class="l">ρ, ∇ρ (and τ)</td><td class="l">nothing (semi-local)</td></tr>
+        <tr><td class="l">hybrid</td><td class="l">ρ, ∇ρ (and τ)</td><td class="l">the exact exchange, from the orbitals at all pairs of points</td></tr>
+        <tr class="hl"><td class="l">Skala</td><td class="l">ρ, ∇ρ and τ for each spin</td><td class="l">information that the network passes between the points by way of the atoms</td></tr>
+      </tbody></table></div>
+    <figcaption><b class="fignum"></b>What the functionals of sections 7 and 9 use at a grid point and beyond it.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

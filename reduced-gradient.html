@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The reduced gradient – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The gradient alone does not yet say how far a point is from the conditions of the uniform gas. Two steps lead to a quantity that does.">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/reduced-gradient.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The reduced gradient – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/reduced-gradient.html">
+<meta property="og:description" content="The gradient alone does not yet say how far a point is from the conditions of the uniform gas. Two steps lead to a quantity that does.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The reduced gradient</h1>
+    <p>The gradient alone does not yet say how far a point is from the conditions of the uniform gas. Two steps
+    lead to a quantity that does.</p>
+    <p><b>First step.</b> |∇ρ| is large wherever the density is large. What matters is the change in relation to
+    the density itself, |∇ρ|/ρ: the fraction by which the density changes per bohr. In the helium atom it changes
+    little with the distance from the nucleus: it falls from 4 bohr<sup>−1</sup> at the nucleus to
+    3 bohr<sup>−1</sup> at 2 bohr (upper plot, blue). Over 0.1 bohr the density thus falls by a quarter to a
+    third, close to the nucleus as well as far from it.</p>
+    <p><b>Second step.</b> Exchange and correlation concern an electron and its neighbours, which are at distances
+    of the order of <i>r</i><sub>s</sub>. The LDA treats the density over this distance as constant. Close to the
+    nucleus <i>r</i><sub>s</sub> is small, and over this distance the density changes moderately. Far out
+    <i>r</i><sub>s</sub> is large (upper plot, red), and over this distance the density changes by a large
+    factor. The product of the two, <i>r</i><sub>s</sub>&thinsp;|∇ρ|/ρ, is the relative change of the density
+    over the distance <i>r</i><sub>s</sub>. It is a pure number.</p>
+    <p>The quantity in general use is this product with a numerical factor, the <em>reduced gradient</em></p>
+    <p class="eq"><i>s</i> = <span class="frac"><span>|∇ρ|</span><span>2<i>k</i><sub>F</sub>ρ</span></span> = 0.26 <i>r</i><sub>s</sub> <span class="frac"><span>|∇ρ|</span><span>ρ</span></span>,
+    <span class="eqnote"><i>k</i><sub>F</sub> = (3π<sup>2</sup>ρ)<sup>1/3</sup> = 1.919/<i>r</i><sub>s</sub>.</span></p>
+    <p>The factor is a convention. It comes from the theory of the uniform gas, in which <i>k</i><sub>F</sub> is
+    the largest wave number that occurs among the orbitals.</p>
+    <p>In the uniform gas <i>s</i> = 0. In atoms <i>s</i> is about 0.4 at the nucleus and grows without limit far
+    from it (lower plot). About half of the electrons are at points with <i>s</i> below 1 and about nine tenths
+    at points with <i>s</i> below 2.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl"><span class="lab">atom</span><div class="seg" id="segRg"><button data-v="He" class="on">He</button><button data-v="Be">Be</button></div></div></div>
+    <div class="keys"><span class="key"><span class="sw thin"></span>|∇ρ|/ρ (bohr<sup>−1</sup>)</span><span class="key"><span class="sw red"></span><i>r</i><sub>s</sub> (bohr)</span></div>
+    <canvas class="plot half" id="cRg1" role="img" aria-label="The relative gradient of the density and the radius r s against the distance from the nucleus"></canvas>
+    <div class="sub">the reduced gradient <i>s</i>(<i>r</i>) = 0.26 <i>r</i><sub>s</sub>&thinsp;|∇ρ|/ρ; grey: where the electrons are, 4π<i>r</i><sup>2</sup>ρ(<i>r</i>) on an arbitrary scale</div>
+    <canvas class="plot half" id="cRg2" role="img" aria-label="The reduced gradient s against the distance from the nucleus, with the radial density in the background"></canvas>
+    <div class="readout" id="rRg" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The two factors of the reduced gradient (above) and the reduced gradient <i>s</i> itself (below) in an atom, as functions of the distance <i>r</i> from the nucleus (Hartree–Fock density, large basis set of s functions). In beryllium <i>s</i> passes through a maximum and a minimum where the 1s shell ends and the 2s shell begins.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s7.js"></script>
+</body>
+</html>

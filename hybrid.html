@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hybrid functionals: a part of the exact exchange – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The last pages lead to two opposite conclusions about the exact exchange of Hartree–Fock theory. It removes the self-repulsion completely, which the…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/hybrid.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Hybrid functionals: a part of the exact exchange – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/hybrid.html">
+<meta property="og:description" content="The last pages lead to two opposite conclusions about the exact exchange of Hartree–Fock theory. It removes the self-repulsion completely, which the…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Hybrid functionals: a part of the exact exchange</h1>
+    <p>The last pages lead to two opposite conclusions about the exact exchange of Hartree–Fock theory. It
+    removes the self-repulsion completely, which the density functionals for exchange do not. But the density
+    functionals include a part of the static correlation in a bond, which exact exchange does not.</p>
+    <p>A <em>hybrid functional</em> uses both. A fraction <i>a</i> of the exchange functional is replaced by
+    exact exchange:</p>
+    <p class="eq"><i>E</i><sub>xc</sub><sup>hybrid</sup> = <i>a</i> <i>E</i><sub>x</sub><sup>exact</sup> + (1 − <i>a</i>) <i>E</i><sub>x</sub><sup>GGA</sup> + <i>E</i><sub>c</sub><sup>GGA</sup>.</p>
+    <p><i>E</i><sub>x</sub><sup>exact</sup> is the exchange energy of section 1, calculated with the orbitals of
+    the DFT calculation. The program obtains it from the exchange matrix <b>K</b> of section 2, and the
+    Kohn–Sham matrix becomes <b>F</b> = <b>h</b> + <b>J</b> − ½<i>a</i><b>K</b> + <b>V</b><sup>xc</sup>.</p>
+    <p>The figure shows both sides for a hybrid built on PBE. The orbital energy of helium, which suffers from
+    the self-repulsion, improves steadily as <i>a</i> grows and is best near <i>a</i> = 0.9. The energy of the
+    stretched hydrogen molecule gets steadily worse.</p>
+    <p>For the energies of molecules near their equilibrium geometries, fractions of 20 to 25 per cent have
+    proved a good compromise. PBE0 has <i>a</i> = 0.25. B3LYP has <i>a</i> = 0.20 and two further fitted
+    parameters, which scale the gradient corrections of exchange and correlation.</p>
+    <p>The exchange matrix is more expensive to calculate than the Coulomb matrix, so that hybrid functionals
+    cost considerably more for large molecules.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sH7">fraction of exact exchange <i>a</i>: <span class="val" id="vH7"></span></label><input type="range" id="sH7" min="0" max="1" step="0.05" value="0.25"></div></div>
+    <div class="mix">
+      <div class="mixrow"><span class="lab">exchange</span><div class="mixbar"><i id="mixA"></i></div></div>
+      <div class="mixrow"><span class="lab">correlation</span><div class="mixbar c"></div></div>
+    </div>
+    <div class="keys"><span class="key"><span class="box" style="background:#1244b8"></span><i>a</i> <i>E</i><sub>x</sub><sup>exact</sup></span><span class="key"><span class="box" style="background:#b9c9ee"></span>(1 − <i>a</i>) <i>E</i><sub>x</sub><sup>PBE</sup></span><span class="key"><span class="box" style="background:#e6c680"></span><i>E</i><sub>c</sub><sup>PBE</sup></span></div>
+    <div class="sub">helium atom: −ε of the occupied orbital (<i>E</i><sub>h</sub>); dashed: the exact ionization energy</div>
+    <canvas class="plot half" id="cH7" role="img" aria-label="The negative orbital energy of helium against the fraction of exact exchange"></canvas>
+    <div class="sub">H<sub>2</sub> at 10 bohr: energy above that of two hydrogen atoms (<i>E</i><sub>h</sub>); it should be zero</div>
+    <canvas class="plot half" id="cH7b" role="img" aria-label="The error of the energy of the stretched hydrogen molecule against the fraction of exact exchange"></canvas>
+    <div class="readout" id="rH7" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>Two calculations with the PBE functional in which the fraction <i>a</i> of the exchange is exact; <i>a</i> = 0 is PBE, <i>a</i> = 0.25 is PBE0. The bars show the composition of the functional. Above: the helium atom (large basis set of s functions). Below: the hydrogen molecule at 10 bohr with both electrons in one orbital (basis set 6-31G), relative to the exact energy of two hydrogen atoms, −1&nbsp;<i>E</i><sub>h</sub>.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s7.js"></script>
+</body>
+</html>

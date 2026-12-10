@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The ionization energy and the orbital energy – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The ionization energy is the energy needed to remove one electron from the atom, E(He+) − E(He). Its exact value for helium is 0.9036 Eh (2372 kJ mol−1).…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/ionization-energy.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The ionization energy and the orbital energy – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/ionization-energy.html">
+<meta property="og:description" content="The ionization energy is the energy needed to remove one electron from the atom, E(He+) − E(He). Its exact value for helium is 0.9036 Eh (2372 kJ mol−1).…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The ionization energy and the orbital energy</h1>
+    <p>The ionization energy is the energy needed to remove one electron from the atom,
+    <i>E</i>(He<sup>+</sup>) − <i>E</i>(He). Its exact value for helium is 0.9036&nbsp;<i>E</i><sub>h</sub>
+    (2372&nbsp;kJ&nbsp;mol<sup>−1</sup>). There are two ways to obtain it from calculations.</p>
+    <p>The first way is to calculate the energies of the atom and of the ion separately and to take the
+    difference. With the three functionals the result is within 1.2 per cent of the exact value, although each of
+    the two energies is wrong by much more. The errors of the two energies are nearly equal and cancel in the
+    difference. In the LDA, for example, the energy of the atom is too high by 0.069&nbsp;<i>E</i><sub>h</sub>
+    and that of the ion by 0.058&nbsp;<i>E</i><sub>h</sub>.</p>
+    <p>This is the general experience with functionals: differences between similar systems are much more
+    accurate than the energies themselves.</p>
+    <p>Hartree–Fock theory shows what happens when nothing cancels. The ion has one electron and no correlation
+    energy, so that its Hartree–Fock energy is exact. The atom lacks its correlation energy of
+    0.042&nbsp;<i>E</i><sub>h</sub>, and the difference is too small by just this amount.</p>
+    <p>The second way is to read the ionization energy from the orbital energy, as −ε<sub>1</sub>. In
+    Hartree–Fock theory this is a fair estimate (Koopmans' theorem). With the functionals it fails: −ε<sub>1</sub>
+    of the LDA is more than a third too small. Section 7 gives the reason.</p>
+    <p>The energy of a process should therefore be calculated as a difference between two energies, and not be
+    read from orbital energies.</p>
+  </div>
+  <figure class="fig">
+    <div class="keys"><span class="key"><span class="box" style="background:var(--a)"></span><i>E</i>(He<sup>+</sup>) − <i>E</i>(He)</span><span class="key"><span class="box" style="background:var(--c)"></span>−ε<sub>1</sub></span><span class="key"><span class="sw dash"></span>exact ionization energy</span></div>
+    <div class="sub">two estimates of the ionization energy of the helium atom (<i>E</i><sub>h</sub>)</div>
+    <canvas class="plot low" id="cI5" role="img" aria-label="Bar chart of two estimates of the ionization energy of helium for four methods, with the exact value as a line"></canvas>
+    <div class="tablewrap"><table class="data" id="tI5"></table></div>
+    <figcaption><b class="fignum"></b>The ionization energy of the helium atom from the difference of two energies and from the orbital energy (large basis set), in <i>E</i><sub>h</sub>. The ion He<sup>+</sup> has an unpaired electron; its energies were calculated with the program PySCF, everything else on this page.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s5.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A molecule: one grid for each atom – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="In a molecule the density has a sharp maximum at every nucleus. A grid of spheres around one nucleus is dense near that nucleus but coarse at all the…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/becke.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A molecule: one grid for each atom – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/becke.html">
+<meta property="og:description" content="In a molecule the density has a sharp maximum at every nucleus. A grid of spheres around one nucleus is dense near that nucleus but coarse at all the…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>A molecule: one grid for each atom</h1>
+    <p>In a molecule the density has a sharp maximum at every nucleus. A grid of spheres around one nucleus is
+    dense near that nucleus but coarse at all the others. Becke's method of 1988, which practically all programs
+    use, gives every atom a grid of its own and divides the integrand among the atoms. At every point
+    <b class="v">r</b>, atom A receives a share <i>p</i><sub>A</sub>(<b class="v">r</b>) of the integrand, and the
+    shares of all atoms add up to one:</p>
+    <p class="eq"><span class="int">∫</span> <i>f</i>(<b class="v">r</b>) d<b class="v">r</b> = <span class="sum"><span>∑</span><span>A</span></span> <span class="int">∫</span> <i>p</i><sub>A</sub>(<b class="v">r</b>) <i>f</i>(<b class="v">r</b>) d<b class="v">r</b>,
+    <span class="eqnote"><span class="sum"><span>∑</span><span>A</span></span> <i>p</i><sub>A</sub>(<b class="v">r</b>) = 1.</span></p>
+    <p>The share of an atom is close to one near its own nucleus and falls smoothly to zero towards the other
+    nuclei. Each part <i>p</i><sub>A</sub><i>f</i> therefore has a sharp maximum at one nucleus only, and it is
+    integrated with the radii and directions of this nucleus.</p>
+    <p>The figure shows this for the density of a hydrogen molecule along the axis through the nuclei: the
+    density, and the two parts into which it is divided.</p>
+  </div>
+  <figure class="fig">
+    <div class="keys"><span class="key"><span class="sw grey"></span>ρ</span><span class="key"><span class="sw blue"></span><i>p</i><sub>A</sub>ρ, the part of the left atom</span><span class="key"><span class="sw red"></span><i>p</i><sub>B</sub>ρ, the part of the right atom</span></div>
+    <canvas class="plot" id="cW" role="img" aria-label="The density of the hydrogen molecule along the axis, divided into the parts of the two atoms"></canvas>
+    <figcaption><b class="fignum"></b>The electron density of a hydrogen molecule along the axis through the nuclei (calculation with the LDA, distance 1.4&nbsp;bohr; the dashed lines mark the nuclei), divided into the parts of the two atoms. The two parts add up to the density at every point.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s3.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On a grid, a functional is a function of many variables – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Section 3 turned the exchange–correlation energy into a sum over the points of a grid. The exchange energy of the LDA serves as the example on the…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/many-variables.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="On a grid, a functional is a function of many variables – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/many-variables.html">
+<meta property="og:description" content="Section 3 turned the exchange–correlation energy into a sum over the points of a grid. The exchange energy of the LDA serves as the example on the…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>On a grid, a functional is a function of many variables</h1>
+    <p>Section 3 turned the exchange–correlation energy into a sum over the points of a grid. The exchange energy
+    of the LDA serves as the example on the following pages. Its energy per volume depends on the position only
+    through the density at that position, <i>e</i><sub>x</sub>(<b class="v">r</b>) = <i>e</i>(ρ(<b class="v">r</b>))
+    with <i>e</i>(ρ) = −<i>C</i><sub>x</sub>ρ<sup>4/3</sup>, and the sum is</p>
+    <p class="eq"><i>E</i><sub>x</sub> ≈ <span class="sum"><span>∑</span><span><i>g</i></span></span> <i>w</i><sub><i>g</i></sub> <i>e</i>(ρ<sub><i>g</i></sub>),
+    <span class="eqnote">ρ<sub><i>g</i></sub> = ρ(<b class="v">r</b><sub><i>g</i></sub>).</span></p>
+    <p>Once a grid has been chosen, its points <b class="v">r</b><sub><i>g</i></sub> and weights
+    <i>w</i><sub><i>g</i></sub> are fixed. The energy then depends only on the numbers ρ<sub>1</sub>,
+    ρ<sub>2</sub>, ρ<sub>3</sub>, …, the values of the density at the points. On the grid the functional has become
+    an ordinary function of many variables, one for each point.</p>
+    <p>For a function of several variables, such as the pressure of a gas,
+    <i>p</i>(<i>T</i>, <i>V</i>, <i>n</i>), a partial derivative states how the result changes when one of the
+    variables is changed a little and the others are kept. The same can now be asked of the energy: how does it
+    change when the density at one point is changed a little?</p>
+    <p>The figure shows the helium atom on a grid of only twelve radii. Each bar of the upper plot is one of the
+    variables, and one of them can be changed.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl"><label for="sMk">point <i>k</i>: <span class="val" id="vMk"></span></label><input type="range" id="sMk" min="1" max="9" step="1" value="5"></div>
+    <div class="ctl wide"><label for="sMf">density at the point <i>k</i> multiplied by: <span class="val" id="vMf"></span></label><input type="range" id="sMf" min="0.5" max="1.5" step="0.01" value="1.2"></div></div>
+    <div class="sub">the variables: the density ρ<sub><i>g</i></sub> at the twelve points (electrons per cubic bohr)</div>
+    <canvas class="plot half" id="cMa" role="img" aria-label="Bar chart of the density of the helium atom at twelve grid points"></canvas>
+    <div class="sub">fixed by the grid: the weights <i>w</i><sub><i>g</i></sub> (cubic bohr, logarithmic scale)</div>
+    <canvas class="plot strip" id="cMw" style="height:150px" role="img" aria-label="The weights of the twelve grid points on a logarithmic scale"></canvas>
+    <div class="sub">the terms of the sum: <i>w</i><sub><i>g</i></sub><i>e</i>(ρ<sub><i>g</i></sub>) (hartree)</div>
+    <canvas class="plot half" id="cMb" role="img" aria-label="Bar chart of the contribution of each grid point to the exchange energy"></canvas>
+    <div class="readout" id="rM4" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The LDA exchange energy of a helium atom as a function of twelve variables. Point 1 is the one nearest to the nucleus. In an atom each point stands for a spherical shell, and its weight is the volume of this shell. Close to the nucleus the density is high but the shells are very small, and far from the nucleus the density is too small to be seen in the upper plot; the largest terms of the sum come from the points in between.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s4.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The formula in three dimensions, and its test – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="In three dimensions the density has a slope in each of the directions x, y and z, and each direction contributes a term of the kind derived on the…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/gradient-test.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The formula in three dimensions, and its test – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/gradient-test.html">
+<meta property="og:description" content="In three dimensions the density has a slope in each of the directions x, y and z, and each direction contributes a term of the kind derived on the…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The formula in three dimensions, and its test</h1>
+    <p>In three dimensions the density has a slope in each of the directions <i>x</i>, <i>y</i> and <i>z</i>, and
+    each direction contributes a term of the kind derived on the previous page:</p>
+    <p class="eq"><span class="frac"><span>δ<i>E</i><sub>xc</sub></span><span>δρ(<b class="v">r</b>)</span></span> = <span class="term a" style="display:inline-block"><span class="frac"><span>∂<i>e</i></span><span>∂ρ</span></span></span> − <span class="term c" style="display:inline-block">∇ · <span class="frac"><span>∂<i>e</i></span><span>∂∇ρ</span></span></span>.</p>
+    <p>Here ∂<i>e</i>/∂∇ρ is the vector of the derivatives of <i>e</i> with respect to the three components of
+    the gradient. The symbol ∇· denotes the divergence: the <i>x</i> component of this vector is differentiated
+    with respect to <i>x</i>, the <i>y</i> component with respect to <i>y</i>, the <i>z</i> component with respect
+    to <i>z</i>, and the three results are added.</p>
+    <p>The test with the added shell checks the formula for the functional PBE, which contains the gradient. A
+    very small number of electrons is added at the distance <i>r</i><sub>0</sub>, and the change of
+    <i>E</i><sub>xc</sub> per added electron (circle) is compared with the formula (curves).</p>
+    <p>With both terms the formula reproduces the change of the energy at every position of the shell. The first
+    term alone does not: at 1 bohr it gives −0.465 instead of −0.521&nbsp;<i>E</i><sub>h</sub>.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sGr">position of the shell <i>r</i><sub>0</sub>: <span class="val" id="vGr"></span></label><input type="range" id="sGr" min="0.2" max="2.6" step="0.02" value="1"></div></div>
+    <div class="keys"><span class="key"><span class="sw c"></span>both terms, ∂<i>e</i>/∂ρ − ∇ · (∂<i>e</i>/∂∇ρ)</span><span class="key"><span class="sw dashc"></span>first term alone, ∂<i>e</i>/∂ρ</span><span class="key"><span class="ring"></span>change of <i>E</i><sub>xc</sub> per added electron</span></div>
+    <canvas class="plot" id="cGD" role="img" aria-label="The exchange–correlation potential of the PBE functional for the helium atom, with and without the term from the gradient"></canvas>
+    <div class="readout" id="rGD" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The functional derivative of <i>E</i><sub>xc</sub> for a helium atom with the functional PBE (basis set 6-31G), as a function of the distance <i>r</i> from the nucleus. The circle is the change of <i>E</i><sub>xc</sub> per electron when a very small number of electrons is added in a thin shell at <i>r</i><sub>0</sub>; it is calculated from two values of the energy, without the formula.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s4.js"></script>
+</body>
+</html>

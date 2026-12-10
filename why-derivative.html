@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why the derivative of a functional is needed – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The orbitals of a calculation are those for which the energy is lowest (section 1). To find the lowest point of a function, one has to know how its value…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/why-derivative.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why the derivative of a functional is needed – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/why-derivative.html">
+<meta property="og:description" content="The orbitals of a calculation are those for which the energy is lowest (section 1). To find the lowest point of a function, one has to know how its value…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Why the derivative of a functional is needed</h1>
+    <p>The orbitals of a calculation are those for which the energy is lowest (section 1). To find the lowest point
+    of a function, one has to know how its value changes when its variable is changed a little: one needs its
+    derivative. The same holds for the energy of a molecule. The calculation has to know how each term of the
+    energy changes when the orbitals, and with them the electron density, are changed a little.</p>
+    <p>For the kinetic energy, the attraction to the nuclei and the Coulomb energy, this is known from
+    Hartree–Fock theory and is contained in the matrices <b>h</b> and <b>J</b>. For the exchange–correlation
+    energy it is new. <i>E</i><sub>xc</sub> is a functional of the density, and so the question is: by how much
+    does <i>E</i><sub>xc</sub>[ρ] change when the density is changed a little at one place?</p>
+    <p>The answer is the <em>functional derivative</em>. For <i>E</i><sub>xc</sub> it is the exchange–correlation
+    potential <i>v</i><sub>xc</sub>(<b class="v">r</b>), which section 1 named without saying how it is obtained.
+    This section derives it, starting on the grid of section 3. It then follows the derivative into the matrix
+    <b>V</b><sup>xc</sup> and to the equation that gives the orbitals.</p>
+  </div>
+  <figure class="fig">
+    <div class="chain four">
+      <div class="tb"><i>E</i><sub>xc</sub>[ρ]<small>the functional: an energy for every density</small></div><span class="ar"></span>
+      <div class="tb new"><i>v</i><sub>xc</sub>(<b class="v">r</b>)<small>how <i>E</i><sub>xc</sub> changes with the density at <b class="v">r</b></small></div><span class="ar"></span>
+      <div class="tb"><b>V</b><sup>xc</sup><small>how <i>E</i><sub>xc</sub> changes with the density matrix</small></div><span class="ar"></span>
+      <div class="tb"><b>F</b>&thinsp;<b>C</b> = <b>S</b>&thinsp;<b>C</b>&thinsp;<b>ε</b><small>the orbitals of lowest energy</small></div>
+    </div>
+    <figcaption><b class="fignum"></b>The route of this section. The function in the blue frame is the functional derivative of <i>E</i><sub>xc</sub>.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

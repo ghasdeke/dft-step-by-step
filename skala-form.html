@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skala: from the factor to the energy – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The exchange–correlation energy of Skala is the exchange energy of the LDA with the factor f of the network inserted at every point,">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/skala-form.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Skala: from the factor to the energy – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/skala-form.html">
+<meta property="og:description" content="The exchange–correlation energy of Skala is the exchange energy of the LDA with the factor f of the network inserted at every point,">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Skala: from the factor to the energy</h1>
+    <p>The exchange–correlation energy of Skala is the exchange energy of the LDA with the factor <i>f</i> of
+    the network inserted at every point,</p>
+    <p class="eq"><i>E</i><sub>xc</sub> = −<span class="frac"><span>3</span><span>4</span></span> <span class="bigp">(</span><span class="frac"><span>6</span><span>π</span></span><span class="bigp">)</span><sup>1/3</sup> <span class="int">∫</span> <span class="bigp">(</span>ρ<sub>α</sub><sup>4/3</sup> + ρ<sub>β</sub><sup>4/3</sup><span class="bigp">)</span> <i>f</i>(<b class="v">r</b>) d<b class="v">r</b>.</p>
+    <p>In a closed-shell molecule ρ<sub>α</sub> = ρ<sub>β</sub> = ρ/2. The bracket is then
+    2(ρ/2)<sup>4/3</sup> = 2<sup>−1/3</sup>ρ<sup>4/3</sup>, the constants combine to
+    (3/4)(3/π)<sup>1/3</sup> = <i>C</i><sub>x</sub>, and the expression becomes</p>
+    <p class="eq"><i>E</i><sub>xc</sub> = <span class="int">∫</span> <i>e</i><sub>x</sub><sup>LDA</sup>(ρ) <i>f</i>(<b class="v">r</b>) d<b class="v">r</b>,
+    <span class="eqnote"><i>e</i><sub>x</sub><sup>LDA</sup> = −<i>C</i><sub>x</sub>ρ<sup>4/3</sup>.</span></p>
+    <p>This is the form of a GGA for exchange in section 7, with <i>f</i> in the place of
+    <i>F</i><sub>x</sub>(<i>s</i>) (scheme). Two things are different. The factor <i>f</i> covers exchange and
+    correlation together, which is possible because both energies are negative and the correlation energy is
+    much the smaller of the two. And <i>f</i> is not a formula of the reduced gradient at the point; it comes
+    from the network, which also uses the surroundings of the point.</p>
+  </div>
+  <figure class="fig">
+    <div class="analogy">
+      <div class="lab"><b>GGA exchange (section 7)</b><small>the factor is a formula of the reduced gradient <i>s</i> at the point</small></div>
+      <div class="eqn"><span><i>E</i><sub>x</sub> = <span class="int">∫</span> <i>e</i><sub>x</sub><sup>LDA</sup> <i>F</i><sub>x</sub>(<i>s</i>) d<b class="v">r</b></span></div>
+      <div class="lab"><b>Skala, closed-shell molecule</b><small>the factor comes from the network, covers exchange and correlation together, and depends on the surroundings of the point</small></div>
+      <div class="eqn new"><span><i>E</i><sub>xc</sub> = <span class="int">∫</span> <i>e</i><sub>x</sub><sup>LDA</sup> <i>f</i>(<b class="v">r</b>) d<b class="v">r</b></span></div>
+    </div>
+    <figcaption><b class="fignum"></b>The form of a GGA for exchange and the form of Skala; <i>e</i><sub>x</sub><sup>LDA</sup> is the exchange energy per volume of the LDA.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

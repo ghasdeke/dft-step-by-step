@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The parts of the calculation – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Compared with a Hartree–Fock calculation, three components are new in a DFT calculation: the functional, the grid, and the matrix Vxc. The diagram shows…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/plan.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The parts of the calculation – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/plan.html">
+<meta property="og:description" content="Compared with a Hartree–Fock calculation, three components are new in a DFT calculation: the functional, the grid, and the matrix Vxc. The diagram shows…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The parts of the calculation</h1>
+    <p>Compared with a Hartree–Fock calculation, three components are new in a DFT calculation: the functional, the
+    grid, and the matrix <b>V</b><sup>xc</sup>. The diagram shows where they enter. The next four sections go
+    through it:</p>
+    <ol>
+      <li>Which quantities does the calculation take over from Hartree–Fock theory? (Section 2)</li>
+      <li>How is <i>E</i><sub>xc</sub> calculated for a given density, and why does this need a grid?
+      (Section 3)</li>
+      <li>What is the derivative of a functional, and how does it lead to the matrix <b>V</b><sup>xc</sup>?
+      (Section 4)</li>
+      <li>How do the parts work together in a complete calculation? (Section 5)</li>
+    </ol>
+    <p>The later sections build on this. Section 6 deals with a molecule, with the forces on its nuclei and with
+    the optimization of its geometry. Section 7 explains how the functionals themselves work, from the LDA to
+    hybrid functionals. Section 8 shows what it means to implement a functional, and section 9 describes functionals that
+    are learned from data.</p>
+  </div>
+  <figure class="fig">
+    <div class="flow">
+      <div class="box once"><b>Once, as in Hartree–Fock theory</b>integrals over the basis functions: <b class="m">S</b>, <b class="m">h</b> and the two-electron integrals <span class="nw">(section 2)</span></div>
+      <div class="box once hl"><b>Once, new</b>points and weights of the grid; values of the basis functions at the points <span class="nw">(section 3)</span></div>
+      <div class="box once"><b>Once, as in Hartree–Fock theory</b>a first guess of the orbitals</div>
+      <div class="loop">
+        <div class="looplab">Repeated until nothing changes (section 5)</div>
+        <div class="box hl"><b>New</b>density ρ at the grid points; from it <i>E</i><sub>xc</sub> and <i>v</i><sub>xc</sub> at every point <span class="nw">(sections 3 and 4)</span></div>
+        <div class="box">matrix <b class="m">F</b> = <b class="m">h</b> + <b class="m">J</b> + <b class="m">V</b><sup>xc</sup>; energy</div>
+        <div class="box">new orbitals from <b class="m">F</b>&thinsp;<b class="m">C</b> = <b class="m">S</b>&thinsp;<b class="m">C</b>&thinsp;<b class="m">ε</b></div>
+      </div>
+    </div>
+    <figcaption><b class="fignum"></b>The parts of a DFT calculation. The parts with a blue frame do not occur in a Hartree–Fock calculation; in the third box of the cycle, the matrix <b>V</b><sup>xc</sup> is new as well.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/s1.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The uniform electron gas – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="No formula for Exc[ρ] can be derived for atoms and molecules. There is, however, one system of many electrons whose exchange and correlation energies are…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/uniform-gas.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The uniform electron gas – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/uniform-gas.html">
+<meta property="og:description" content="No formula for Exc[ρ] can be derived for atoms and molecules. There is, however, one system of many electrons whose exchange and correlation energies are…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The uniform electron gas</h1>
+    <p>No formula for <i>E</i><sub>xc</sub>[ρ] can be derived for atoms and molecules. There is, however, one
+    system of many electrons whose exchange and correlation energies are known for every density, and nearly all
+    functionals are built on it: the <em>uniform electron gas</em>.</p>
+    <p>It is a model. Electrons fill all of space, together with a positive charge that is spread out evenly and
+    makes the whole neutral. No place differs from any other, and the electron density has the same value ρ
+    everywhere.</p>
+    <p>The density is the only property of the model that can be chosen. It is often stated as a length. On
+    average each electron has the volume 1/ρ to itself, and <i>r</i><sub>s</sub> is the radius of the sphere that
+    has this volume:</p>
+    <p class="eq"><span class="frac"><span>4π</span><span>3</span></span> <i>r</i><sub>s</sub><sup>3</sup> = <span class="frac"><span>1</span><span>ρ</span></span>,
+    <span class="eqnote"><i>r</i><sub>s</sub> = <span class="bigp">(</span><span class="frac"><span>3</span><span>4πρ</span></span><span class="bigp">)</span><sup>1/3</sup>.</span></p>
+    <p>The length <i>r</i><sub>s</sub> is a measure of the distance between neighbouring electrons. In a dense gas
+    it is small, in a dilute gas large (figure).</p>
+    <p>Because the gas is infinite, its total energy is infinite as well. What can be stated is the energy per
+    electron, for which the letter ε is used, and the energy per volume, written <i>e</i> as in section 3. A
+    volume contains ρ electrons per bohr<sup>3</sup>, so that <i>e</i> = ρ&thinsp;ε.</p>
+  </div>
+  <figure class="fig">
+    <div class="cards" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+      <div class="card"><svg viewBox="0 0 110 110" aria-hidden="true"><rect x="5" y="5" width="100" height="100" rx="3" fill="rgba(18,68,184,0.80)"/><circle cx="55" cy="55" r="9.3" fill="none" stroke="#000" stroke-width="1.8"/></svg><span class="sym">ρ = 1</span><span class="num"><i>r</i><sub>s</sub> = 0.62 bohr</span></div>
+      <div class="card"><svg viewBox="0 0 110 110" aria-hidden="true"><rect x="5" y="5" width="100" height="100" rx="3" fill="rgba(18,68,184,0.37)"/><circle cx="55" cy="55" r="20.1" fill="none" stroke="#000" stroke-width="1.8"/></svg><span class="sym">ρ = 0.1</span><span class="num"><i>r</i><sub>s</sub> = 1.34 bohr</span></div>
+      <div class="card"><svg viewBox="0 0 110 110" aria-hidden="true"><rect x="5" y="5" width="100" height="100" rx="3" fill="rgba(18,68,184,0.17)"/><circle cx="55" cy="55" r="43.2" fill="none" stroke="#000" stroke-width="1.8"/></svg><span class="sym">ρ = 0.01</span><span class="num"><i>r</i><sub>s</sub> = 2.88 bohr</span></div>
+    </div>
+    <div class="readout" id="rU7" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>Three uniform electron gases with densities ρ of 1, 0.1 and 0.01 electrons per bohr<sup>3</sup> (the darker, the denser). The circle is the sphere of radius <i>r</i><sub>s</sub>, which contains one electron on average; it is drawn to the same scale in all three boxes.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s7.js"></script>
+</body>
+</html>

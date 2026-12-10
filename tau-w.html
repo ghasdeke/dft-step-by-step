@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One orbital or several – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Where all electrons belong to one orbital, τ can be calculated from the density. Let φ be this orbital, occupied by two electrons. Then">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/tau-w.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="One orbital or several – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/tau-w.html">
+<meta property="og:description" content="Where all electrons belong to one orbital, τ can be calculated from the density. Let φ be this orbital, occupied by two electrons. Then">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>One orbital or several</h1>
+    <p>Where all electrons belong to one orbital, τ can be calculated from the density. Let φ be this orbital,
+    occupied by two electrons. Then</p>
+    <p class="eq">ρ = 2φ<sup>2</sup>, <span class="eqnote">∇ρ = 4φ∇φ,</span> <span class="eqnote">|∇ρ|<sup>2</sup> = 16φ<sup>2</sup>|∇φ|<sup>2</sup> = 8ρ&thinsp;|∇φ|<sup>2</sup>.</span></p>
+    <p>The kinetic energy density of the two electrons is τ = |∇φ|<sup>2</sup>. With the last equation,</p>
+    <p class="eq">τ = <span class="frac"><span>|∇ρ|<sup>2</sup></span><span>8ρ</span></span> ≡ τ<sub>W</sub> <span class="eqnote">(one orbital).</span></p>
+    <p>The expression τ<sub>W</sub> carries the name of von Weizsäcker. It can be evaluated for any density. If
+    several orbitals have density at a point, τ is larger than τ<sub>W</sub>; it can be shown that it is never
+    smaller. The difference τ − τ<sub>W</sub> is thus the part of the kinetic energy density that is there only
+    because more than one orbital is occupied.</p>
+    <p>The figure shows both quantities in an atom. In helium, with its single orbital, the two curves coincide.
+    In beryllium they coincide close to the nucleus, where practically all of the density belongs to the 1s
+    orbital, and far out, where it belongs to the 2s orbital. Where the two shells meet, around 0.9 bohr, τ lies
+    above τ<sub>W</sub>; the lower plot shows the difference on a larger scale.</p>
+    <p>This also explains the previous page. In H<sub>2</sub> there is one orbital, so that τ = τ<sub>W</sub>,
+    and τ<sub>W</sub> is zero where the gradient is zero. Between the helium atoms two orbitals are occupied.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl"><span class="lab">atom</span><div class="seg" id="segM7"><button data-v="He">He</button><button data-v="Be" class="on">Be</button></div></div></div>
+    <div class="keys"><span class="key"><span class="sw thin"></span>τ, from the orbitals</span><span class="key"><span class="sw red"></span>τ<sub>W</sub> = |∇ρ|<sup>2</sup>/8ρ, from the density</span></div>
+    <div class="sub">4π<i>r</i><sup>2</sup>τ(<i>r</i>) and 4π<i>r</i><sup>2</sup>τ<sub>W</sub>(<i>r</i>) (<i>E</i><sub>h</sub> per bohr)</div>
+    <canvas class="plot half" id="cM7a" role="img" aria-label="The kinetic energy density tau and the von Weizsäcker expression tau W of an atom against the distance from the nucleus"></canvas>
+    <div class="sub">the difference, 4π<i>r</i><sup>2</sup>(τ − τ<sub>W</sub>), on a larger scale (<i>E</i><sub>h</sub> per bohr)</div>
+    <canvas class="plot half" id="cM7b" role="img" aria-label="The difference between the kinetic energy density tau and the von Weizsäcker expression tau W of an atom against the distance from the nucleus"></canvas>
+    <div class="readout" id="rTw" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The kinetic energy density τ and the expression τ<sub>W</sub> in an atom (above) and their difference (below), multiplied by 4π<i>r</i><sup>2</sup> so that the areas are the integrals over space (Hartree–Fock orbitals, large basis set of s functions).</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s7.js"></script>
+</body>
+</html>

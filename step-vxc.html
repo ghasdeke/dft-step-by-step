@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 3: from the grid points to the matrix – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Step 3 builds the Kohn–Sham matrix F = h + J + Vxc. The matrix h is stored. The other two parts have to be calculated for the present density. This page…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/step-vxc.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Step 3: from the grid points to the matrix – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/step-vxc.html">
+<meta property="og:description" content="Step 3 builds the Kohn–Sham matrix F = h + J + Vxc. The matrix h is stored. The other two parts have to be calculated for the present density. This page…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Step 3: from the grid points to the matrix</h1>
+    <p>Step 3 builds the Kohn–Sham matrix <b>F</b> = <b>h</b> + <b>J</b> + <b>V</b><sup>xc</sup>. The matrix
+    <b>h</b> is stored. The other two parts have to be calculated for the present density. This page deals with
+    <b>V</b><sup>xc</sup>, the next one with <b>J</b>.</p>
+    <p>Section 4 gave the formula for the elements of <b>V</b><sup>xc</sup>:</p>
+    <p class="eq"><i>V</i><sub>μν</sub><sup>xc</sup> = <span class="sum"><span>∑</span><span><i>g</i></span></span> <i>w</i><sub><i>g</i></sub> <i>v</i><sub><i>g</i></sub> χ<sub>μ</sub>(<b class="v">r</b><sub><i>g</i></sub>) χ<sub>ν</sub>(<b class="v">r</b><sub><i>g</i></sub>).</p>
+    <p>Everything in it is now at hand: the weights <i>w</i><sub><i>g</i></sub> and the values of the basis
+    functions from the stored table, and the numbers <i>v</i><sub><i>g</i></sub> from step 2. Each element of the
+    matrix is one sum over the 60 grid points.</p>
+    <p>The sum is the integral ∫ χ<sub>μ</sub> <i>v</i><sub>xc</sub> χ<sub>ν</sub> d<b class="v">r</b>, evaluated
+    on the grid in the same way as <i>E</i><sub>xc</sub> in section 3. A grid point contributes much to it if its
+    weight is large and both basis functions are large there. The table shows the contribution of every
+    point.</p>
+    <p>The matrix is symmetric, <i>V</i><sub>12</sub><sup>xc</sup> = <i>V</i><sub>21</sub><sup>xc</sup>. For
+    helium three sums are therefore needed.</p>
+  </div>
+  <figure class="fig">
+    <div class="cycle" style="margin-bottom:20px"><span class="st"><b>1</b>density</span><span class="st"><b>2</b>functional</span><span class="st on"><b>3</b>matrix</span><span class="st"><b>4</b>energy</span><span class="st"><b>5</b>orbitals</span><span class="back">repeated with the new density matrix until it no longer changes</span></div>
+    <div class="controls"><div class="ctl"><span class="lab">element of <b>V</b><sup>xc</sup></span><div class="seg" id="segV5"><button data-v="0,0" class="on"><i>V</i><sub>11</sub><sup>xc</sup></button><button data-v="0,1"><i>V</i><sub>12</sub><sup>xc</sup></button><button data-v="1,1"><i>V</i><sub>22</sub><sup>xc</sup></button></div></div>
+    <div class="ctl"><span class="lab">grid points shown</span><div class="seg" id="segV5n"><button data-v="9" class="on">nine of them</button><button data-v="60">all 60</button></div></div></div>
+    <div class="tablewrap"><table class="data" id="tV5"></table></div>
+    <div class="mxrow" id="mV5" style="margin-top:14px"></div>
+    <figcaption><b class="fignum"></b>Step 3 in the first cycle: one element of <b>V</b><sup>xc</sup> as a sum over the grid points. The last column is the contribution of each point; the last row is the sum over all 60 points. Below: the complete matrix, in <i>E</i><sub>h</sub>.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s5.js"></script>
+</body>
+</html>

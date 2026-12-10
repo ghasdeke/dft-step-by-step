@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electrons that spread out too far – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The self-interaction error has a second consequence, which concerns the distribution of the electrons. A thought experiment with the single electron of…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/delocalization.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Electrons that spread out too far – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/delocalization.html">
+<meta property="og:description" content="The self-interaction error has a second consequence, which concerns the distribution of the electrons. A thought experiment with the single electron of…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Electrons that spread out too far</h1>
+    <p>The self-interaction error has a second consequence, which concerns the distribution of the electrons. A
+    thought experiment with the single electron of the hydrogen atom shows it.</p>
+    <p>Suppose the cloud of the electron is divided between two nuclei far apart, one half at each. In reality
+    this changes nothing in the repulsion between electrons, because there is still only one electron:
+    <i>E</i><sub>xc</sub> has to cancel <i>J</i> whatever the shape of the cloud.</p>
+    <p>The two energies respond differently to the division. <i>J</i> contains the density twice. Half a cloud
+    has a quarter of the self-repulsion, and the two halves together have one half of it. The exchange energy of
+    the LDA contains ρ<sup>4/3</sup>. Each half gives (½)<sup>4/3</sup> of the value of the whole cloud, and the
+    two together 2 × (½)<sup>4/3</sup> = 0.79 of it. <i>J</i> has fallen to 50 per cent and the term that should
+    cancel it only to about 80 per cent, so that the sum falls far below zero (figure). The divided electron
+    comes out too stable.</p>
+    <p>Real calculations show the same in a milder form: arrangements in which electrons are spread over several
+    atoms come out too low in energy compared with arrangements in which they are localized. Transition states
+    are of the first kind, with bonds half broken and half formed, and reaction barriers therefore tend to be
+    too low. For the same reason charge is shifted too readily from one molecule to another.</p>
+  </div>
+  <figure class="fig">
+    <div class="cards" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div class="card"><svg viewBox="0 0 200 70" style="max-width:240px" aria-hidden="true"><circle cx="50" cy="35" r="30" fill="url(#cl)"/><circle cx="50" cy="35" r="3.5" fill="#222"/><circle cx="150" cy="35" r="3.5" fill="#222"/></svg><b class="t">the whole cloud at one nucleus</b><span id="dlT0"></span></div>
+      <div class="card"><svg viewBox="0 0 200 70" style="max-width:240px" aria-hidden="true"><circle cx="50" cy="35" r="30" fill="url(#cl)" opacity="0.5"/><circle cx="150" cy="35" r="30" fill="url(#cl)" opacity="0.5"/><circle cx="50" cy="35" r="3.5" fill="#222"/><circle cx="150" cy="35" r="3.5" fill="#222"/></svg><b class="t">half of the cloud at each nucleus</b><span id="dlT1"></span></div>
+    </div>
+    <div class="readout" id="rDl" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>One electron at two nuclei far apart: Coulomb energy <i>J</i> and exchange–correlation energy of the LDA for the whole cloud of a hydrogen atom at one nucleus and for half of it at each nucleus, in <i>E</i><sub>h</sub>. The exact <i>E</i><sub>xc</sub> is −<i>J</i> in both cases, and the sum is zero. (The repulsion between the two halves, which vanishes at large distances, is left out.)</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s7.js"></script>
+</body>
+</html>

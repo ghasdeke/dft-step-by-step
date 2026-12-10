@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From the potential to the matrix – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="In the calculation the density cannot change in an arbitrary way. It is fixed by the density matrix, ρ(r) = ∑ Pμν χμ(r) χν(r) (section 2), and the…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/to-the-matrix.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="From the potential to the matrix – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/to-the-matrix.html">
+<meta property="og:description" content="In the calculation the density cannot change in an arbitrary way. It is fixed by the density matrix, ρ(r) = ∑ Pμν χμ(r) χν(r) (section 2), and the…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>From the potential to the matrix</h1>
+    <p>In the calculation the density cannot change in an arbitrary way. It is fixed by the density matrix,
+    ρ(<b class="v">r</b>) = ∑ <i>P</i><sub>μν</sub> χ<sub>μ</sub>(<b class="v">r</b>) χ<sub>ν</sub>(<b class="v">r</b>)
+    (section 2), and the variables of the calculation are the elements <i>P</i><sub>μν</sub>. The question is
+    therefore how <i>E</i><sub>xc</sub> changes when one of these elements is changed.</p>
+    <p>On the grid the chain rule gives the answer. The energy is <i>E</i><sub>xc</sub> ≈ ∑ <i>w</i><sub><i>g</i></sub>
+    <i>e</i>(ρ<sub><i>g</i></sub>), and the density at the point <i>g</i> is ρ<sub><i>g</i></sub> =
+    ∑ <i>P</i><sub>μν</sub> χ<sub>μ</sub>(<b class="v">r</b><sub><i>g</i></sub>) χ<sub>ν</sub>(<b class="v">r</b><sub><i>g</i></sub>).
+    Its derivative with respect to <i>P</i><sub>μν</sub> is the product
+    χ<sub>μ</sub>(<b class="v">r</b><sub><i>g</i></sub>) χ<sub>ν</sub>(<b class="v">r</b><sub><i>g</i></sub>), so
+    that</p>
+    <p class="eq"><span class="frac"><span>∂<i>E</i><sub>xc</sub></span><span>∂<i>P</i><sub>μν</sub></span></span> ≈ <span class="sum"><span>∑</span><span><i>g</i></span></span> <i>w</i><sub><i>g</i></sub> <i>e</i>′(ρ<sub><i>g</i></sub>) χ<sub>μ</sub>(<b class="v">r</b><sub><i>g</i></sub>) χ<sub>ν</sub>(<b class="v">r</b><sub><i>g</i></sub>).</p>
+    <p>Since <i>e</i>′(ρ<sub><i>g</i></sub>) is the potential <i>v</i><sub>xc</sub> at the point
+    <i>g</i>, this is the sum over the grid for the integral</p>
+    <p class="eq"><i>V</i><sub>μν</sub><sup>xc</sup> = <span class="int">∫</span> χ<sub>μ</sub>(<b class="v">r</b>) <i>v</i><sub>xc</sub>(<b class="v">r</b>) χ<sub>ν</sub>(<b class="v">r</b>) d<b class="v">r</b>.</p>
+    <p>The exchange–correlation matrix of section 1 is thus the derivative of <i>E</i><sub>xc</sub> with respect
+    to the density matrix, and the sum over the grid is the way in which the program calculates it.</p>
+  </div>
+  <figure class="fig">
+    <div class="sub">what is integrated for each element: 4π<i>r</i><sup>2</sup> <i>v</i><sub>xc</sub> χ<sub>μ</sub>χ<sub>ν</sub>, as a function of the distance <i>r</i> from the nucleus (hartree per bohr)</div>
+    <div class="keys"><span class="key"><span class="sw thin"></span>χ<sub>1</sub>χ<sub>1</sub>: area <i>V</i><sub>11</sub><sup>xc</sup></span><span class="key"><span class="sw c"></span>χ<sub>1</sub>χ<sub>2</sub>: area <i>V</i><sub>12</sub><sup>xc</sup></span><span class="key"><span class="sw red"></span>χ<sub>2</sub>χ<sub>2</sub>: area <i>V</i><sub>22</sub><sup>xc</sup></span></div>
+    <canvas class="plot low" id="cVM" role="img" aria-label="The integrands of the three different elements of the exchange–correlation matrix of the helium atom"></canvas>
+    <div class="tablewrap"><table class="data" id="tVM"></table></div>
+    <div class="readout" id="rVM" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The exchange–correlation matrix of a helium atom (LDA, basis set 6-31G). The areas under the curves are the matrix elements. The table compares the sum over the grid with the derivative of <i>E</i><sub>xc</sub> with respect to <i>P</i><sub>μν</sub>, obtained from two values of the energy.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s4.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skala: the training – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="According to the authors, the network of Skala-1.1 has 385,217 parameters. They were trained on about 400,000 energy differences, most of which were…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/skala-training.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Skala: the training – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/skala-training.html">
+<meta property="og:description" content="According to the authors, the network of Skala-1.1 has 385,217 parameters. They were trained on about 400,000 energy differences, most of which were…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Skala: the training</h1>
+    <p>According to the authors, the network of Skala-1.1 has 385,217 parameters. They were trained on about
+    400,000 energy differences, most of which were calculated for this purpose at the level of coupled-cluster
+    theory. The largest single set, about 120,000, are atomization energies, the energies needed to separate a
+    molecule into its atoms, for molecules with up to nine atoms other than hydrogen. A set of almost the same
+    size contains points along the paths of reactions. The scheme shows the other kinds of data.</p>
+    <p>About 20,000 of the data belong to distorted structures. A geometry is found from the forces, that is,
+    from the change of the energy with the positions of the nuclei (section 6), and energies at equilibrium
+    structures contain no information about this change. The authors report that a functional trained on
+    equilibrium structures alone gave geometries no better than those of a GGA.</p>
+    <p>The training has two stages, which deal with the difficulty of self-consistency. In the first stage the
+    energies are calculated with fixed densities taken from B3LYP calculations, so that no cycles are needed.
+    In the second, shorter stage the functional is refined with the densities of its own self-consistent
+    calculations.</p>
+    <p>Dispersion is not learned. As with other functionals, a D3 correction (section 7) is added to the energy,
+    during the training as well.</p>
+  </div>
+  <figure class="fig">
+    <div class="schemelab">The reference data: about 400,000 energy differences</div>
+    <div class="cards" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+      <div class="card new">atomization energies<br>(the largest set)</div>
+      <div class="card">ionization energies, electron and proton affinities</div>
+      <div class="card">conformers</div>
+      <div class="card">clusters held together by non-covalent interactions</div>
+      <div class="card">points along the paths of reactions, with the transition states</div>
+      <div class="card">distorted structures</div>
+    </div>
+    <div class="schemelab">The two stages of the training</div>
+    <div class="chain two">
+      <div class="tb"><small class="no">1</small>energies for fixed densities<small>from B3LYP calculations</small></div>
+      <span class="ar"></span>
+      <div class="tb new"><small class="no">2</small>energies for its own densities<small>from self-consistent calculations with the functional</small></div>
+    </div>
+    <figcaption><b class="fignum"></b>The reference data and the two stages of the training of Skala-1.1, according to its authors.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

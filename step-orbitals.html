@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 5: new orbitals and the new density matrix – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The last step solves F C = S C ε for the matrix F of step 3. For one orbital with the coefficients c1 and c2 and the orbital energy ε, the matrix equation…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/step-orbitals.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Step 5: new orbitals and the new density matrix – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/step-orbitals.html">
+<meta property="og:description" content="The last step solves F C = S C ε for the matrix F of step 3. For one orbital with the coefficients c1 and c2 and the orbital energy ε, the matrix equation…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Step 5: new orbitals and the new density matrix</h1>
+    <p>The last step solves <b>F</b>&thinsp;<b>C</b> = <b>S</b>&thinsp;<b>C</b>&thinsp;<b>ε</b> for the matrix
+    <b>F</b> of step 3. For one orbital with the coefficients <i>c</i><sub>1</sub> and <i>c</i><sub>2</sub> and
+    the orbital energy ε, the matrix equation consists of two equations
+    (<i>S</i><sub>11</sub> = <i>S</i><sub>22</sub> = 1):</p>
+    <p class="eq">(<i>F</i><sub>11</sub> − ε) <i>c</i><sub>1</sub> + (<i>F</i><sub>12</sub> − ε<i>S</i><sub>12</sub>) <i>c</i><sub>2</sub> = 0,<br>
+    (<i>F</i><sub>12</sub> − ε<i>S</i><sub>12</sub>) <i>c</i><sub>1</sub> + (<i>F</i><sub>22</sub> − ε) <i>c</i><sub>2</sub> = 0.</p>
+    <p>Each of the two equations fixes the ratio <i>c</i><sub>2</sub>/<i>c</i><sub>1</sub>. The first gives
+    −(<i>F</i><sub>11</sub> − ε)/(<i>F</i><sub>12</sub> − ε<i>S</i><sub>12</sub>), the second
+    −(<i>F</i><sub>12</sub> − ε<i>S</i><sub>12</sub>)/(<i>F</i><sub>22</sub> − ε). An orbital exists only for those
+    values of ε for which the two ratios agree, that is, for which</p>
+    <p class="eq">(<i>F</i><sub>11</sub> − ε)(<i>F</i><sub>22</sub> − ε) − (<i>F</i><sub>12</sub> − ε<i>S</i><sub>12</sub>)<sup>2</sup> = 0.</p>
+    <p>The left-hand side is the determinant of the two equations. The condition is a quadratic equation for ε.
+    Its two solutions are the orbital energies ε<sub>1</sub> and ε<sub>2</sub> (plot).</p>
+    <p>For ε<sub>1</sub>, the lower of the two, either equation gives the ratio
+    <i>c</i><sub>2</sub>/<i>c</i><sub>1</sub>. The normalization of the orbital,
+    <i>c</i><sub>1</sub><sup>2</sup> + 2<i>c</i><sub>1</sub><i>c</i><sub>2</sub><i>S</i><sub>12</sub> + <i>c</i><sub>2</sub><sup>2</sup> = 1
+    (section 2), then fixes the two values.</p>
+    <p>The two electrons occupy this orbital. Its coefficients give the new density matrix,
+    <i>P</i><sub>μν</sub> = 2<i>c</i><sub>μ</sub><i>c</i><sub>ν</sub>.</p>
+    <p>With more basis functions there are more equations and more orbital energies, and the procedure remains
+    the same. Programs use a routine from a library of linear algebra for it.</p>
+  </div>
+  <figure class="fig">
+    <div class="cycle" style="margin-bottom:20px"><span class="st"><b>1</b>density</span><span class="st"><b>2</b>functional</span><span class="st"><b>3</b>matrix</span><span class="st"><b>4</b>energy</span><span class="st on"><b>5</b>orbitals</span><span class="back">repeated with the new density matrix until it no longer changes</span></div>
+    <div class="sub">the determinant (<i>F</i><sub>11</sub> − ε)(<i>F</i><sub>22</sub> − ε) − (<i>F</i><sub>12</sub> − ε<i>S</i><sub>12</sub>)<sup>2</sup> against ε (<i>E</i><sub>h</sub>)</div>
+    <canvas class="plot half" id="cO5" role="img" aria-label="The determinant as a function of epsilon; its two zeros are the orbital energies"></canvas>
+    <div class="readout" id="rO5" aria-live="polite"></div>
+    <div class="mxrow" id="mO5" style="margin-top:14px"></div>
+    <figcaption><b class="fignum"></b>Step 5 in the first cycle. Above: the determinant as a function of ε; its zeros are the two orbital energies. Below: the density matrix with which the cycle began and the one that results from the new orbital.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s5.js"></script>
+</body>
+</html>

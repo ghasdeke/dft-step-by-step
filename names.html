@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading the name of a functional – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The names of functionals follow loose conventions, and many of them can be read once their parts are known (scheme).">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/names.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reading the name of a functional – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/names.html">
+<meta property="og:description" content="The names of functionals follow loose conventions, and many of them can be read once their parts are known (scheme).">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Reading the name of a functional</h1>
+    <p>The names of functionals follow loose conventions, and many of them can be read once their parts are
+    known (scheme).</p>
+    <p>The core names the authors of the exchange and of the correlation part, or a family of functionals: B for
+    Becke, LYP for Lee, Yang and Parr, PBE for Perdew, Burke and Ernzerhof. BLYP is the exchange functional B88
+    together with the correlation functional LYP.</p>
+    <p>A number counts fitted parameters or gives a year: B3LYP has three parameters, PBE0 has none, and the 06
+    of M06 stands for 2006.</p>
+    <p>A prefix ω or the letters CAM, LC or HSE indicate range separation. A suffix such as
+    <span class="nw">-D3</span>, <span class="nw">-D4</span> or <span class="nw">-V</span> names the treatment of
+    dispersion.</p>
+    <p>Single letters mean different things in different families. In B97M-V and ωB97M-V the M stands for
+    meta-GGA; in M06 it stands for Minnesota, where the functional was developed. The X of ωB97X-V marks a
+    version that uses a fraction of exact exchange at short range as well.</p>
+  </div>
+  <figure class="fig">
+    <div class="schemelab">B3LYP-D3</div>
+    <div class="nameparts">
+      <div class="np"><b>B</b>exchange of Becke (B88)</div>
+      <div class="np"><b>3</b>three fitted parameters; a hybrid</div>
+      <div class="np"><b>LYP</b>correlation of Lee, Yang and Parr</div>
+      <div class="np"><b>-D3</b>dispersion correction D3</div>
+    </div>
+    <div class="schemelab">ωB97M-V</div>
+    <div class="nameparts">
+      <div class="np"><b>ω</b>range separation: exact exchange at long range</div>
+      <div class="np"><b>B97</b>family that goes back to a functional of Becke of 1997</div>
+      <div class="np"><b>M</b>meta-GGA</div>
+      <div class="np"><b>-V</b>dispersion by the VV10 term</div>
+    </div>
+    <div class="schemelab">M06-2X</div>
+    <div class="nameparts">
+      <div class="np"><b>M</b>Minnesota</div>
+      <div class="np"><b>06</b>2006</div>
+      <div class="np"><b>-2X</b>twice the fraction of exact exchange of M06: 54 per cent</div>
+    </div>
+    <figcaption><b class="fignum"></b>The parts of three names.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

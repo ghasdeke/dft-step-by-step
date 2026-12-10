@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The same atom, calculated both ways – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The figure compares the terms of the energy of a helium atom in the two methods. The kinetic energy, the attraction to the nucleus and the Coulomb energy…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/terms-compared.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The same atom, calculated both ways – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/terms-compared.html">
+<meta property="og:description" content="The figure compares the terms of the energy of a helium atom in the two methods. The kinetic energy, the attraction to the nucleus and the Coulomb energy…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The same atom, calculated both ways</h1>
+    <p>The figure compares the terms of the energy of a helium atom in the two methods. The kinetic energy, the
+    attraction to the nucleus and the Coulomb energy are calculated with the same formulas in both. Their values
+    differ a little, because the two calculations end with slightly different orbitals.</p>
+    <p>The fourth term is the one that is replaced: the exchange energy <i>E</i><sub>x</sub> in Hartree–Fock
+    theory, and the exchange–correlation energy <i>E</i><sub>xc</sub> of the chosen functional in DFT. The total
+    energies are given below the diagram, together with the exact energy of the atom.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl"><span class="lab">functional</span><div class="seg" id="segF"><button data-v="LDA" class="on">LDA</button><button data-v="PBE">PBE</button><button data-v="PBE0">PBE0</button></div></div></div>
+    <div class="keys"><span class="key"><span class="box" style="background:var(--b)"></span>Hartree–Fock</span><span class="key"><span class="box" id="kBox" style="background:var(--a)"></span><span id="kName">DFT, LDA</span></span></div>
+    <canvas class="plot low" id="cKS" role="img" aria-label="Bar chart comparing the terms of the energy of the helium atom in Hartree–Fock theory and in density functional theory"></canvas>
+    <div class="readout" id="rKS" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The terms of the energy of a helium atom in Hartree–Fock theory and in DFT (basis set 6-31G), in hartree. In each pair the left bar belongs to Hartree–Fock theory and the right bar to DFT with the chosen functional.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/s1.js"></script>
+</body>
+</html>

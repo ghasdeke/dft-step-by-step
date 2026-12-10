@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three terms of the energy and their potentials – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Of the five terms of the energy, Ts + Vne + J + Exc + Vnn, three are functionals of the density: Vne, J and Exc. The repulsion between the nuclei does not…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/potentials.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Three terms of the energy and their potentials – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/potentials.html">
+<meta property="og:description" content="Of the five terms of the energy, Ts + Vne + J + Exc + Vnn, three are functionals of the density: Vne, J and Exc. The repulsion between the nuclei does not…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Three terms of the energy and their potentials</h1>
+    <p>Of the five terms of the energy, <i>T</i><sub>s</sub> + <i>V</i><sub>ne</sub> + <i>J</i> +
+    <i>E</i><sub>xc</sub> + <i>V</i><sub>nn</sub>, three are functionals of the density: <i>V</i><sub>ne</sub>,
+    <i>J</i> and <i>E</i><sub>xc</sub>. The repulsion between the nuclei does not contain the electrons, and the
+    kinetic energy is calculated from the orbitals and not from the density.</p>
+    <p>Each of the three functionals has a functional derivative, and each derivative is a potential. Two of
+    them are known from the previous pages, <i>v</i><sub>ne</sub> and <i>v</i><sub>xc</sub>. The Coulomb energy
+    contains the density twice. With ρ + δρ in both places, the terms with one δρ are</p>
+    <p class="eq">δ<i>J</i> = <span class="frac"><span>1</span><span>2</span></span> <span class="int">∫</span><span class="int">∫</span>
+    <span class="frac"><span>δρ(<b class="v">r</b>) ρ(<b class="v">r</b>′) + ρ(<b class="v">r</b>) δρ(<b class="v">r</b>′)</span><span>|<b class="v">r</b> − <b class="v">r</b>′|</span></span> d<b class="v">r</b> d<b class="v">r</b>′.</p>
+    <p>The two terms are equal, because <b class="v">r</b> and <b class="v">r</b>′ are only the names of the two
+    variables of integration and can be interchanged. Together they cancel the factor ½:</p>
+    <p class="eq">δ<i>J</i> = <span class="int">∫</span> <span class="bigp">[</span><span class="int">∫</span> <span class="frac"><span>ρ(<b class="v">r</b>′)</span><span>|<b class="v">r</b> − <b class="v">r</b>′|</span></span> d<b class="v">r</b>′<span class="bigp">]</span> δρ(<b class="v">r</b>) d<b class="v">r</b>.</p>
+    <p>The function in the brackets is the functional derivative of <i>J</i>. It is the Hartree potential
+    <i>v</i><sub>H</sub>(<b class="v">r</b>) of section 2, the electrostatic potential of the electron
+    density.</p>
+  </div>
+  <figure class="fig">
+    <div class="analogy">
+      <div class="h">term of the energy</div><div class="h">its functional derivative with respect to ρ(<b class="v">r</b>)</div>
+      <div class="lab"><b>attraction to the nuclei</b><i>V</i><sub>ne</sub>[ρ] = ∫ <i>v</i><sub>ne</sub>(<span style="font-weight:700">r</span>) ρ(<span style="font-weight:700">r</span>) d<span style="font-weight:700">r</span></div>
+      <div class="eqn"><span><i>v</i><sub>ne</sub>(<b class="v">r</b>) = −<span class="sum"><span>∑</span><span>A</span></span> <span class="frac"><span><i>Z</i><sub>A</sub></span><span>|<b class="v">r</b> − <b class="v">R</b><sub>A</sub>|</span></span></span></div>
+      <div class="lab"><b>Coulomb energy</b><i>J</i>[ρ] = ½ ∫∫ ρ(<span style="font-weight:700">r</span>) ρ(<span style="font-weight:700">r</span>′) / |<span style="font-weight:700">r</span> − <span style="font-weight:700">r</span>′| d<span style="font-weight:700">r</span> d<span style="font-weight:700">r</span>′</div>
+      <div class="eqn"><span><i>v</i><sub>H</sub>(<b class="v">r</b>) = <span class="int">∫</span> <span class="frac"><span>ρ(<b class="v">r</b>′)</span><span>|<b class="v">r</b> − <b class="v">r</b>′|</span></span> d<b class="v">r</b>′</span></div>
+      <div class="lab new"><b>exchange–correlation energy (LDA)</b><i>E</i><sub>xc</sub>[ρ] = ∫ <i>e</i>(ρ(<span style="font-weight:700">r</span>)) d<span style="font-weight:700">r</span></div>
+      <div class="eqn new"><span><i>v</i><sub>xc</sub>(<b class="v">r</b>) = <i>e</i>′(ρ(<b class="v">r</b>))</span></div>
+    </div>
+    <figcaption><b class="fignum"></b>The three terms of the energy that are functionals of the density, and their functional derivatives: the potential of the nuclei, the Hartree potential and the exchange–correlation potential. For the exchange–correlation energy of the LDA, <i>e</i>(ρ) stands from here on for the sum of the exchange part −<i>C</i><sub>x</sub>ρ<sup>4/3</sup> of the previous pages and a correlation part, which is also a function of the density alone.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

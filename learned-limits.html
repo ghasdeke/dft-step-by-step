@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learned functionals: the range of validity – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="A learned functional is used like any other, and inside the program it occupies the same place, the routine. It differs in what is known about it…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/learned-limits.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Learned functionals: the range of validity – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/learned-limits.html">
+<meta property="og:description" content="A learned functional is used like any other, and inside the program it occupies the same place, the routine. It differs in what is known about it…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Learned functionals: the range of validity</h1>
+    <p>A learned functional is used like any other, and inside the program it occupies the same place, the
+    routine. It differs in what is known about it beforehand.</p>
+    <p>Its range of validity is that of its training data, as the small example showed beyond <i>s</i> = 3.
+    According to its authors, Skala-1.1 was trained on molecules of main-group elements; transition metals are
+    represented only by a few dozen data for atoms and diatomic molecules. Systems with strong static correlation, such as the stretched bond of
+    section 7, are hardly covered, and the authors name this as an open problem (scheme).</p>
+    <p>The errors of a functional such as PBE have known causes (section 7) and can be anticipated. Whether a
+    network is reliable for a kind of molecule that is unlike its training data can only be found out by tests.
+    For DM21, which was trained on main-group compounds, a later study reported that the cycles often do not
+    converge for compounds of transition metals.</p>
+    <p class="source">H. Zhao, T. Gould and S. Vuckovic, <i>Phys. Chem. Chem. Phys.</i>, 2024, <b>26</b>,
+    12289–12298.</p>
+  </div>
+  <figure class="fig">
+    <div class="cards" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div class="card new"><b class="t">covered by the training data of Skala</b>molecules of main-group elements: atomization energies, reactions and their barriers, conformers, non-covalent interactions</div>
+      <div class="card" style="border-style:dashed"><b class="t">hardly or not covered</b>compounds of transition metals; stretched bonds and other cases of strong static correlation</div>
+    </div>
+    <figcaption><b class="fignum"></b>What the training data of Skala-1.1 cover, according to its authors.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

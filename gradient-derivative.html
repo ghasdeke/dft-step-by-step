@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functionals that contain the gradient of the density – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="So far the energy per volume at a point depended on the density at this point alone. Most functionals in use also take the gradient of the density into…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/gradient-derivative.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Functionals that contain the gradient of the density – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/gradient-derivative.html">
+<meta property="og:description" content="So far the energy per volume at a point depended on the density at this point alone. Most functionals in use also take the gradient of the density into…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Functionals that contain the gradient of the density</h1>
+    <p>So far the energy per volume at a point depended on the density at this point alone. Most functionals in
+    use also take the gradient of the density into account, the vector ∇ρ of the slopes of ρ in the directions
+    <i>x</i>, <i>y</i> and <i>z</i> (section 7 explains why):</p>
+    <p class="eq"><i>E</i><sub>xc</sub> = <span class="int">∫</span> <i>e</i>(ρ, ∇ρ) d<b class="v">r</b>.</p>
+    <p>A change of the density at one place then has two effects. It changes ρ at this place. And it changes the
+    gradient in the surroundings, because a slope compares the density at neighbouring places: on one side of the
+    added density the slope becomes larger, on the other side smaller (figure).</p>
+    <p>The functional derivative therefore has two terms. The first is ∂<i>e</i>/∂ρ, the slope of <i>e</i> with
+    respect to the density, as on the previous pages. The second collects the effect that passes through the
+    gradient. The next page derives it on a grid.</p>
+  </div>
+  <figure class="fig">
+    <div class="keys"><span class="key"><span class="sw grey"></span>helium atom</span><span class="key"><span class="sw thin"></span>with 0.1 electrons added at 1 bohr</span></div>
+    <div class="sub">(a) the density ρ(<i>r</i>)</div>
+    <canvas class="plot half" id="cGa" role="img" aria-label="The density of the helium atom between 0.6 and 1.4 bohr, before and after density has been added in a thin shell"></canvas>
+    <div class="sub">(b) its slope dρ/d<i>r</i></div>
+    <canvas class="plot half" id="cGb" role="img" aria-label="The derivative of the density with respect to the distance from the nucleus, before and after density has been added in a thin shell"></canvas>
+    <figcaption><b class="fignum"></b>Density added to a helium atom in a thin shell at 1 bohr from the nucleus raises ρ within the shell (a). The slope of the density changes on both sides of the shell, with opposite signs (b).</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s4.js"></script>
+</body>
+</html>

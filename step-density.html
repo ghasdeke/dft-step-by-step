@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 1: the density at the grid points – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Every cycle starts from a density matrix P. In the first cycle it is the guess of the last page.">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/step-density.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Step 1: the density at the grid points – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/step-density.html">
+<meta property="og:description" content="Every cycle starts from a density matrix P. In the first cycle it is the guess of the last page.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Step 1: the density at the grid points</h1>
+    <p>Every cycle starts from a density matrix <b>P</b>. In the first cycle it is the guess of the last page.</p>
+    <p>The functional cannot work with a matrix. It needs the density itself, as a number at every grid point.
+    Step 1 provides these numbers with the formula of section 2,</p>
+    <p class="eq">ρ<sub><i>g</i></sub> = <span class="sum"><span>∑</span><span>μν</span></span> <i>P</i><sub>μν</sub> χ<sub>μ</sub>(<b class="v">r</b><sub><i>g</i></sub>) χ<sub>ν</sub>(<b class="v">r</b><sub><i>g</i></sub>).</p>
+    <p>The values χ<sub>μ</sub>(<b class="v">r</b><sub><i>g</i></sub>) are taken from the stored table. For helium
+    the sum has four terms, of which two are equal:</p>
+    <p class="eq">ρ<sub><i>g</i></sub> = <i>P</i><sub>11</sub>χ<sub>1</sub><sup>2</sup> + 2<i>P</i><sub>12</sub>χ<sub>1</sub>χ<sub>2</sub> + <i>P</i><sub>22</sub>χ<sub>2</sub><sup>2</sup>,</p>
+    <p>where χ<sub>1</sub> and χ<sub>2</sub> stand for the values of the two basis functions at the point
+    <i>g</i>. The figure carries out this sum for one grid point at a time.</p>
+    <p>There is a simple check. The sum ∑ <i>w</i><sub><i>g</i></sub>ρ<sub><i>g</i></sub> over all grid points is
+    the integral of the density over space, and it must give the number of electrons, 2.</p>
+    <p>For a functional that uses the gradient of the density, the quantity
+    σ<sub><i>g</i></sub> = |∇ρ|<sup>2</sup> of section 4 is calculated in this step as well, from the values and
+    the gradients of the basis functions. The LDA of this example does not need it.</p>
+  </div>
+  <figure class="fig">
+    <div class="cycle" style="margin-bottom:20px"><span class="st on"><b>1</b>density</span><span class="st"><b>2</b>functional</span><span class="st"><b>3</b>matrix</span><span class="st"><b>4</b>energy</span><span class="st"><b>5</b>orbitals</span><span class="back">repeated with the new density matrix until it no longer changes</span></div>
+    <div class="mxrow" id="mD5"></div>
+    <div class="controls" style="margin-top:12px"><div class="ctl wide"><label for="sD5">grid point <i>g</i>: <span class="val" id="vD5"></span></label><input type="range" id="sD5" min="1" max="41" step="1" value="30"></div></div>
+    <div class="keys"><span class="key"><span class="dot" style="background:var(--a)"></span>grid points</span><span class="key"><span class="dot" style="background:var(--b)"></span>the chosen point</span></div>
+    <div class="sub">4π<i>r</i><sup>2</sup>ρ<sub><i>g</i></sub> against the distance <i>r</i><sub><i>g</i></sub> of the grid point from the nucleus</div>
+    <canvas class="plot low" id="cD5" role="img" aria-label="The radial density of the first guess at the grid points"></canvas>
+    <div class="readout" id="rD5" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>Step 1 in the first cycle: the density matrix of the guess and the density calculated from it at the grid points. The plot shows the points within 3.5 bohr of the nucleus; the slider selects one of them, for which the sum is written out.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s5.js"></script>
+</body>
+</html>

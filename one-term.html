@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The idea of density functional theory – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="DFT keeps four of the five terms of the Hartree–Fock energy and puts a new term in the place of the exchange energy:">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/one-term.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The idea of density functional theory – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/one-term.html">
+<meta property="og:description" content="DFT keeps four of the five terms of the Hartree–Fock energy and puts a new term in the place of the exchange energy:">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The idea of density functional theory</h1>
+    <p>DFT keeps four of the five terms of the Hartree–Fock energy and puts a new term in the place of the exchange
+    energy:</p>
+    <p class="eq"><i>E</i> = <i>T</i><sub>s</sub> + <i>V</i><sub>ne</sub> + <i>J</i> + <span class="term a"><i>E</i><sub>xc</sub>[ρ]</span> + <i>V</i><sub>nn</sub>.</p>
+    <p>The orbitals are kept as well. They give the density, ρ = 2&thinsp;∑&thinsp;|φ<sub><i>i</i></sub>|<sup>2</sup>,
+    and the kinetic energy, which is calculated from them as before and is written <i>T</i><sub>s</sub> in DFT.</p>
+    <p>The new term is the <em>exchange–correlation energy</em> <i>E</i><sub>xc</sub>. It is defined as everything
+    that the other four terms lack of the exact energy, and so it has three tasks. Like <i>E</i><sub>x</sub>, it
+    removes the self-repulsion from <i>J</i> and lowers the repulsion between electrons of the same spin. It
+    supplies the correlation energy. And it corrects the kinetic energy: <i>T</i><sub>s</sub> is the kinetic energy
+    of electrons that move in their orbitals independently of one another, and the kinetic energy of real
+    electrons, which avoid one another, is somewhat larger.</p>
+    <p>The central statement of DFT is that this energy is determined by the electron density alone: a rule exists
+    that gives <i>E</i><sub>xc</sub> for every density ρ. Such a rule is called a <em>functional</em>, and the
+    square brackets in <i>E</i><sub>xc</sub>[ρ] stand for it. With the exact rule the calculation would give the
+    exact energy. The exact rule is not known in a form that can be evaluated, and approximations take its place.
+    LDA, PBE and B3LYP are names of such approximations.</p>
+    <p class="aside">That the density determines the energy was proved by Hohenberg and Kohn in 1964. The scheme
+    described here, in which orbitals are kept for the density and the kinetic energy, was proposed by Kohn and
+    Sham in 1965 and is called Kohn–Sham DFT. It is what quantum-chemical programs carry out under the name
+    DFT.</p>
+  </div>
+  <figure class="fig">
+    <div class="termgrid">
+      <div class="rowlab">Hartree–Fock theory</div>
+      <div class="tb"><i>T</i><small>kinetic energy</small></div><div class="tb"><i>V</i><sub>ne</sub><small>attraction to the nuclei</small></div><div class="tb"><i>J</i><small>Coulomb energy</small></div><div class="tb x"><i>E</i><sub>x</sub><small>exchange energy</small></div><div class="tb"><i>V</i><sub>nn</sub><small>repulsion of the nuclei</small></div>
+      <div class="link">│</div><div class="link">│</div><div class="link">│</div><div class="link swap">↓ replaced</div><div class="link">│</div>
+      <div class="tb"><i>T</i><sub>s</sub><small>kinetic energy from the orbitals</small></div><div class="tb"><i>V</i><sub>ne</sub><small>attraction to the nuclei</small></div><div class="tb"><i>J</i><small>Coulomb energy</small></div><div class="tb new"><i>E</i><sub>xc</sub>[ρ]<small>exchange–correlation energy</small></div><div class="tb"><i>V</i><sub>nn</sub><small>repulsion of the nuclei</small></div>
+      <div class="rowlab">Density functional theory</div>
+    </div>
+    <div class="chips"><span><i>E</i><sub>xc</sub> has to supply</span><span class="chip">what <i>E</i><sub>x</sub> does in Hartree–Fock theory</span><span class="chip">the correlation energy</span><span class="chip">a correction to the kinetic energy</span></div>
+    <figcaption><b class="fignum"></b>The terms of the energy in Hartree–Fock theory and in DFT. Four terms are calculated with the same formulas in both. The exchange energy <i>E</i><sub>x</sub> is replaced by the exchange–correlation energy <i>E</i><sub>xc</sub>, which is calculated from the electron density ρ.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/s1.js"></script>
+</body>
+</html>

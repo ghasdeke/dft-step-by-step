@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculating a functional derivative from the definition – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The definition also provides a way of calculating a functional derivative that needs no grid. It has three steps:">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/derivative-method.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Calculating a functional derivative from the definition – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/derivative-method.html">
+<meta property="og:description" content="The definition also provides a way of calculating a functional derivative that needs no grid. It has three steps:">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Calculating a functional derivative from the definition</h1>
+    <p>The definition also provides a way of calculating a functional derivative that needs no grid. It has three
+    steps:</p>
+    <ol>
+      <li>In the functional, ρ is replaced by ρ + δρ.</li>
+      <li>Only the terms that contain δρ once are kept.</li>
+      <li>These terms are brought to the form ∫ <i>f</i>(<b class="v">r</b>) δρ(<b class="v">r</b>) d<b class="v">r</b>.
+      The function <i>f</i>(<b class="v">r</b>) is then the functional derivative.</li>
+    </ol>
+    <p>For a functional of the form <i>E</i> = ∫ <i>e</i>(ρ) d<b class="v">r</b>, the second step uses the
+    ordinary derivative of the function <i>e</i>: for a small δρ, <i>e</i>(ρ + δρ) ≈ <i>e</i>(ρ) +
+    <i>e</i>′(ρ)&thinsp;δρ. The term with δρ already has the form of the third step, and the functional derivative
+    is <i>e</i>′(ρ(<b class="v">r</b>)). This is the result found on the grid, and it holds for every functional of
+    this form.</p>
+    <p>The attraction to the nuclei, <i>V</i><sub>ne</sub> = ∫ <i>v</i><sub>ne</sub>(<b class="v">r</b>)
+    ρ(<b class="v">r</b>) d<b class="v">r</b>, contains the density only as a factor. Its functional derivative is
+    the other factor, the potential of the nuclei <i>v</i><sub>ne</sub>(<b class="v">r</b>).</p>
+  </div>
+  <figure class="fig">
+    <div class="tablewrap"><table class="data" style="width:100%">
+      <thead><tr><th>step</th><th style="text-align:center"><i>E</i> = <span class="int">∫</span> <i>e</i>(ρ) d<b class="v">r</b></th><th style="text-align:center"><i>V</i><sub>ne</sub> = <span class="int">∫</span> <i>v</i><sub>ne</sub> ρ d<b class="v">r</b></th></tr></thead>
+      <tbody>
+        <tr><td>1&ensp;ρ is replaced by ρ + δρ</td><td style="text-align:center"><span class="int">∫</span> <i>e</i>(ρ + δρ) d<b class="v">r</b></td><td style="text-align:center"><span class="int">∫</span> <i>v</i><sub>ne</sub> (ρ + δρ) d<b class="v">r</b></td></tr>
+        <tr><td>2&ensp;the terms with one δρ</td><td style="text-align:center"><span class="int">∫</span> <i>e</i>′(ρ) δρ d<b class="v">r</b></td><td style="text-align:center"><span class="int">∫</span> <i>v</i><sub>ne</sub> δρ d<b class="v">r</b></td></tr>
+        <tr><td>3&ensp;the factor of δρ(<b class="v">r</b>) in the integral</td><td style="text-align:center"><span class="frac"><span>δ<i>E</i></span><span>δρ(<b class="v">r</b>)</span></span> = <i>e</i>′(ρ(<b class="v">r</b>))</td><td style="text-align:center"><span class="frac"><span>δ<i>V</i><sub>ne</sub></span><span>δρ(<b class="v">r</b>)</span></span> = <i>v</i><sub>ne</sub>(<b class="v">r</b>)</td></tr>
+      </tbody>
+    </table></div>
+    <figcaption><b class="fignum"></b>The three steps for two functionals: one of the form ∫ <i>e</i>(ρ) d<b class="v">r</b>, such as the exchange energy of the LDA, and the attraction to the nuclei.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

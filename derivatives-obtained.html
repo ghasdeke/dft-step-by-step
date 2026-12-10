@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the derivatives are obtained – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The lines of the routine that return the derivatives can be obtained in three ways (scheme).">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/derivatives-obtained.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How the derivatives are obtained – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/derivatives-obtained.html">
+<meta property="og:description" content="The lines of the routine that return the derivatives can be obtained in three ways (scheme).">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>How the derivatives are obtained</h1>
+    <p>The lines of the routine that return the derivatives can be obtained in three ways (scheme).</p>
+    <p><em>By hand</em>, as on the pages on lines 4 and 5. For the exchange functional of PBE this took a few
+    lines. A GGA for molecules with unpaired electrons has five inputs, and with them 5 first, 15 second and 35
+    third derivatives. With the longer formulas of recent functionals, mistakes are then hard to avoid.</p>
+    <p>By <em>computer algebra</em>. A program that manipulates formulas differentiates the formula for <i>e</i>
+    and writes the lines of the routine. The library Libxc, which holds several hundred functionals and is used
+    by many programs (among them PySCF, Psi4, ORCA and CP2K), has been produced in this way since 2017.</p>
+    <p>By <em>automatic differentiation</em>. No formula for a derivative is written down. The routine for
+    <i>e</i> is carried out as it stands, and with every arithmetic operation the derivative of the intermediate
+    result is calculated as well. The next page shows this for line 2 of the routine.</p>
+  </div>
+  <figure class="fig">
+    <div class="cards" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+      <div class="card"><b class="t">by hand</b>the formulas for the derivatives are derived on paper and typed in</div>
+      <div class="card"><b class="t">computer algebra</b>a program differentiates the formula and writes the routine</div>
+      <div class="card new"><b class="t">automatic differentiation</b>the derivative is calculated along with every operation of the routine; no formula is needed</div>
+    </div>
+    <figcaption><b class="fignum"></b>Three ways from the formula for <i>e</i> to its derivatives. All three give the exact derivative, apart from the rounding of the numbers in the computer.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

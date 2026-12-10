@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A recent example: Skala – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Skala is a functional developed at Microsoft Research. It was first described in a preprint in June 2025. These pages follow the sixth version of the…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/skala.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A recent example: Skala – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/skala.html">
+<meta property="og:description" content="Skala is a functional developed at Microsoft Research. It was first described in a preprint in June 2025. These pages follow the sixth version of the…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>A recent example: Skala</h1>
+    <p>Skala is a functional developed at Microsoft Research. It was first described in a preprint in June 2025.
+    These pages follow the sixth version of the preprint, of April 2026, which describes the version Skala-1.1 of
+    the functional. A preprint has not yet been examined by the referees of a journal. What these pages say about
+    Skala is taken from this preprint and rests on the statements of its authors.</p>
+    <p>At every grid point the network receives seven numbers. They are the ingredients of a meta-GGA for the
+    two spins: the densities ρ<sub>α</sub> and ρ<sub>β</sub>, the kinetic energy densities τ<sub>α</sub> and
+    τ<sub>β</sub>, and the squares of the gradients |∇ρ<sub>α</sub>|<sup>2</sup>, |∇ρ<sub>β</sub>|<sup>2</sup> and
+    |∇ρ|<sup>2</sup>. Skala uses no exact exchange.</p>
+    <p>From these numbers the network produces one number at every grid point, an enhancement factor <i>f</i>,
+    in the stages shown in the scheme. The stage in the middle distinguishes Skala from a meta-GGA; it is the
+    subject of the next page. The pages after that describe how the energy follows from <i>f</i>.</p>
+    <p class="source">G. Luise, C.-W. Huang, T. Vogels <i>et al.</i>, arXiv:2506.14665 (version 6 of 21 April 2026).</p>
+  </div>
+  <figure class="fig">
+    <div class="flow">
+      <div class="box"><b>At every grid point</b>seven numbers: ρ<sub>α</sub>, ρ<sub>β</sub>, τ<sub>α</sub>, τ<sub>β</sub>, |∇ρ<sub>α</sub>|<sup>2</sup>, |∇ρ<sub>β</sub>|<sup>2</sup>, |∇ρ|<sup>2</sup></div>
+      <div class="down">↓</div>
+      <div class="box">a network that treats each point by itself</div>
+      <div class="down">↓</div>
+      <div class="box hl"><b>New</b>the points of each atom pass information to the atom; it is combined there and passed back to the points (several times)</div>
+      <div class="down">↓</div>
+      <div class="box">a second network that treats each point by itself</div>
+      <div class="down">↓</div>
+      <div class="box">one number at every point: the enhancement factor <i>f</i>, between 0 and 2</div>
+      <div class="down">↓</div>
+      <div class="box once"><b>As for every functional</b><i>E</i><sub>xc</sub> as a sum over the grid; <b class="m">V</b><sup>xc</sup> from the derivatives with respect to the inputs, here by automatic differentiation</div>
+    </div>
+    <figcaption><b class="fignum"></b>The stages of the Skala functional, as described by its authors.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

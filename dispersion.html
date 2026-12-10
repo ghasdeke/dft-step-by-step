@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is still missing: dispersion – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Two argon atoms attract each other although neither carries a charge or a dipole moment. The attraction arises from the motion of the electrons (scheme).…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/dispersion.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What is still missing: dispersion – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/dispersion.html">
+<meta property="og:description" content="Two argon atoms attract each other although neither carries a charge or a dipole moment. The attraction arises from the motion of the electrons (scheme).…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>What is still missing: dispersion</h1>
+    <p>Two argon atoms attract each other although neither carries a charge or a dipole moment. The attraction
+    arises from the motion of the electrons (scheme). On average the cloud of an atom is spherical, but at any
+    instant it is not, and the atom has a momentary dipole moment. At the other atom, at the distance <i>R</i>,
+    this dipole produces an electric field proportional to 1/<i>R</i><sup>3</sup>. The field shifts the electrons
+    of the other atom and induces a dipole moment there, which is proportional to the field. The energy of an
+    induced dipole in the field that induces it is proportional to the square of the field, that is, to
+    1/<i>R</i><sup>6</sup>:</p>
+    <p class="eq"><i>E</i> = −<span class="frac"><span><i>C</i><sub>6</sub></span><span><i>R</i><sup>6</sup></span></span>.</p>
+    <p>This attraction is called London dispersion. The coefficient <i>C</i><sub>6</sub> is large for atoms whose
+    clouds are easily deformed. Dispersion is a correlation energy: the electrons of the one atom move in step
+    with those of the other.</p>
+    <p>The functionals of this section cannot describe it. They calculate the energy per volume at a point from
+    ρ, ∇ρ and τ at this point. Where the clouds of two atoms do not overlap, these quantities are the same as in
+    the separate atoms, and <i>E</i><sub>xc</sub> is the sum of the values of the separate atoms: the functional
+    gives no interaction at all. The exact exchange of a hybrid does not help, because dispersion is not an
+    effect of exchange.</p>
+    <p>For a small molecule this matters little. For the interaction between molecules, the shapes of large
+    molecules and the energies of molecular crystals it is essential, because very many pairs of atoms
+    contribute.</p>
+  </div>
+  <figure class="fig">
+    <div class="cards" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+      <div class="card"><svg viewBox="0 0 200 84" style="max-width:240px" aria-hidden="true"><circle cx="46" cy="46" r="30" fill="url(#cl)"/><circle cx="154" cy="46" r="30" fill="url(#cl)"/><circle cx="54" cy="46" r="3.5" fill="#222"/><circle cx="154" cy="46" r="3.5" fill="#222"/><path d="M38 9H60" stroke="#a80f18" stroke-width="2" marker-end="url(#ah)"/></svg><b class="t">1</b>at one instant the cloud of the left atom is shifted against its nucleus: a momentary dipole (red arrow)</div>
+      <div class="card"><svg viewBox="0 0 200 84" style="max-width:240px" aria-hidden="true"><circle cx="46" cy="46" r="30" fill="url(#cl)"/><circle cx="146" cy="46" r="30" fill="url(#cl)"/><circle cx="54" cy="46" r="3.5" fill="#222"/><circle cx="154" cy="46" r="3.5" fill="#222"/><path d="M38 9H60" stroke="#a80f18" stroke-width="2" marker-end="url(#ah)"/><path d="M138 9H160" stroke="#a80f18" stroke-width="2" marker-end="url(#ah)"/></svg><b class="t">2</b>its field, proportional to 1/<i>R</i><sup>3</sup>, shifts the cloud of the right atom: an induced dipole</div>
+      <div class="card new"><svg viewBox="0 0 200 84" style="max-width:240px" aria-hidden="true"><circle cx="46" cy="46" r="30" fill="url(#cl)"/><circle cx="146" cy="46" r="30" fill="url(#cl)"/><circle cx="54" cy="46" r="3.5" fill="#222"/><circle cx="154" cy="46" r="3.5" fill="#222"/><path d="M38 9H60" stroke="#a80f18" stroke-width="2" marker-end="url(#ah)"/><path d="M138 9H160" stroke="#a80f18" stroke-width="2" marker-end="url(#ah)"/><path d="M84 46H98" stroke="#444" stroke-width="1.6" marker-end="url(#ah)"/><path d="M116 46H102" stroke="#444" stroke-width="1.6" marker-end="url(#ah)"/></svg><b class="t">3</b>the two dipoles attract each other with an energy proportional to 1/<i>R</i><sup>6</sup></div>
+    </div>
+    <figcaption><b class="fignum"></b>How two atoms without charge or permanent dipole moment attract each other. Blue: the electron clouds; black dots: the nuclei at the distance <i>R</i>. The shifts are drawn much larger than they are.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

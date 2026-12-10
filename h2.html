@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From the atom to a molecule – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Section 5 followed a calculation on an atom. A molecule changes little in it. The simplest example is the hydrogen molecule: two nuclei at the distance R,…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/h2.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="From the atom to a molecule – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/h2.html">
+<meta property="og:description" content="Section 5 followed a calculation on an atom. A molecule changes little in it. The simplest example is the hydrogen molecule: two nuclei at the distance R,…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>From the atom to a molecule</h1>
+    <p>Section 5 followed a calculation on an atom. A molecule changes little in it. The simplest example is the
+    hydrogen molecule: two nuclei at the distance <i>R</i>, and two electrons in one orbital. Three things are
+    different from the helium atom.</p>
+    <ul>
+      <li><em>Basis functions.</em> Every atom brings its own. In the basis set 6-31G a hydrogen atom has two
+      s functions, a narrow and a wide one. The molecule therefore has four: χ<sub>1</sub> and χ<sub>2</sub> at the
+      first nucleus, χ<sub>3</sub> and χ<sub>4</sub> at the second. The matrices have four rows and columns, and
+      there are 55 different two-electron integrals instead of six.</li>
+      <li><em>Grid.</em> The grid is put together from the grids of the two atoms, with the weights of section 3.
+      The density of a molecule is not spherical, so that every radius needs points in several directions. The
+      grid has 2400 points instead of 60.</li>
+      <li><em>Energy.</em> The repulsion between the nuclei is added. For two nuclei of charge 1 at the distance
+      <i>R</i> it is <i>V</i><sub>nn</sub> = 1/<i>R</i> in atomic units. It does not depend on the
+      electrons.</li>
+    </ul>
+    <p>The preparation and the five steps of the cycle are those of section 5. The table compares the two
+    calculations.</p>
+    <p>What is really new is something else: the energy now depends on where the nuclei are. The remaining pages
+    of this section deal with this dependence and with what it is used for.</p>
+  </div>
+  <figure class="fig">
+    <div class="picrow" style="margin-bottom:18px">
+      <div class="pic" style="width:240px;max-width:52%"><svg viewBox="0 0 240 84" aria-hidden="true"><path d="M14 56H226" stroke="#555" stroke-width="1.3"/><path d="M66 56C81 56 81 12 90 12C99 12 99 56 114 56M40 56C70 56 74 36 90 36C106 36 110 56 140 56M126 56C141 56 141 12 150 12C159 12 159 56 174 56M100 56C130 56 134 36 150 36C166 36 170 56 200 56" fill="none" stroke="#1244b8" stroke-width="1.7"/><circle cx="90" cy="56" r="4.5" fill="#222"/><circle cx="150" cy="56" r="4.5" fill="#222"/><path d="M96 72H144" stroke="#444" stroke-width="1.4" marker-end="url(#ah)" marker-start="url(#ah)"/><text x="120" y="68" font-style="italic" style="font:italic 13px Palatino,serif" text-anchor="middle">R</text></svg></div>
+      <div class="mid" style="text-align:left;width:250px;max-width:44%">two nuclei at the distance <i>R</i>, each with a narrow and a wide basis function</div>
+    </div>
+    <div class="tablewrap"><table class="data" id="tM6"></table></div>
+    <figcaption><b class="fignum"></b>The hydrogen molecule in the basis set 6-31G, and the calculation on it compared with the calculation on the helium atom of section 5. Both with the LDA; the hydrogen molecule at <i>R</i> = 1.4&nbsp;bohr. 1&nbsp;bohr = 52.9&nbsp;pm.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s6.js"></script>
+</body>
+</html>

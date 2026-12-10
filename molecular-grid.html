@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The grid of the hydrogen molecule – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The grid of a molecule consists of the grids of all its atoms taken together. Every point g belongs to the grid of one atom A, and its weight is a product…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/molecular-grid.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The grid of the hydrogen molecule – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/molecular-grid.html">
+<meta property="og:description" content="The grid of a molecule consists of the grids of all its atoms taken together. Every point g belongs to the grid of one atom A, and its weight is a product…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The grid of the hydrogen molecule</h1>
+    <p>The grid of a molecule consists of the grids of all its atoms taken together. Every point <i>g</i> belongs
+    to the grid of one atom A, and its weight is a product of three factors:</p>
+    <p class="eq"><i>w</i><sub><i>g</i></sub> = (weight of its radius) × (weight of its direction) × <i>p</i><sub>A</sub>(<b class="v">r</b><sub><i>g</i></sub>).</p>
+    <p>The weight of the radius is the volume of its shell and the weight of the direction a fraction of the
+    sphere, so that the first two factors together are the volume for which the point stands in the grid of its
+    own atom. The third factor is the share of this atom at the point. It reduces the weight where the point lies close to another
+    nucleus and the grid of that atom takes over.</p>
+    <p>With these points and weights the sum of the previous pages is used unchanged,
+    <i>E</i><sub>xc</sub> ≈ ∑&thinsp;<i>w</i><sub><i>g</i></sub>&thinsp;<i>e</i>(ρ<sub><i>g</i></sub>). The figure
+    shows the grid of the hydrogen molecule for three sizes.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl"><span class="lab">radii × directions for each atom</span><div class="seg" id="segG"><button data-v="10,6">10 × 6</button><button data-v="20,10" class="on">20 × 10</button><button data-v="40,20">40 × 20</button></div></div></div>
+    <div class="keys"><span class="key"><span class="dot" style="background:var(--a)"></span>points of the left atom</span><span class="key"><span class="dot" style="background:var(--b)"></span>points of the right atom</span></div>
+    <canvas class="plot" id="cG" role="img" aria-label="The grid points of the hydrogen molecule in a plane that contains the axis"></canvas>
+    <div class="readout" id="rG" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The grid points of a hydrogen molecule within 4&nbsp;bohr of its centre, in a plane that contains the axis through the nuclei (black dots). The area of a dot shows the share <i>p</i><sub>A</sub> of its own atom at the point: a dot is large where the point counts in full and small close to the other nucleus. Because the molecule is linear, every point in this plane stands for a ring around the axis.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s3.js"></script>
+</body>
+</html>

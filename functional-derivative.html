@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The functional derivative – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The partial derivative ∂Ex/∂ρk contains the weight of the point and therefore depends on the grid. On a finer grid every point stands for a smaller…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/functional-derivative.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The functional derivative – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/functional-derivative.html">
+<meta property="og:description" content="The partial derivative ∂Ex/∂ρk contains the weight of the point and therefore depends on the grid. On a finer grid every point stands for a smaller…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The functional derivative</h1>
+    <p>The partial derivative ∂<i>E</i><sub>x</sub>/∂ρ<sub><i>k</i></sub> contains the weight of the point and
+    therefore depends on the grid. On a finer grid every point stands for a smaller volume, and the density at one
+    point matters less (upper plot).</p>
+    <p>The grid drops out when the change of the energy is referred to the number of electrons that are added.
+    The point <i>k</i> stands for the volume <i>w</i><sub><i>k</i></sub>. Raising the density there by
+    Δρ<sub><i>k</i></sub> adds <i>w</i><sub><i>k</i></sub>Δρ<sub><i>k</i></sub> electrons and changes the energy
+    by (∂<i>E</i><sub>x</sub>/∂ρ<sub><i>k</i></sub>)&thinsp;Δρ<sub><i>k</i></sub>. Per added electron the energy
+    changes by</p>
+    <p class="eq"><span class="frac"><span>1</span><span><i>w</i><sub><i>k</i></sub></span></span> <span class="frac"><span>∂<i>E</i><sub>x</sub></span><span>∂ρ<sub><i>k</i></sub></span></span> = <i>e</i>′(ρ<sub><i>k</i></sub>).</p>
+    <p>This depends only on the density at the place <b class="v">r</b><sub><i>k</i></sub>. The same rule
+    therefore gives a value at every position <b class="v">r</b>, whether a grid point lies there or not. This
+    function of the position is the <em>functional derivative</em> of <i>E</i><sub>x</sub>. It is written
+    δ<i>E</i><sub>x</sub>/δρ(<b class="v">r</b>), with δ in the place of ∂ because the variable is the value of the
+    function ρ at the position <b class="v">r</b>, and it is denoted <i>v</i><sub>x</sub>(<b class="v">r</b>):</p>
+    <p class="eq"><i>v</i><sub>x</sub>(<b class="v">r</b>) = <span class="frac"><span>δ<i>E</i><sub>x</sub></span><span>δρ(<b class="v">r</b>)</span></span>
+    = <i>e</i>′(ρ(<b class="v">r</b>))
+    = −<span class="frac"><span>4</span><span>3</span></span><i>C</i><sub>x</sub> ρ(<b class="v">r</b>)<sup>1/3</sup>.</p>
+    <p>For any functional, the functional derivative is obtained in this way: it is the partial derivative with
+    respect to the density at a grid point, divided by the weight of the point, for an ever finer grid.</p>
+  </div>
+  <figure class="fig">
+    <div class="keys"><span class="key"><span class="dot" style="background:var(--a)"></span>12 radii</span><span class="key"><span class="dot" style="background:var(--b)"></span>24 radii</span><span class="key"><span class="dot" style="background:var(--c)"></span>48 radii</span><span class="key"><span class="sw grey"></span><i>v</i><sub>x</sub>(<i>r</i>) = <i>e</i>′(ρ(<i>r</i>))</span></div>
+    <div class="sub">the partial derivatives ∂<i>E</i><sub>x</sub>/∂ρ<sub><i>g</i></sub></div>
+    <canvas class="plot half" id="cFDa" role="img" aria-label="The partial derivatives of the exchange energy with respect to the density at the grid points for three grids"></canvas>
+    <div class="sub">the same, divided by the weights <i>w</i><sub><i>g</i></sub> of the points</div>
+    <canvas class="plot half" id="cFDb" role="img" aria-label="The partial derivatives divided by the weights; the points of all three grids lie on one curve"></canvas>
+    <figcaption><b class="fignum"></b>Derivatives of the LDA exchange energy of a helium atom with respect to the density at the grid points, for three grids. Above: the partial derivatives differ from grid to grid. Below: divided by the weights, the values of all three grids lie on one curve, the functional derivative <i>v</i><sub>x</sub>(<i>r</i>). The distance <i>r</i> from the nucleus is on a logarithmic scale.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s4.js"></script>
+</body>
+</html>

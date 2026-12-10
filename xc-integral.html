@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The exchange–correlation energy as an integral – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="In the LDA the exchange–correlation energy is an integral over all space:">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/xc-integral.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The exchange–correlation energy as an integral – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/xc-integral.html">
+<meta property="og:description" content="In the LDA the exchange–correlation energy is an integral over all space:">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The exchange–correlation energy as an integral</h1>
+    <p>In the LDA the exchange–correlation energy is an integral over all space:</p>
+    <p class="eq"><i>E</i><sub>xc</sub>[ρ] = <span class="int">∫</span> <i>e</i><sub>xc</sub>(<b class="v">r</b>) d<b class="v">r</b>.</p>
+    <p>Here <i>e</i><sub>xc</sub>(<b class="v">r</b>) is the exchange–correlation energy per volume at the point
+    <b class="v">r</b>. It is calculated from the density at this point alone:
+    <i>e</i><sub>xc</sub>(<b class="v">r</b>) = <i>e</i>(ρ(<b class="v">r</b>)), with a fixed function <i>e</i> of
+    one variable. This function is the sum of an exchange part and a correlation part, <i>e</i> =
+    <i>e</i><sub>x</sub> + <i>e</i><sub>c</sub>. The exchange part is <i>e</i><sub>x</sub>(ρ) =
+    −<i>C</i><sub>x</sub>ρ<sup>4/3</sup>, the integrand of section 1. The formula of the correlation part is
+    longer, but it too contains nothing except ρ. Section 7 deals with the origin of both, and with functionals
+    that also use the gradient of the density at the point.</p>
+    <p>For a given density matrix, <i>E</i><sub>xc</sub> is therefore obtained in three steps (scheme). The first
+    two are arithmetic at a single point. The third, the integration over all space, is the subject of this
+    section.</p>
+  </div>
+  <figure class="fig">
+    <div class="chain" style="margin-bottom:22px">
+      <div class="tb"><small class="no">1</small>ρ(<b class="v">r</b>)<small>= ∑ <i>P</i><sub>μν</sub> χ<sub>μ</sub>(<b class="v">r</b>) χ<sub>ν</sub>(<b class="v">r</b>), from the density matrix</small></div><span class="ar"></span>
+      <div class="tb"><small class="no">2</small><i>e</i><sub>xc</sub>(<b class="v">r</b>)<small>= <i>e</i>(ρ(<b class="v">r</b>)), with the formula of the functional</small></div><span class="ar"></span>
+      <div class="tb new"><small class="no">3</small><i>E</i><sub>xc</sub><small>integration of <i>e</i><sub>xc</sub>(<b class="v">r</b>) over all space</small></div>
+    </div>
+    <div class="keys"><span class="key"><span class="sw thin"></span>4π<i>r</i><sup>2</sup><i>e</i><sub>x</sub> (exchange)</span><span class="key"><span class="sw red"></span>4π<i>r</i><sup>2</sup><i>e</i><sub>c</sub> (correlation)</span><span class="key"><span class="sw black"></span>4π<i>r</i><sup>2</sup><i>e</i><sub>xc</sub> (sum)</span></div>
+    <canvas class="plot" id="cXC" role="img" aria-label="Exchange and correlation energy per unit of the distance from the nucleus in the helium atom"></canvas>
+    <div class="readout" id="rXC" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>Above: the three steps from the density matrix to <i>E</i><sub>xc</sub>. Below: the helium atom in the LDA (basis set 6-31G). The curves are <i>e</i><sub>x</sub>, <i>e</i><sub>c</sub> and their sum <i>e</i><sub>xc</sub> as functions of the distance <i>r</i> from the nucleus, multiplied by 4π<i>r</i><sup>2</sup>, so that the area between a curve and the axis is the energy.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s3.js"></script>
+</body>
+</html>

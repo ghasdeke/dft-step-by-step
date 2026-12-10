@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-test: integrals and the density matrix – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="(a) The hydrogen molecule in the basis set 6-31G has four basis functions. How many different products χμχν are there, and how many different two-electron…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/self-test-ingredients.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Self-test: integrals and the density matrix – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/self-test-ingredients.html">
+<meta property="og:description" content="(a) The hydrogen molecule in the basis set 6-31G has four basis functions. How many different products χμχν are there, and how many different two-electron…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Self-test: integrals and the density matrix</h1>
+    <div class="selftest">
+      <p>(a) The hydrogen molecule in the basis set 6-31G has four basis functions. How many different products
+      χ<sub>μ</sub>χ<sub>ν</sub> are there, and how many different two-electron integrals?</p>
+      <p>(b) In the basis set STO-3G the helium atom has a single basis function χ<sub>1</sub>, with
+      <i>h</i><sub>11</sub> = −1.9318&nbsp;<i>E</i><sub>h</sub> and (11|11) = 1.0557&nbsp;<i>E</i><sub>h</sub>. What
+      are <i>c</i><sub>1</sub> and <i>P</i><sub>11</sub>? Calculate <i>T</i><sub>s</sub> + <i>V</i><sub>ne</sub>,
+      <i>J</i>, <i>E</i><sub>x</sub> and the Hartree–Fock energy.</p>
+      <p>(c) The one-electron and two-electron integrals are calculated once, the Coulomb matrix in every cycle of
+      the calculation. Why?</p>
+      <details><summary>Show the answer</summary>
+      <p>(a) There are 4 × 5/2 = 10 different products, because χ<sub>μ</sub>χ<sub>ν</sub> =
+      χ<sub>ν</sub>χ<sub>μ</sub>. A two-electron integral is the repulsion between two products and does not change
+      when the two are interchanged, so that there are 10 × 11/2 = 55 different integrals.</p>
+      <p>(b) The orbital is the basis function itself. Since χ<sub>1</sub> is normalized, <i>c</i><sub>1</sub> = 1
+      and <i>P</i><sub>11</sub> = 2<i>c</i><sub>1</sub><sup>2</sup> = 2. Then <i>T</i><sub>s</sub> +
+      <i>V</i><sub>ne</sub> = <i>P</i><sub>11</sub><i>h</i><sub>11</sub> = −3.8635&nbsp;<i>E</i><sub>h</sub>,
+      <i>J</i> = ½&thinsp;<i>P</i><sub>11</sub><sup>2</sup>&thinsp;(11|11) = 2.1114&nbsp;<i>E</i><sub>h</sub> and
+      <i>E</i><sub>x</sub> = −¼&thinsp;<i>P</i><sub>11</sub><sup>2</sup>&thinsp;(11|11) =
+      −1.0557&nbsp;<i>E</i><sub>h</sub>, which is −<i>J</i>/2 as in section 1. Their sum is the Hartree–Fock
+      energy, −2.8078&nbsp;<i>E</i><sub>h</sub>. With one basis function nothing is left to be optimized.</p>
+      <p>(c) The integrals contain only the basis functions and the nuclei, which do not change during the
+      calculation. The Coulomb matrix contains the density matrix, <i>J</i><sub>μν</sub> =
+      ∑&thinsp;<i>P</i><sub>κλ</sub>&thinsp;(μν|κλ), and the density matrix changes with the orbitals from cycle to
+      cycle.</p></details>
+    </div>
+  </div>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

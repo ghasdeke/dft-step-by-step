@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What makes the training of a functional difficult – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The example was easy: seven parameters, a curve in one variable, and reference values that cost nothing. For a functional, three things are harder.">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/training-difficulties.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What makes the training of a functional difficult – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/training-difficulties.html">
+<meta property="og:description" content="The example was easy: seven parameters, a curve in one variable, and reference values that cost nothing. For a functional, three things are harder.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>What makes the training of a functional difficult</h1>
+    <p>The example was easy: seven parameters, a curve in one variable, and reference values that cost nothing.
+    For a functional, three things are harder.</p>
+    <ul>
+      <li><em>The reference data.</em> Hundreds of thousands of parameters need a correspondingly large number
+      of accurate energies. These have to come from wavefunction calculations that are far more expensive than
+      DFT, usually at the level of coupled-cluster theory, and are therefore available for small molecules
+      only.</li>
+      <li><em>Self-consistency.</em> <i>D</i> compares energies. In a calculation the functional also determines
+      the density, through its derivatives in <b>V</b><sup>xc</sup>. A function can reproduce values well and
+      slopes less well: the network of the example agrees with <i>F</i><sub>x</sub> to within about 0.005, yet at
+      <i>s</i> = 0, where the slope of <i>F</i><sub>x</sub> is zero, its slope is 0.065. Energies calculated for
+      given densities are therefore not enough as training data.</li>
+      <li><em>Behaviour outside the data.</em> A network is determined only where it has seen data. Beyond
+      <i>s</i> = 3 the network of the example departs from <i>F</i><sub>x</sub> (figure). A formula such as that
+      of PBE is held by exact conditions for every <i>s</i>.</li>
+    </ul>
+  </div>
+  <figure class="fig">
+    <div class="keys"><span class="key"><span class="sw c"></span><i>F</i><sub>x</sub> of PBE</span><span class="key"><span class="sw blue"></span>the network with two steps</span></div>
+    <canvas class="plot low" id="cX8" role="img" aria-label="The enhancement factor of PBE and the network trained on it, inside and outside the range of the reference data"></canvas>
+    <div class="readout" id="rX8" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The network with two steps of the earlier pages, drawn beyond the range of its reference data (shaded, <i>s</i> = 0 to 3). Inside the range it differs from <i>F</i><sub>x</sub> by about 0.005 at most; outside, the difference grows.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s8.js"></script>
+</body>
+</html>

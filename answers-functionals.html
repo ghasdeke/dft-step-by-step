@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The questions of the start page: forces and functionals – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="What is the gradient of the energy, and what is it needed for? It is the derivative of the energy with respect to the positions of the nuclei, and its…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/answers-functionals.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The questions of the start page: forces and functionals – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/answers-functionals.html">
+<meta property="og:description" content="What is the gradient of the energy, and what is it needed for? It is the derivative of the energy with respect to the positions of the nuclei, and its…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The questions of the start page: forces and functionals</h1>
+    <p><b>What is the gradient of the energy, and what is it needed for?</b> It is the derivative of the energy
+    with respect to the positions of the nuclei, and its negative is the force on the nuclei. A geometry
+    optimization follows the forces to the structure of lowest energy; vibrational frequencies and molecular
+    dynamics need them as well. The gradient is calculated once the cycles have converged. It should not be
+    confused with the gradient of the density, ∇ρ, which is the derivative of the density with respect to the
+    position in space and is one of the quantities that most functionals use.</p>
+    <p><b>How do the functionals work, from the local density approximation to hybrid functionals and to
+    functionals that are learned from data?</b> All of them calculate an energy per volume at every point of the
+    grid. They differ in what they use at that point. The LDA uses the density alone, with the formula of the
+    uniform electron gas. GGAs such as PBE add the gradient of the density, which says how fast the density
+    changes at the point. Meta-GGAs add the kinetic energy density τ. Hybrid functionals take a part of the
+    exchange energy from the orbitals, as Hartree–Fock theory does. Learned functionals (section 9) start from
+    the same quantities and replace the formula by a neural network whose parameters were fitted to accurate
+    reference energies. All of them have difficulties with the interaction of an electron with itself and with
+    stretched bonds, and dispersion has to be added separately (section 7).</p>
+    <p><b>What does it mean to implement a functional?</b> To write the one routine that the program calls in
+    step 2 of every cycle. For a grid point it receives the density (and, depending on the functional, σ and τ)
+    and returns the energy per volume <i>e</i> and its derivatives with respect to these quantities. The energy
+    needs <i>e</i>, and the matrix <b>V</b><sup>xc</sup> needs the derivatives. Integrals, grid, cycles and
+    forces are the same for all functionals.</p>
+  </div>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

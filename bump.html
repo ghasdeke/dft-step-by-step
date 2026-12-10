@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A test: a little more density at one place – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The definition can be tested. To the density of the helium atom a small number of electrons, Δn, is added in a thin spherical shell at the distance r0…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/bump.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A test: a little more density at one place – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/bump.html">
+<meta property="og:description" content="The definition can be tested. To the density of the helium atom a small number of electrons, Δn, is added in a thin spherical shell at the distance r0…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>A test: a little more density at one place</h1>
+    <p>The definition can be tested. To the density of the helium atom a small number of electrons, Δ<i>n</i>, is
+    added in a thin spherical shell at the distance <i>r</i><sub>0</sub> from the nucleus. The exchange energy is
+    calculated before and after, and the difference is compared with the prediction of the definition:</p>
+    <p class="eq">Δ<i>E</i><sub>x</sub> ≈ <span class="int">∫</span> <i>v</i><sub>x</sub>(<b class="v">r</b>) δρ(<b class="v">r</b>) d<b class="v">r</b>
+    ≈ <i>v</i><sub>x</sub>(<i>r</i><sub>0</sub>) <span class="int">∫</span> δρ(<b class="v">r</b>) d<b class="v">r</b> = <i>v</i><sub>x</sub>(<i>r</i><sub>0</sub>) Δ<i>n</i>.</p>
+    <p>The second step uses that the shell is thin, so that <i>v</i><sub>x</sub> has almost the same value
+    everywhere in it. The integral that remains is the number of added electrons.</p>
+    <p>The test confirms what the division by the weight has shown: <i>v</i><sub>x</sub>(<i>r</i><sub>0</sub>) is
+    the change of the energy per electron that is added at <i>r</i><sub>0</sub>. Quantities of this kind are
+    called potentials. The electrostatic potential, for example, is the change of the energy per unit of charge
+    that is brought to a place. The functional derivative of <i>E</i><sub>xc</sub> is therefore called the
+    exchange–correlation <em>potential</em> <i>v</i><sub>xc</sub>, and <i>v</i><sub>x</sub> is its exchange
+    part.</p>
+    <p>Like every derivative, the prediction becomes exact only for small changes. In the figure Δ<i>n</i> can be
+    made large enough for the deviation to be seen.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sBr">position of the shell <i>r</i><sub>0</sub>: <span class="val" id="vBr"></span></label><input type="range" id="sBr" min="0.2" max="3" step="0.02" value="1"></div>
+    <div class="ctl"><span class="lab">electrons added, Δ<i>n</i></span><div class="seg" id="segBe"><button data-v="0.001">0.001</button><button data-v="0.01">0.01</button><button data-v="0.1" class="on">0.1</button><button data-v="0.3">0.3</button></div></div></div>
+    <div class="sub">the density before (grey) and after (blue), as 4π<i>r</i><sup>2</sup>ρ(<i>r</i>)</div>
+    <canvas class="plot half" id="cBa" role="img" aria-label="The radial density of the helium atom before and after a little density has been added in a thin shell"></canvas>
+    <div class="sub">the functional derivative <i>v</i><sub>x</sub>(<i>r</i>) (curve) and the change of the energy per added electron, Δ<i>E</i><sub>x</sub>/Δ<i>n</i> (dot), in hartree</div>
+    <canvas class="plot half" id="cBb" role="img" aria-label="The exchange potential of the helium atom and the calculated change of the exchange energy per added electron"></canvas>
+    <div class="readout" id="rB4" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>Density is added to a helium atom in a thin shell, and the change of the LDA exchange energy is compared with the prediction of the functional derivative. If the dot lies on the curve, the prediction is fulfilled.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s4.js"></script>
+</body>
+</html>

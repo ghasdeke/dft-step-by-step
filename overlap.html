@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The number of electrons and the overlap matrix – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The simplest quantity that is calculated from the density is the number of electrons, N = ∫ ρ(r) dr. When the density is written with the density matrix,…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/overlap.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The number of electrons and the overlap matrix – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/overlap.html">
+<meta property="og:description" content="The simplest quantity that is calculated from the density is the number of electrons, N = ∫ ρ(r) dr. When the density is written with the density matrix,…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The number of electrons and the overlap matrix</h1>
+    <p>The simplest quantity that is calculated from the density is the number of electrons,
+    <i>N</i> = ∫&thinsp;ρ(<b class="v">r</b>)&thinsp;d<b class="v">r</b>. When the density is written with the
+    density matrix, the numbers <i>P</i><sub>μν</sub> can be taken out of the integral:</p>
+    <p class="eq"><i>N</i> = <span class="sum"><span>∑</span><span>μν</span></span> <i>P</i><sub>μν</sub> <span class="int">∫</span> χ<sub>μ</sub>(<b class="v">r</b>) χ<sub>ν</sub>(<b class="v">r</b>) d<b class="v">r</b> = <span class="sum"><span>∑</span><span>μν</span></span> <i>P</i><sub>μν</sub> <i>S</i><sub>μν</sub>.</p>
+    <p>The integral <i>S</i><sub>μν</sub> that remains contains only the two basis functions. It is called their
+    overlap integral. It is 1 for μ = ν, because the basis functions are normalized. For two different functions
+    it is large if both are large in the same region (figure). The overlap integrals form the <em>overlap matrix</em>
+    <b>S</b>, the matrix <b>S</b> of the equation <b>F</b>&thinsp;<b>C</b> = <b>S</b>&thinsp;<b>C</b>&thinsp;<b>ε</b>.</p>
+    <p>The same step returns on the following pages. An integral over the density or over the orbitals becomes a
+    sum over the density matrix, and what is left to integrate are products of basis functions. These integrals do
+    not depend on the orbitals, so that they are calculated once, before the orbitals are known. For Gaussian
+    functions there are formulas for them, because the product of two Gaussians is again a Gaussian.</p>
+  </div>
+  <figure class="fig">
+    <div class="keys" id="kS"></div>
+    <canvas class="plot low" id="cS" role="img" aria-label="The three products of the two basis functions of the helium atom, multiplied by four pi r squared"></canvas>
+    <div class="mxrow" id="mS"></div>
+    <div class="readout" id="rS" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The three products of the two basis functions of the helium atom (basis set 6-31G), multiplied by 4π<i>r</i><sup>2</sup> so that the area under each curve is the overlap integral. Below: the overlap matrix <b>S</b>, and the number of electrons calculated from it with the density matrix <b>P</b> of the previous page.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s2.js"></script>
+</body>
+</html>

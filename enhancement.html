@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The enhancement factor – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="How should s enter the exchange energy? Two properties of the exact exchange energy settle the form. Such properties, which can be proved for the exact…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/enhancement.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The enhancement factor – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/enhancement.html">
+<meta property="og:description" content="How should s enter the exchange energy? Two properties of the exact exchange energy settle the form. Such properties, which can be proved for the exact…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The enhancement factor</h1>
+    <p>How should <i>s</i> enter the exchange energy? Two properties of the exact exchange energy settle the
+    form. Such properties, which can be proved for the exact functional although the functional itself is not
+    known, are called <em>exact conditions</em>.</p>
+    <p>First, for a uniform density the functional must give the LDA value, which is exact there.</p>
+    <p>Second, the exact <i>E</i><sub>x</sub> changes in a simple way when a density is compressed.
+    <i>E</i><sub>x</sub> is a Coulomb energy calculated from the orbitals (section 1). If the whole electron cloud
+    is compressed so that all distances are halved, every 1/|<b class="v">r</b> − <b class="v">r</b>′| doubles,
+    and <i>E</i><sub>x</sub> doubles. The LDA expression has this property: the density becomes eight times as
+    large, ρ<sup>4/3</sup> sixteen times, and the volume over which it is integrated one eighth. A correction
+    must not destroy the property. It may therefore depend on the density only through a quantity that stays the
+    same when the cloud is compressed. The reduced gradient is such a quantity: |∇ρ|/ρ doubles and
+    <i>r</i><sub>s</sub> is halved.</p>
+    <p>Both conditions are met if the exchange energy per volume of the LDA is multiplied at every point by a
+    function of <i>s</i> that is 1 for <i>s</i> = 0:</p>
+    <p class="eq"><i>E</i><sub>x</sub><sup>GGA</sup> = <span class="int">∫</span> <i>e</i><sub>x</sub><sup>LDA</sup>(ρ) <i>F</i><sub>x</sub>(<i>s</i>) d<b class="v">r</b>,
+    <span class="eqnote"><i>e</i><sub>x</sub><sup>LDA</sup> = −<i>C</i><sub>x</sub>ρ<sup>4/3</sup>, <i>F</i><sub>x</sub>(0) = 1.</span></p>
+    <p><i>F</i><sub>x</sub> is called the <em>enhancement factor</em>. Since the exchange of the LDA is too weak
+    where the density changes rapidly, <i>F</i><sub>x</sub> has to rise above 1 as <i>s</i> grows. The GGAs for
+    exchange differ from one another only in this function. The figure shows the factors of the two that are
+    used most, B88 and PBE; the next two pages describe how each was obtained.</p>
+  </div>
+  <figure class="fig">
+    <div class="keys"><span class="key"><span class="sw thin"></span>LDA: <i>F</i><sub>x</sub> = 1</span><span class="key"><span class="sw black"></span>B88</span><span class="key"><span class="sw c"></span>PBE</span></div>
+    <div class="sub">enhancement factor <i>F</i><sub>x</sub>(<i>s</i>)</div>
+    <canvas class="plot" id="cE7" role="img" aria-label="Enhancement factors of the exchange functionals B88 and PBE against the reduced gradient s"></canvas>
+    <div class="readout" id="rE7" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The enhancement factors <i>F</i><sub>x</sub>(<i>s</i>) of the exchange functionals B88 and PBE. The range of <i>s</i> shown contains about 95 per cent of the electrons of an atom.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s7.js"></script>
+</body>
+</html>

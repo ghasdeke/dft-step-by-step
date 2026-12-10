@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three kinds of regions – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="To turn τ − τW into a pure number, it is divided by the kinetic energy density of a uniform gas of the same density, which is τunif = (3/10)(3π2)2/3ρ5/3:">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/alpha.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Three kinds of regions – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/alpha.html">
+<meta property="og:description" content="To turn τ − τW into a pure number, it is divided by the kinetic energy density of a uniform gas of the same density, which is τunif = (3/10)(3π2)2/3ρ5/3:">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Three kinds of regions</h1>
+    <p>To turn τ − τ<sub>W</sub> into a pure number, it is divided by the kinetic energy density of a uniform gas
+    of the same density, which is τ<sub>unif</sub> = (3/10)(3π<sup>2</sup>)<sup>2/3</sup>ρ<sup>5/3</sup>:</p>
+    <p class="eq">α = <span class="frac"><span>τ − τ<sub>W</sub></span><span>τ<sub>unif</sub></span></span>.</p>
+    <p>Three cases can be told apart (scheme). α = 0: all electrons at the point are in one orbital, as in a 1s
+    shell or in the bond of H<sub>2</sub>. α = 1: the uniform gas, in which τ<sub>W</sub> = 0 because there is no
+    gradient and τ = τ<sub>unif</sub>; metals come close to it. α much larger than 1: closed shells overlap. The
+    density is low there, so that τ<sub>unif</sub> is small; the slopes of the orbitals of the two partners
+    cancel in ∇ρ, so that τ<sub>W</sub> is small; in τ they add.</p>
+    <p>The plots show <i>s</i> and α along the axis of H<sub>2</sub> and of two helium atoms. At both midpoints
+    <i>s</i> = 0, whereas α is 0 in H<sub>2</sub> and about 40 between the helium atoms.</p>
+    <p>A meta-GGA has an enhancement factor that depends on both numbers, <i>F</i><sub>x</sub>(<i>s</i>, α), and
+    can treat each kind of region in its own way. In the functional SCAN, for example, <i>F</i><sub>x</sub> at
+    <i>s</i> = 0 is 1 for α = 1, as the uniform gas requires, and 1.174 for α = 0; for comparison, the exact
+    exchange energy of the helium atom, which has one orbital, is 1.16 times its LDA value. TPSS, SCAN and
+    r<sup>2</sup>SCAN were constructed from exact conditions; M06-L and B97M-V were fitted to reference data.</p>
+    <p class="aside">Because τ is calculated from the orbitals and not from the density, the matrix
+    <b>V</b><sup>xc</sup> acquires a further term, ½&thinsp;∫&thinsp;(∂<i>e</i>/∂τ)&thinsp;∇χ<sub>μ</sub> · ∇χ<sub>ν</sub>&thinsp;d<b class="v">r</b>,
+    and the functional has to deliver ∂<i>e</i>/∂τ at every grid point as well.</p>
+    <p class="source">SCAN: J. Sun, A. Ruzsinszky and J. P. Perdew, <i>Phys. Rev. Lett.</i>, 2015, <b>115</b>,
+    036402.</p>
+  </div>
+  <figure class="fig">
+    <div class="cards" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:16px">
+      <div class="card"><svg viewBox="0 0 120 64" aria-hidden="true"><ellipse cx="60" cy="32" rx="38" ry="24" fill="url(#cl)"/><circle cx="60" cy="32" r="5" fill="none" stroke="#a80f18" stroke-width="1.8"/></svg><b class="t">α = 0</b>one orbital: 1s shell, single bond</div>
+      <div class="card"><svg viewBox="0 0 120 64" aria-hidden="true"><rect x="16" y="10" width="88" height="44" rx="3" fill="rgba(18,68,184,0.3)"/><circle cx="60" cy="32" r="5" fill="none" stroke="#a80f18" stroke-width="1.8"/></svg><b class="t">α = 1</b>uniform gas; nearly so in metals</div>
+      <div class="card"><svg viewBox="0 0 120 64" aria-hidden="true"><circle cx="30" cy="32" r="26" fill="url(#cl)"/><circle cx="90" cy="32" r="26" fill="url(#cl)"/><circle cx="60" cy="32" r="5" fill="none" stroke="#a80f18" stroke-width="1.8"/></svg><b class="t">α ≫ 1</b>between closed shells</div>
+    </div>
+    <div class="controls"><div class="ctl"><span class="lab">system</span><div class="seg" id="segAl"><button data-v="H2" class="on">H<sub>2</sub></button><button data-v="He2">He···He</button></div></div></div>
+    <div class="sub">the reduced gradient <i>s</i> along the axis through the nuclei (dashed: the nuclei)</div>
+    <canvas class="plot half" id="cAl1" role="img" aria-label="The reduced gradient s along the axis through the two nuclei"></canvas>
+    <div class="sub">α along the same axis</div>
+    <canvas class="plot half" id="cAl2" role="img" aria-label="The indicator alpha along the axis through the two nuclei"></canvas>
+    <div class="readout" id="rAl" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>Above: the three kinds of regions; the red circle marks the place that is meant. Below: <i>s</i> and α along the axis of H<sub>2</sub> and of two helium atoms, with <i>z</i> = 0 at the midpoint (Hartree–Fock calculations, large basis set of s functions). Within 0.1&nbsp;bohr of the nuclei, where Gaussian functions do not reproduce the density, <i>s</i> is interpolated.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s7.js"></script>
+</body>
+</html>

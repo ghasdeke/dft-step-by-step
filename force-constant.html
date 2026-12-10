@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bond length, force constant and vibration – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The plot shows dE/dR as a function of R for the four methods. Each curve crosses zero at the bond length Re of its method.">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/force-constant.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Bond length, force constant and vibration – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/force-constant.html">
+<meta property="og:description" content="The plot shows dE/dR as a function of R for the four methods. Each curve crosses zero at the bond length Re of its method.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Bond length, force constant and vibration</h1>
+    <p>The plot shows d<i>E</i>/d<i>R</i> as a function of <i>R</i> for the four methods. Each curve crosses zero
+    at the bond length <i>R</i><sub>e</sub> of its method.</p>
+    <p>The slope of this curve at <i>R</i><sub>e</sub> is the second derivative of the energy,
+    <i>k</i> = d<sup>2</sup><i>E</i>/d<i>R</i><sup>2</sup>. It is called the force constant. It tells how fast the
+    force grows when the bond is stretched or compressed.</p>
+    <p>Close to the minimum the energy curve is nearly a parabola,</p>
+    <p class="eq"><i>E</i>(<i>R</i>) ≈ <i>E</i>(<i>R</i><sub>e</sub>) + <span class="frac"><span>1</span><span>2</span></span> <i>k</i> (<i>R</i> − <i>R</i><sub>e</sub>)<sup>2</sup>.</p>
+    <p>There is no term proportional to <i>R</i> − <i>R</i><sub>e</sub>, because the slope is zero at the minimum.
+    The force is then −d<i>E</i>/d<i>R</i> = −<i>k</i>(<i>R</i> − <i>R</i><sub>e</sub>). It is proportional to the
+    displacement and directed against it, like the force of a spring.</p>
+    <p>For the displacement <i>x</i> = <i>R</i> − <i>R</i><sub>e</sub>, Newton's equation is
+    μ&thinsp;d<sup>2</sup><i>x</i>/d<i>t</i><sup>2</sup> = −<i>kx</i>. Here μ is the reduced mass; for two equal
+    atoms it is half the mass of one. A vibration <i>x</i> = <i>A</i>&thinsp;cos(2πν<i>t</i>) solves this equation
+    if (2πν)<sup>2</sup> = <i>k</i>/μ. The frequency of the vibration is therefore</p>
+    <p class="eq">ν = <span class="frac"><span>1</span><span>2π</span></span> (<i>k</i>/μ)<sup>1/2</sup>.</p>
+    <p>Spectroscopy reports it as the wavenumber ν/<i>c</i>. It is called the harmonic wavenumber, because it
+    rests on the parabola. The figure works out the number for one of the methods.</p>
+    <p>The table gives the three quantities for the four methods. The bond lengths are within about 3 per cent of
+    experiment and the wavenumbers within 6 per cent. Both follow from the shape of the curve near its minimum,
+    which the methods reproduce much better than its height.</p>
+  </div>
+  <figure class="fig">
+    <div class="keys"><span class="key"><span class="sw red"></span>Hartree–Fock</span><span class="key"><span class="sw thin"></span>LDA</span><span class="key"><span class="sw c"></span>PBE</span><span class="key"><span class="sw d"></span>PBE0</span></div>
+    <div class="sub">d<i>E</i>/d<i>R</i> (<i>E</i><sub>h</sub> per bohr) against the distance <i>R</i> between the nuclei (bohr)</div>
+    <canvas class="plot low" id="cK6" role="img" aria-label="The derivative of the energy with respect to the distance between the nuclei against the distance for four methods"></canvas>
+    <div class="tablewrap"><table class="data wrap" id="tK6"></table></div>
+    <div class="readout" id="rK6" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The derivative of the energy of the hydrogen molecule with respect to the distance between the nuclei (basis set 6-31G), and the bond length, the force constant and the harmonic wavenumber that follow from it. The last row of the table is from experiment.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s6.js"></script>
+</body>
+</html>

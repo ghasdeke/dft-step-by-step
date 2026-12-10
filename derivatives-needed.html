@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which derivatives are needed – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The numbers of the routine described so far, e and its first derivatives, suffice for the energy, the orbitals and the forces.">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/derivatives-needed.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Which derivatives are needed – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/derivatives-needed.html">
+<meta property="og:description" content="The numbers of the routine described so far, e and its first derivatives, suffice for the energy, the orbitals and the forces.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Which derivatives are needed</h1>
+    <p>The numbers of the routine described so far, <i>e</i> and its first derivatives, suffice for the energy,
+    the orbitals and the forces.</p>
+    <p>Many properties describe how a molecule responds to a small disturbance: to an electric field (the
+    polarizability), to the displacement of a nucleus (force constants and vibrational frequencies), or to the
+    oscillating field of light (excitation energies). The disturbance changes the density a little, and the
+    program has to work out how <b>V</b><sup>xc</sup> changes with it. <b>V</b><sup>xc</sup> contains
+    ∂<i>e</i>/∂ρ. When ρ changes by δρ and σ by δσ, this number changes by</p>
+    <p class="eq">δ<span class="bigp">(</span><span class="frac"><span>∂<i>e</i></span><span>∂ρ</span></span><span class="bigp">)</span> = <span class="frac"><span>∂<sup>2</sup><i>e</i></span><span>∂ρ<sup>2</sup></span></span> δρ + <span class="frac"><span>∂<sup>2</sup><i>e</i></span><span>∂ρ ∂σ</span></span> δσ,</p>
+    <p>and ∂<i>e</i>/∂σ changes in the same manner. These properties therefore need the second derivatives of
+    <i>e</i>. Properties that describe how such a response itself changes, for example the forces in an excited
+    state, need the third derivatives.</p>
+    <p>A program can offer a kind of calculation with a functional only if the routine provides the derivatives
+    that it requires (scheme).</p>
+  </div>
+  <figure class="fig">
+    <div class="analogy">
+      <div class="h">the routine provides</div><div class="h">the program can calculate</div>
+      <div class="eqn"><span><i>e</i></span></div>
+      <div class="lab"><b>the energy</b><small>for a given density</small></div>
+      <div class="eqn"><span>first derivatives<br>∂<i>e</i>/∂ρ, ∂<i>e</i>/∂σ</span></div>
+      <div class="lab"><b>orbitals and forces</b><small>cycles to self-consistency; geometry optimization</small></div>
+      <div class="eqn"><span>second derivatives<br>∂<sup>2</sup><i>e</i>/∂ρ<sup>2</sup>, ∂<sup>2</sup><i>e</i>/∂ρ∂σ, ∂<sup>2</sup><i>e</i>/∂σ<sup>2</sup></span></div>
+      <div class="lab"><b>the response of the density</b><small>polarizabilities; force constants and vibrational frequencies from formulas; excitation energies and UV/Vis spectra (time-dependent DFT)</small></div>
+      <div class="eqn"><span>third derivatives<br>∂<sup>3</sup><i>e</i>/∂ρ<sup>3</sup>, …</span></div>
+      <div class="lab"><b>the change of a response</b><small>forces in excited states</small></div>
+    </div>
+    <figcaption><b class="fignum"></b>What the routine of a GGA has to provide for different kinds of calculation. For the LDA exchange, <i>e</i> = −<i>C</i><sub>x</sub>ρ<sup>4/3</sup>, the three rows of derivatives are −(4/3)<i>C</i><sub>x</sub>ρ<sup>1/3</sup>, −(4/9)<i>C</i><sub>x</sub>ρ<sup>−2/3</sup> and (8/27)<i>C</i><sub>x</sub>ρ<sup>−5/3</sup>.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

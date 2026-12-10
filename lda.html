@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The local density approximation – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="An atom is not a uniform gas: its density falls off from the nucleus outwards. The local density approximation (LDA) uses the results for the gas all the…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/lda.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The local density approximation – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/lda.html">
+<meta property="og:description" content="An atom is not a uniform gas: its density falls off from the nucleus outwards. The local density approximation (LDA) uses the results for the gas all the…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The local density approximation</h1>
+    <p>An atom is not a uniform gas: its density falls off from the nucleus outwards. The <em>local density
+    approximation</em> (LDA) uses the results for the gas all the same, in the following way. Space is divided
+    into small volumes. A volume d<i>V</i> at the point <b class="v">r</b> contains ρ(<b class="v">r</b>)&thinsp;d<i>V</i>
+    electrons. Each of them is assigned the exchange–correlation energy that an electron has in a uniform gas of
+    the density ρ(<b class="v">r</b>), which is ε<sub>xc</sub><sup>unif</sup>(ρ) = ε<sub>x</sub>(ρ) +
+    ε<sub>c</sub>(ρ). The contributions of all volumes are added:</p>
+    <p class="eq"><i>E</i><sub>xc</sub><sup>LDA</sup> = <span class="int">∫</span> ρ(<b class="v">r</b>) ε<sub>xc</sub><sup>unif</sup>(ρ(<b class="v">r</b>)) d<b class="v">r</b>.</p>
+    <p>The energy per volume at a point, <i>e</i><sub>xc</sub> = ρ&thinsp;ε<sub>xc</sub><sup>unif</sup>(ρ), is thus
+    calculated from the density at this point and from nothing else. This is what the word local refers to. The
+    figure shows it for three points of the helium atom.</p>
+    <p>The procedure would be justified if the density hardly changed over the distance between neighbouring
+    electrons, <i>r</i><sub>s</sub>. In an atom it changes a great deal: going outwards from each of the three
+    points by its <i>r</i><sub>s</sub>, the density falls to a small fraction of its value (line below the
+    figure). The LDA is therefore used outside the conditions for which it was derived, and how well it works has
+    to be tested. The next pages do this.</p>
+    <p>The LDA contains no parameter that was adjusted to atoms or molecules. Programs offer it under names such
+    as LDA, LSDA or SVWN (S for Slater, who introduced the exchange formula into calculations on atoms and solids,
+    VWN for the fit of the correlation energy).</p>
+  </div>
+  <figure class="fig">
+    <div class="sub">the density ρ(<i>r</i>) of the helium atom (electrons per bohr<sup>3</sup>)</div>
+    <canvas class="plot low" id="cLd" role="img" aria-label="The electron density of the helium atom against the distance from the nucleus, with three points marked"></canvas>
+    <div class="cards" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px">
+      <div class="card"><b class="t" id="ldH0"></b><span class="gasbox" id="ldB0"></span><span id="ldT0"></span></div>
+      <div class="card"><b class="t" id="ldH1"></b><span class="gasbox" id="ldB1"></span><span id="ldT1"></span></div>
+      <div class="card"><b class="t" id="ldH2"></b><span class="gasbox" id="ldB2"></span><span id="ldT2"></span></div>
+    </div>
+    <div class="readout" id="rLd" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>Above: the density of the helium atom with three points (Hartree–Fock density, large basis set of s functions). Below: for each point a uniform electron gas of the same density ρ (the darker, the denser), with its radius <i>r</i><sub>s</sub>, its energy per electron ε<sub>xc</sub>, and the energy per volume <i>e</i><sub>xc</sub> = ρ&thinsp;ε<sub>xc</sub> that the LDA assigns to the point (in <i>E</i><sub>h</sub>&nbsp;bohr<sup>−3</sup>).</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s7.js"></script>
+</body>
+</html>

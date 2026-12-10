@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-test: the functional derivative – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="(a) An early density functional for the kinetic energy, that of Thomas and Fermi, is TTF[ρ] = CF ∫ ρ5/3 dr. What is its functional derivative? (b) At a…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/self-test-derivative.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Self-test: the functional derivative – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/self-test-derivative.html">
+<meta property="og:description" content="(a) An early density functional for the kinetic energy, that of Thomas and Fermi, is TTF[ρ] = CF ∫ ρ5/3 dr. What is its functional derivative? (b) At a…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Self-test: the functional derivative</h1>
+    <div class="selftest">
+      <p>(a) An early density functional for the kinetic energy, that of Thomas and Fermi, is
+      <i>T</i><sub>TF</sub>[ρ] = <i>C</i><sub>F</sub> ∫ ρ<sup>5/3</sup> d<b class="v">r</b>. What is its functional
+      derivative? (b) At a certain point of a molecule the density is 0.10 electrons per cubic bohr. By how much does
+      the LDA exchange energy change if 0.001 electrons are added close to this point? (c) Why does the Hartree
+      potential <i>v</i><sub>H</sub> contain no factor ½ although the Coulomb energy <i>J</i> does? (d) On a grid
+      in one dimension with the spacing <i>h</i>, the energy is ∑ <i>h</i> <i>e</i>(ρ<sub><i>g</i></sub>,
+      ρ′<sub><i>g</i></sub>). In which terms of the sum does the density ρ<sub><i>k</i></sub> at one point occur?
+      (e) Which quantities must a functional of the form ∫ <i>e</i>(ρ, σ) d<b class="v">r</b> deliver at every grid
+      point so that the program can calculate <i>E</i><sub>xc</sub> and <b>V</b><sup>xc</sup>?</p>
+      <details><summary>Show the answer</summary>
+      <p>(a) The functional has the form ∫ <i>e</i>(ρ) d<b class="v">r</b> with <i>e</i>(ρ) =
+      <i>C</i><sub>F</sub>ρ<sup>5/3</sup>, so that its derivative is <i>e</i>′(ρ) = (5/3) <i>C</i><sub>F</sub>
+      ρ<sup>2/3</sup>, taken at the density at the point <b class="v">r</b>. (b) <i>v</i><sub>x</sub> =
+      −(4/3) <i>C</i><sub>x</sub> ρ<sup>1/3</sup> = −0.9847 × 0.4642 = −0.457&nbsp;<i>E</i><sub>h</sub>. The energy changes
+      by 0.001 × (−0.457) = −4.6 × 10<sup>−4</sup>&nbsp;<i>E</i><sub>h</sub>, about
+      −1.2&nbsp;kJ&nbsp;mol<sup>−1</sup>. (c) In <i>J</i> the density occurs twice. If ρ is replaced by ρ + δρ in
+      both places, there are two terms with one δρ. They are equal, and together they cancel the factor ½.
+      (d) In three terms: in the term of the point <i>k</i> itself, and in the terms of the neighbours <i>k</i> − 1
+      and <i>k</i> + 1, whose slopes ρ′ contain ρ<sub><i>k</i></sub> with the factors +1/(2<i>h</i>) and
+      −1/(2<i>h</i>). (e) Three numbers: <i>e</i> for the energy, and ∂<i>e</i>/∂ρ and ∂<i>e</i>/∂σ for the
+      matrix.</p></details>
+    </div>
+  </div>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

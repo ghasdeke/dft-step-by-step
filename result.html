@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The result: the energy of the helium atom – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The calculation of this section ends with E = −2.8267 Eh. For the helium atom the exact energy is known from very accurate solutions of the Schrödinger…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/result.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The result: the energy of the helium atom – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/result.html">
+<meta property="og:description" content="The calculation of this section ends with E = −2.8267 Eh. For the helium atom the exact energy is known from very accurate solutions of the Schrödinger…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The result: the energy of the helium atom</h1>
+    <p>The calculation of this section ends with <i>E</i> = −2.8267&nbsp;<i>E</i><sub>h</sub>. For the helium atom
+    the exact energy is known from very accurate solutions of the Schrödinger equation,
+    −2.9037&nbsp;<i>E</i><sub>h</sub>. The calculated energy is too high by 0.077&nbsp;<i>E</i><sub>h</sub>, about
+    200&nbsp;kJ&nbsp;mol<sup>−1</sup>.</p>
+    <p>This error has two sources, which must be kept apart.</p>
+    <p>The first is the basis set. Two functions cannot describe the orbital exactly. With 14 s functions instead
+    of two, the energy of the LDA is lower by 0.008&nbsp;<i>E</i><sub>h</sub>, and further functions no longer
+    change it. The switch above the plot changes between the two basis sets.</p>
+    <p>What remains with the large basis set, 0.069&nbsp;<i>E</i><sub>h</sub>, is the error of the
+    functional.</p>
+    <p>The figure compares the LDA with three other methods. With the large basis set, the Hartree–Fock energy
+    is too high by 0.042&nbsp;<i>E</i><sub>h</sub>; this difference is the correlation energy as section 1
+    defined it. For this atom the LDA is thus less accurate than Hartree–Fock theory. PBE, a functional that
+    also uses the gradient of the density, and PBE0, a functional that contains a share of the Hartree–Fock
+    exchange (both in section 7), come within about 0.01&nbsp;<i>E</i><sub>h</sub>.</p>
+    <p>Even this is 20 to 30&nbsp;kJ&nbsp;mol<sup>−1</sup>, a large error on the scale of chemistry. The next page
+    shows where the error of the LDA comes from, and the page after the next, why calculations are useful
+    nevertheless.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl"><span class="lab">basis set</span><div class="seg" id="segR5"><button data-v="6-31G" class="on">6-31G (2 functions)</button><button data-v="large">large (14 functions)</button></div></div></div>
+    <div class="sub">error of the energy, <i>E</i> − <i>E</i><sub>exact</sub> (<i>E</i><sub>h</sub>)</div>
+    <canvas class="plot low" id="cR5" role="img" aria-label="Bar chart of the error of the energy of the helium atom for four methods"></canvas>
+    <div class="tablewrap"><table class="data" id="tR5"></table></div>
+    <figcaption><b class="fignum"></b>The energy of the helium atom with four methods, compared with the exact energy. All four calculations run through the cycle of this section; in a Hartree–Fock calculation the exchange matrix takes the place of <b>V</b><sup>xc</sup>, and PBE0 uses a share of both.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s5.js"></script>
+</body>
+</html>

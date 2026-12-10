@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The term from the gradient, derived on a grid – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="One dimension is enough to see where the second term comes from. The points lie on the x axis at the spacing h, and each of them stands for the length h.…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/gradient-grid.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The term from the gradient, derived on a grid – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/gradient-grid.html">
+<meta property="og:description" content="One dimension is enough to see where the second term comes from. The points lie on the x axis at the spacing h, and each of them stands for the length h.…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The term from the gradient, derived on a grid</h1>
+    <p>One dimension is enough to see where the second term comes from. The points lie on the <i>x</i> axis at
+    the spacing <i>h</i>, and each of them stands for the length <i>h</i>. The slope of the density at a point is
+    taken from its two neighbours:</p>
+    <p class="eq"><i>E</i> ≈ <span class="sum"><span>∑</span><span><i>g</i></span></span> <i>h</i> <i>e</i>(ρ<sub><i>g</i></sub>, ρ′<sub><i>g</i></sub>),
+    <span class="eqnote">ρ′<sub><i>g</i></sub> = <span class="frac"><span>ρ<sub><i>g</i>+1</sub> − ρ<sub><i>g</i>−1</sub></span><span>2<i>h</i></span></span>.</span></p>
+    <p>The density ρ<sub><i>k</i></sub> at one point now occurs in three terms of the sum (figure): in its own
+    term, and in the terms of the two neighbours, whose slopes contain it with the factors +1/(2<i>h</i>) and
+    −1/(2<i>h</i>). The partial derivative collects all three; in the terms of the neighbours, the weight <i>h</i> and the
+    factor 1/(2<i>h</i>) give ½:</p>
+    <p class="eq"><span class="nw"><span class="frac"><span>∂<i>E</i></span><span>∂ρ<sub><i>k</i></sub></span></span> = <i>h</i> <span class="bigp">(</span><span class="frac"><span>∂<i>e</i></span><span>∂ρ</span></span><span class="bigp">)</span><sub><i>k</i></sub></span>
+    <span class="nw">+ <span class="frac"><span>1</span><span>2</span></span> <span class="bigp">(</span><span class="frac"><span>∂<i>e</i></span><span>∂ρ′</span></span><span class="bigp">)</span><sub><i>k</i>−1</sub></span>
+    <span class="nw">− <span class="frac"><span>1</span><span>2</span></span> <span class="bigp">(</span><span class="frac"><span>∂<i>e</i></span><span>∂ρ′</span></span><span class="bigp">)</span><sub><i>k</i>+1</sub>.</span></p>
+    <p>Divided by the weight <i>h</i> of the point, the last two terms become −[(∂<i>e</i>/∂ρ′)<sub><i>k</i>+1</sub>
+    − (∂<i>e</i>/∂ρ′)<sub><i>k</i>−1</sub>]/(2<i>h</i>). This is the same quotient of differences as the slope of
+    the density: for an ever finer grid it becomes the derivative of ∂<i>e</i>/∂ρ′ with respect to <i>x</i>. The
+    functional derivative is therefore</p>
+    <p class="eq"><span class="frac"><span>δ<i>E</i></span><span>δρ(<i>x</i>)</span></span> = <span class="frac"><span>∂<i>e</i></span><span>∂ρ</span></span> − <span class="frac"><span>d</span><span>d<i>x</i></span></span> <span class="frac"><span>∂<i>e</i></span><span>∂ρ′</span></span>.</p>
+  </div>
+  <figure class="fig">
+    <svg class="pic" viewBox="0 0 420 196" style="display:block;width:100%;max-width:520px;height:auto;margin:0 auto 14px" role="img" aria-label="Five neighbouring grid points with their densities; raising the density at the middle point changes the slopes at its two neighbours">
+      <path d="M22 160H398" stroke="#555" stroke-width="1.3"/>
+      <g fill="#b4b4b4"><rect x="43" y="40" width="14" height="120"/><rect x="123" y="62" width="14" height="98"/><rect x="283" y="100" width="14" height="60"/><rect x="363" y="116" width="14" height="44"/></g>
+      <rect x="203" y="82" width="14" height="78" fill="#1244b8"/>
+      <rect x="203" y="56" width="14" height="26" fill="#fff" stroke="#1244b8" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+      <path d="M50 40L210 82M210 82L370 116" fill="none" stroke="#333" stroke-width="1.6"/>
+      <path d="M50 40L210 56M210 56L370 116" fill="none" stroke="#1244b8" stroke-width="1.6" stroke-dasharray="6 4"/>
+      <g fill="#333"><circle cx="50" cy="40" r="2.6"/><circle cx="370" cy="116" r="2.6"/><circle cx="210" cy="82" r="2.6"/></g>
+      <circle cx="210" cy="56" r="2.6" fill="#1244b8"/>
+      <g style="font-size:14px"><text x="50" y="178"><tspan font-style="italic">k</tspan> − 2</text><text x="130" y="178"><tspan font-style="italic">k</tspan> − 1</text><text x="210" y="178"><tspan font-style="italic">k</tspan></text><text x="290" y="178"><tspan font-style="italic">k</tspan> + 1</text><text x="370" y="178"><tspan font-style="italic">k</tspan> + 2</text>
+      <text x="118" y="34">slope at <tspan font-style="italic">k</tspan> − 1</text><text x="306" y="76">slope at <tspan font-style="italic">k</tspan> + 1</text><text x="236" y="48" style="text-anchor:start">ρ<tspan font-style="italic" font-size="11" dy="4">k</tspan><tspan dy="-4"> raised</tspan></text>
+      <text x="250" y="193"><tspan font-style="italic">h</tspan></text></g>
+      <path d="M214 189H234M266 189H286" stroke="#555" stroke-width="1.1"/><path d="M210 184V194M290 184V194" stroke="#555" stroke-width="1.1"/>
+    </svg>
+    <div class="cards">
+      <div class="card"><b class="t">term of the point <i>k</i> − 1</b><span class="sym" style="font-size:17px"><i>h</i> <i>e</i>(ρ<sub><i>k</i>−1</sub>, ρ′<sub><i>k</i>−1</sub>)</span>contains ρ<sub><i>k</i></sub> in the slope ρ′<sub><i>k</i>−1</sub>, with the factor +1/(2<i>h</i>)</div>
+      <div class="card new"><b class="t">term of the point <i>k</i></b><span class="sym" style="font-size:17px"><i>h</i> <i>e</i>(ρ<sub><i>k</i></sub>, ρ′<sub><i>k</i></sub>)</span>contains ρ<sub><i>k</i></sub> itself; its slope ρ′<sub><i>k</i></sub> does not contain it</div>
+      <div class="card"><b class="t">term of the point <i>k</i> + 1</b><span class="sym" style="font-size:17px"><i>h</i> <i>e</i>(ρ<sub><i>k</i>+1</sub>, ρ′<sub><i>k</i>+1</sub>)</span>contains ρ<sub><i>k</i></sub> in the slope ρ′<sub><i>k</i>+1</sub>, with the factor −1/(2<i>h</i>)</div>
+    </div>
+    <figcaption><b class="fignum"></b>Above: five neighbouring points of a grid in one dimension, with the density as bars. The slope at a point is that of the line through the values at its two neighbours. If ρ<sub><i>k</i></sub> is raised (dashed), the slope at the point <i>k</i> − 1 becomes larger and the slope at the point <i>k</i> + 1 smaller. Below: the three terms of the sum in which ρ<sub><i>k</i></sub> occurs.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

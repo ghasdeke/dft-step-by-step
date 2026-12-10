@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the shares are constructed – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="For a molecule of two atoms A and B the shares are built from a single number. A point at the distance rA from nucleus A and rB from nucleus B is given…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/becke-shares.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How the shares are constructed – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/becke-shares.html">
+<meta property="og:description" content="For a molecule of two atoms A and B the shares are built from a single number. A point at the distance rA from nucleus A and rB from nucleus B is given…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>How the shares are constructed</h1>
+    <p>For a molecule of two atoms A and B the shares are built from a single number. A point at the distance
+    <i>r</i><sub>A</sub> from nucleus A and <i>r</i><sub>B</sub> from nucleus B is given the number
+    <i>u</i> = (<i>r</i><sub>A</sub> − <i>r</i><sub>B</sub>)/<i>R</i>, where <i>R</i> is the distance between the
+    nuclei. <i>u</i> is −1 at nucleus A, 0 at every point that is equally far from both nuclei, and +1 at
+    nucleus B.</p>
+    <p>The simplest shares would be <i>p</i><sub>A</sub> = ½(1 − <i>u</i>) and <i>p</i><sub>B</sub> = ½(1 + <i>u</i>). They add
+    up to one, and each falls from 1 at its own nucleus to 0 at the other. But they fall evenly all the way. The
+    part of atom A then reaches as far as nucleus B and ends there with a kink (slider at 0), in a region where
+    the grid of atom A is coarse.</p>
+    <p>Becke therefore replaces <i>u</i> by <i>q</i>(<i>u</i>) = (3<i>u</i> − <i>u</i><sup>3</sup>)/2 before the
+    shares are formed. <i>q</i>(<i>u</i>) also runs from −1 to 1, but it is flat at both ends. The replacement
+    can be repeated, with <i>q</i> applied to its own result, and each application makes the shares flatter near
+    the two nuclei and steeper in between (slider). The part of atom A then ends smoothly before nucleus B. After
+    many applications the shares become a step, and the parts have an edge halfway between the nuclei, which a
+    grid of spheres cannot integrate well either. Becke chose three applications.</p>
+    <p>In a molecule with more than two atoms, a function of this kind is formed for every pair of atoms. The
+    functions of an atom are multiplied, and the products are divided by their sum, so that the shares add up to
+    one.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sK">number of applications of <i>q</i>: <span class="val" id="vK"></span></label><input type="range" id="sK" min="0" max="6" step="1" value="3"></div></div>
+    <div class="sub">the shares <i>p</i><sub>A</sub> (blue) and <i>p</i><sub>B</sub> (red)</div>
+    <canvas class="plot half" id="cSh" role="img" aria-label="The shares of the two atoms along the axis of the hydrogen molecule"></canvas>
+    <div class="sub">the density ρ (grey) and its parts <i>p</i><sub>A</sub>ρ (blue) and <i>p</i><sub>B</sub>ρ (red)</div>
+    <canvas class="plot half" id="cShD" role="img" aria-label="The density of the hydrogen molecule along the axis, divided into the parts of the two atoms"></canvas>
+    <div class="readout" id="rSh" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The shares of the two atoms of a hydrogen molecule along the axis through the nuclei (dashed lines; distance 1.4&nbsp;bohr), and the density divided with them, for a chosen number of applications of <i>q</i>.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s3.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An electron that repels itself – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="All functionals described so far share a defect that goes back to section 1. The Coulomb energy J is calculated from the total density and therefore…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/self-interaction.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="An electron that repels itself – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/self-interaction.html">
+<meta property="og:description" content="All functionals described so far share a defect that goes back to section 1. The Coulomb energy J is calculated from the total density and therefore…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>An electron that repels itself</h1>
+    <p>All functionals described so far share a defect that goes back to section 1. The Coulomb energy <i>J</i>
+    is calculated from the total density and therefore contains the repulsion of each electron by its own cloud.
+    In Hartree–Fock theory the exchange energy removes this self-repulsion exactly, because both are calculated
+    from the same orbitals with the same kind of formula.</p>
+    <p>A density functional calculates <i>E</i><sub>x</sub> from ρ and ∇ρ at each point. Nothing connects such a
+    formula with the formula for <i>J</i>, and the two cancel only as far as the functional happens to be
+    accurate.</p>
+    <p>The hydrogen atom is the clearest test. It has one electron, so that there is no repulsion between
+    electrons at all. Its density gives <i>J</i> = 0.3125&nbsp;<i>E</i><sub>h</sub>, and the exact functional
+    gives <i>E</i><sub>x</sub> = −0.3125&nbsp;<i>E</i><sub>h</sub> and <i>E</i><sub>c</sub> = 0 (scheme).</p>
+    <p>The table shows what the LDA and PBE give. With the LDA 0.022&nbsp;<i>E</i><sub>h</sub> of the
+    self-repulsion remain, which is 58&nbsp;kJ&nbsp;mol<sup>−1</sup>. With PBE the sum is almost zero, but for an
+    accidental reason: the exchange energy is too small in magnitude, and a correlation energy that a single
+    electron cannot have makes up for it.</p>
+    <p>What remains of the self-repulsion is called the <em>self-interaction error</em>. In the energy of an
+    atom it can be small. The potential is affected much more, as the next page shows.</p>
+  </div>
+  <figure class="fig">
+    <div class="cards" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:18px">
+      <div class="card"><svg viewBox="0 0 120 64" aria-hidden="true"><circle cx="60" cy="32" r="30" fill="url(#cl)"/><circle cx="60" cy="32" r="3.5" fill="#222"/></svg><b class="t">hydrogen atom</b>one electron</div>
+      <div class="card"><b class="t">Coulomb energy of its density</b><span class="sym"><i>J</i> = +0.3125&nbsp;<i>E</i><sub>h</sub></span>the cloud repels itself</div>
+      <div class="card new"><b class="t">what the functional has to give</b><span class="sym"><i>E</i><sub>xc</sub> = −0.3125&nbsp;<i>E</i><sub>h</sub></span>so that nothing remains</div>
+    </div>
+    <div class="tablewrap"><table class="data" id="tH7"></table></div>
+    <figcaption><b class="fignum"></b>Above: the Coulomb energy of the hydrogen atom and the exchange–correlation energy that has to cancel it. Below: <i>J</i>, <i>E</i><sub>x</sub> and <i>E</i><sub>c</sub> for the exact density of the hydrogen atom, ρ = e<sup>−2<i>r</i></sup>/π, in <i>E</i><sub>h</sub>. The LDA and PBE are used in their form for a single electron, whose spin is not paired (LDA correlation: fit of PW92).</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s7.js"></script>
+</body>
+</html>

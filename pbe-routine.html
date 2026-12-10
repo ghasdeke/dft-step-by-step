@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An example: the routine for the exchange functional of PBE – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The exchange functional of PBE (section 7) has the energy per volume e = exLDA(ρ) Fx(s), with the reduced gradient s = |∇ρ|/(2kFρ). The routine receives σ…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/pbe-routine.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="An example: the routine for the exchange functional of PBE – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/pbe-routine.html">
+<meta property="og:description" content="The exchange functional of PBE (section 7) has the energy per volume e = exLDA(ρ) Fx(s), with the reduced gradient s = |∇ρ|/(2kFρ). The routine receives σ…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>An example: the routine for the exchange functional of PBE</h1>
+    <p>The exchange functional of PBE (section 7) has the energy per volume
+    <i>e</i> = <i>e</i><sub>x</sub><sup>LDA</sup>(ρ) <i>F</i><sub>x</sub>(<i>s</i>), with the reduced gradient
+    <i>s</i> = |∇ρ|/(2<i>k</i><sub>F</sub>ρ). The routine receives σ = |∇ρ|<sup>2</sup>. It therefore works with
+    <i>s</i><sup>2</sup> = σ/(4<i>k</i><sub>F</sub><sup>2</sup>ρ<sup>2</sup>), for which no square root is needed,
+    and treats <i>F</i><sub>x</sub> as a function of <i>s</i><sup>2</sup>. It consists of five lines:</p>
+    <ol>
+      <li><i>s</i><sup>2</sup> = σ/(4<i>k</i><sub>F</sub><sup>2</sup>ρ<sup>2</sup>), with <i>k</i><sub>F</sub> = (3π<sup>2</sup>ρ)<sup>1/3</sup></li>
+      <li><i>F</i><sub>x</sub> = 1 + κ − κ/(1 + μ<i>s</i><sup>2</sup>/κ) and <i>F</i>′<sub>x</sub> = μ/(1 + μ<i>s</i><sup>2</sup>/κ)<sup>2</sup>, with κ = 0.804 and μ = 0.2195</li>
+      <li><i>e</i> = <i>e</i><sub>x</sub><sup>LDA</sup> <i>F</i><sub>x</sub>, with <i>e</i><sub>x</sub><sup>LDA</sup> = −<i>C</i><sub>x</sub>ρ<sup>4/3</sup> and <i>C</i><sub>x</sub> = 0.7386</li>
+      <li>∂<i>e</i>/∂ρ = (4/3) <i>e</i>/ρ − (8/3) <i>e</i><sub>x</sub><sup>LDA</sup> <i>F</i>′<sub>x</sub> <i>s</i><sup>2</sup>/ρ</li>
+      <li>∂<i>e</i>/∂σ = <i>e</i><sub>x</sub><sup>LDA</sup> <i>F</i>′<sub>x</sub>/(4<i>k</i><sub>F</sub><sup>2</sup>ρ<sup>2</sup>)</li>
+    </ol>
+    <p>Lines 1 to 3 are the formulas of section 7. In line 2, <i>F</i>′<sub>x</sub> stands for the derivative of
+    <i>F</i><sub>x</sub> with respect to <i>s</i><sup>2</sup>. Lines 4 and 5 are the two derivatives of line 3;
+    the next two pages show where they come from.</p>
+    <p>In the figure, ρ and <i>s</i> can be chosen. The table shows the number that each line produces.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sI8r">density ρ: <span class="val" id="vI8r"></span></label><input type="range" id="sI8r" min="-4" max="1.5" step="0.05" value="-0.5"></div>
+    <div class="ctl wide"><label for="sI8s">reduced gradient <i>s</i>: <span class="val" id="vI8s"></span></label><input type="range" id="sI8s" min="0" max="3" step="0.05" value="1"></div></div>
+    <div class="tablewrap"><table class="data" id="tI8"></table></div>
+    <div class="readout" id="rI8" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The routine for the exchange functional of PBE, carried out for one grid point. The inputs are the density ρ, in electrons per cubic bohr, and σ = |∇ρ|<sup>2</sup>; σ is set here by way of the reduced gradient <i>s</i>. All values in atomic units. At <i>s</i> = 0 the factor <i>F</i><sub>x</sub> is 1 and <i>e</i> is that of the LDA, but ∂<i>e</i>/∂σ is not zero: it tells how <i>e</i> would change if the density had a gradient.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s8.js"></script>
+</body>
+</html>

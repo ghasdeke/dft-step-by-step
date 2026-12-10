@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The questions of the start page: the calculation – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="What does a DFT calculation have in common with a Hartree–Fock calculation, and what is new? Both describe the electrons by molecular orbitals that are…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/answers.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The questions of the start page: the calculation – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/answers.html">
+<meta property="og:description" content="What does a DFT calculation have in common with a Hartree–Fock calculation, and what is new? Both describe the electrons by molecular orbitals that are…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The questions of the start page: the calculation</h1>
+    <p><b>What does a DFT calculation have in common with a Hartree–Fock calculation, and what is new?</b> Both
+    describe the electrons by molecular orbitals that are built from basis functions, and both find the orbitals
+    in cycles, because the matrix <b>F</b> from which the orbitals are calculated depends on the orbitals. Three
+    terms of the energy are calculated in the same way: the kinetic energy, the attraction to the nuclei and the
+    Coulomb energy <i>J</i>. The difference is one term. Hartree–Fock theory has the exchange energy
+    <i>E</i><sub>x</sub>, calculated from the orbitals; DFT has the exchange–correlation energy
+    <i>E</i><sub>xc</sub>[ρ], calculated from the electron density. In the program this one term brings three new
+    parts: the functional, the grid, and the matrix <b>V</b><sup>xc</sup>, which takes the place of
+    −½<b>K</b>.</p>
+    <p><b>What is a functional, and how is the exchange–correlation energy calculated from the electron
+    density?</b> A functional is a rule that assigns a number to a function; <i>E</i><sub>xc</sub>[ρ] assigns an
+    energy to the electron density. The functionals in use share one form. At every point in space a formula
+    gives an energy per volume <i>e</i> from the density at this point and, in most functionals, from further
+    quantities there, such as the gradient of the density. <i>E</i><sub>xc</sub> is the integral of <i>e</i> over
+    all space. This integral cannot be worked out as a formula, so the program replaces it by a sum over the
+    points of a grid, each with a weight: <i>E</i><sub>xc</sub> ≈ Σ<sub><i>g</i></sub>&thinsp;<i>w</i><sub><i>g</i></sub>&thinsp;<i>e</i>(<b class="v">r</b><sub><i>g</i></sub>).
+    The grid of a molecule is put together from spherical grids around the atoms.</p>
+    <p><b>What is a functional derivative, and where does it enter the calculation?</b> It answers the question
+    of how much <i>E</i><sub>xc</sub> changes when a little density is added at one point. The change is the
+    added number of electrons times a value that depends on the point, <i>v</i><sub>xc</sub>(<b class="v">r</b>);
+    this function is the functional derivative of <i>E</i><sub>xc</sub>. It has the role of a potential in which
+    the electrons move. Its integrals with pairs of basis functions form the matrix <b>V</b><sup>xc</sup>, the
+    part of <b>F</b> that comes from the functional, and through <b>F</b> it determines the orbitals.</p>
+  </div>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

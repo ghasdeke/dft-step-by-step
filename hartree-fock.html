@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Hartree–Fock energy – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="With the terms of the last four pages the energy of Hartree–Fock theory is complete:">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/hartree-fock.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Hartree–Fock energy – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/hartree-fock.html">
+<meta property="og:description" content="With the terms of the last four pages the energy of Hartree–Fock theory is complete:">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The Hartree–Fock energy</h1>
+    <p>With the terms of the last four pages the energy of Hartree–Fock theory is complete:</p>
+    <p class="eq"><i>E</i><sub>HF</sub> = <i>T</i> + <i>V</i><sub>ne</sub> + <i>J</i> + <i>E</i><sub>x</sub> + <i>V</i><sub>nn</sub>.</p>
+    <p>The table lists what each term describes and from what it is calculated. Two terms need only the electron
+    density, and two need the orbitals themselves.</p>
+    <p>The orbitals are not known beforehand. Hartree–Fock theory uses the orbitals for which
+    <i>E</i><sub>HF</sub> is lowest; the last pages of this section recall how they are found.</p>
+    <p>The diagram adds up the terms for a helium atom, which has a single nucleus and therefore no
+    <i>V</i><sub>nn</sub>.</p>
+  </div>
+  <figure class="fig">
+    <div class="tablewrap"><table class="data wrap">
+      <thead><tr><th>term</th><th class="l">what it describes</th><th class="l">calculated from</th></tr></thead>
+      <tbody>
+        <tr><td><i>T</i></td><td class="l">kinetic energy of the electrons</td><td class="l">the orbitals</td></tr>
+        <tr><td><i>V</i><sub>ne</sub></td><td class="l">attraction between the electrons and the nuclei</td><td class="l">the density</td></tr>
+        <tr><td><i>J</i></td><td class="l">Coulomb energy: repulsion within the cloud of the electrons, including the self-repulsion of each electron</td><td class="l">the density</td></tr>
+        <tr><td><i>E</i><sub>x</sub></td><td class="l">exchange energy: removes the self-repulsion and lowers the repulsion between electrons of the same spin</td><td class="l">the orbitals</td></tr>
+        <tr><td><i>V</i><sub>nn</sub></td><td class="l">repulsion between the nuclei</td><td class="l">the positions of the nuclei</td></tr>
+      </tbody>
+    </table></div>
+    <div class="sub" style="margin-top:20px">the terms for a helium atom, added one after the other</div>
+    <canvas class="plot low" id="cHF" role="img" aria-label="The four terms of the Hartree–Fock energy of the helium atom, added one after the other"></canvas>
+    <div class="readout" id="rHF" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>Above: the terms of the Hartree–Fock energy. Below: their values for a helium atom (basis set 6-31G). Each bar starts where the previous one ends, so that the last bar ends at the Hartree–Fock energy <i>E</i><sub>HF</sub>.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/s1.js"></script>
+</body>
+</html>

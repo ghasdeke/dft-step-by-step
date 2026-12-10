@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How accurate are the functionals? – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The accuracy of a functional cannot be derived from its formula. It has to be measured against reference values, which today come mostly from very…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/accuracy.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How accurate are the functionals? – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/accuracy.html">
+<meta property="og:description" content="The accuracy of a functional cannot be derived from its formula. It has to be measured against reference values, which today come mostly from very…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>How accurate are the functionals?</h1>
+    <p>The accuracy of a functional cannot be derived from its formula. It has to be measured against reference
+    values, which today come mostly from very accurate coupled-cluster calculations. The collection used most
+    for the chemistry of the main-group elements is GMTKN55. It consists of 55 sets with 1505 energy differences
+    in all: atomization and reaction energies, barrier heights, energy differences between isomers, and
+    interactions within and between molecules.</p>
+    <p>For each set <i>i</i> the mean absolute deviation MAD<sub><i>i</i></sub> of the functional from the
+    reference values is calculated. The 55 numbers are then combined into one, called WTMAD-2:</p>
+    <p class="eq">WTMAD-2 = <span class="frac"><span>1</span><span><i>N</i></span></span> <span class="sum"><span>∑</span><span><i>i</i></span></span> <i>N</i><sub><i>i</i></sub> <span class="frac"><span>56.84</span><span>|Δ<i>E</i>|<sub><i>i</i></sub></span></span> MAD<sub><i>i</i></sub>.</p>
+    <p><i>N</i><sub><i>i</i></sub> is the number of energy differences in the set, <i>N</i> = 1505 their total
+    number, and |Δ<i>E</i>|<sub><i>i</i></sub> the mean magnitude of the reference energies of the set;
+    56.84&nbsp;kcal&nbsp;mol<sup>−1</sup> is the average of these magnitudes over all sets, as given in the paper
+    that introduced the test set. The division has the
+    effect that a set of weak interactions of a few kJ&nbsp;mol<sup>−1</sup> counts as much as a set of
+    atomization energies of several thousand. The result is given in kcal&nbsp;mol<sup>−1</sup>
+    (1&nbsp;kcal&nbsp;mol<sup>−1</sup> = 4.184&nbsp;kJ&nbsp;mol<sup>−1</sup>). Because of the weights it is a mark
+    for comparing functionals and not the error to be expected for a given reaction.</p>
+    <p>The figure shows it for seven widely used functionals of rungs 2 to 4. On the whole the ladder is
+    confirmed: the best hybrid has less than half the deviation of the GGA. The order of the rungs is not strict,
+    however. B97M-V, a meta-GGA without exact exchange, does better than the hybrid B3LYP.</p>
+    <p>Three things should be kept in mind. All functionals in the figure include a treatment of dispersion;
+    without one the deviations are much larger. The number is an average over many kinds of chemistry, and for
+    one kind the order can be different. And the test set contains no transition metals, for which the errors
+    are larger and the order is less clear.</p>
+    <p class="source">Values from Table 1 of G. Luise <i>et al.</i>, arXiv:2506.14665 (version 6, 2026); test
+    set and WTMAD-2: L. Goerigk <i>et al.</i>, <i>Phys. Chem. Chem. Phys.</i>, 2017, <b>19</b>, 32184–32215.</p>
+  </div>
+  <figure class="fig">
+    <div class="keys"><span class="key"><span class="box" style="background:#b4b4b4"></span>GGA</span><span class="key"><span class="box" style="background:#7a7a7a"></span>meta-GGA</span><span class="key"><span class="box" style="background:#333333"></span>hybrid</span></div>
+    <canvas class="plot" id="cA7" style="aspect-ratio:auto;height:340px" role="img" aria-label="Bar chart of the weighted mean absolute deviation of seven density functionals for the GMTKN55 test set"></canvas>
+    <figcaption><b class="fignum"></b>The weighted mean absolute deviation WTMAD-2 of seven functionals for the test set GMTKN55, in kcal&nbsp;mol<sup>−1</sup>; smaller is better. revPBE, r<sup>2</sup>SCAN and B3LYP with the correction D3 in its variant BJ, M06-2X with D3 in its variant 0; the others contain the VV10 term.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s7.js"></script>
+</body>
+</html>

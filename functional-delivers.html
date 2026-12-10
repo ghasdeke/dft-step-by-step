@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the program needs from the functional – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="For the matrix Vxc the program does not need the potential as a function. As for the LDA, it differentiates the sum over the grid with respect to the…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/functional-delivers.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What the program needs from the functional – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/functional-delivers.html">
+<meta property="og:description" content="For the matrix Vxc the program does not need the potential as a function. As for the LDA, it differentiates the sum over the grid with respect to the…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>What the program needs from the functional</h1>
+    <p>For the matrix <b>V</b><sup>xc</sup> the program does not need the potential as a function. As for the
+    LDA, it differentiates the sum over the grid with respect to the density matrix. Functionals contain the
+    gradient only as its square, σ = |∇ρ|<sup>2</sup>, because the energy cannot depend on the direction in which
+    the density rises. The sum is therefore <i>E</i><sub>xc</sub> ≈ ∑ <i>w</i><sub><i>g</i></sub>
+    <i>e</i>(ρ<sub><i>g</i></sub>, σ<sub><i>g</i></sub>).</p>
+    <p>A change of <i>P</i><sub>μν</sub> by Δ<i>P</i><sub>μν</sub> changes the density by
+    χ<sub>μ</sub>χ<sub>ν</sub>&thinsp;Δ<i>P</i><sub>μν</sub> and its gradient by
+    ∇(χ<sub>μ</sub>χ<sub>ν</sub>)&thinsp;Δ<i>P</i><sub>μν</sub>. The square of the gradient, σ = ∇ρ · ∇ρ, then
+    changes by 2&thinsp;∇ρ · ∇(χ<sub>μ</sub>χ<sub>ν</sub>)&thinsp;Δ<i>P</i><sub>μν</sub>. With the chain rule,</p>
+    <p class="eq"><i>V</i><sub>μν</sub><sup>xc</sup> = <span class="frac"><span>∂<i>E</i><sub>xc</sub></span><span>∂<i>P</i><sub>μν</sub></span></span> ≈ <span class="sum"><span>∑</span><span><i>g</i></span></span> <i>w</i><sub><i>g</i></sub> <span class="bigp">[</span><span class="frac"><span>∂<i>e</i></span><span>∂ρ</span></span> χ<sub>μ</sub>χ<sub>ν</sub> + 2 <span class="frac"><span>∂<i>e</i></span><span>∂σ</span></span> ∇ρ · ∇(χ<sub>μ</sub>χ<sub>ν</sub>)<span class="bigp">]</span>,</p>
+    <p>with everything in the brackets taken at the point <b class="v">r</b><sub><i>g</i></sub>. From the
+    functional the program therefore needs three numbers at every grid point: <i>e</i> for the energy, and
+    ∂<i>e</i>/∂ρ and ∂<i>e</i>/∂σ for the matrix. From the basis functions it needs their values and their
+    gradients at the points. In the LDA, ∂<i>e</i>/∂σ is zero and ∂<i>e</i>/∂ρ is the potential
+    <i>v</i><sub>xc</sub>.</p>
+    <p class="aside">The same matrix follows from ∫ χ<sub>μ</sub> <i>v</i><sub>xc</sub> χ<sub>ν</sub> d<b class="v">r</b>
+    with the functional derivative of the previous page, in which ∂<i>e</i>/∂∇ρ = 2&thinsp;(∂<i>e</i>/∂σ)&thinsp;∇ρ, after an
+    integration by parts. Programs use the form
+    given here because it needs neither the divergence nor second derivatives of the density.</p>
+  </div>
+  <figure class="fig">
+    <div class="machine"><div class="io">ρ, σ = |∇ρ|<sup>2</sup><small>at a grid point</small></div><span class="ar">→</span><div class="box">the functional<small>for example PBE</small></div><span class="ar">→</span><div class="io"><i>e</i>, <span class="nw">∂<i>e</i>/∂ρ</span>, <span class="nw">∂<i>e</i>/∂σ</span><small>at this point</small></div></div>
+    <div class="cards" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px">
+      <div class="card grey"><b class="t">from <i>e</i></b><span class="sym" style="font-size:18px"><i>E</i><sub>xc</sub> ≈ ∑ <i>w</i><sub><i>g</i></sub> <i>e</i><sub><i>g</i></sub></span>the energy</div>
+      <div class="card grey"><b class="t">from ∂<i>e</i>/∂ρ and ∂<i>e</i>/∂σ</b><span class="sym" style="font-size:18px"><b>V</b><sup>xc</sup></span>the matrix</div>
+    </div>
+    <div class="readout" id="rFD" aria-live="polite"></div>
+    <div class="tablewrap" style="margin-top:14px"><table class="data" id="tFD"></table></div>
+    <figcaption><b class="fignum"></b>Above: what a functional of the form ∫ <i>e</i>(ρ, σ) d<b class="v">r</b> delivers to the program at every grid point, and what the three numbers are used for. Below: the exchange–correlation matrix of a helium atom with the functional PBE (basis set 6-31G), from the sum of the text and, for comparison, as the derivative of <i>E</i><sub>xc</sub> with respect to <i>P</i><sub>μν</sub> obtained from two values of the energy.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s4.js"></script>
+</body>
+</html>

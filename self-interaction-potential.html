@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The self-repulsion in the potential – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="An energy is an integral over space, and too much in one region can make up for too little in another. The potential has no such freedom: it acts on the…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/self-interaction-potential.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The self-repulsion in the potential – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/self-interaction-potential.html">
+<meta property="og:description" content="An energy is an integral over space, and too much in one region can make up for too little in another. The potential has no such freedom: it acts on the…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The self-repulsion in the potential</h1>
+    <p>An energy is an integral over space, and too much in one region can make up for too little in another.
+    The potential has no such freedom: it acts on the electron at each point separately.</p>
+    <p>The helium atom shows what this means. Each of its two electrons accounts for half of the density and so
+    for half of the Hartree potential <i>v</i><sub>H</sub>. This half is the repulsion of the electron by its own
+    cloud, and the exchange potential has to take it away. The exact exchange potential of helium is therefore
+    <i>v</i><sub>x</sub> = −½<i>v</i><sub>H</sub>; it is also what the functional derivative of
+    <i>E</i><sub>x</sub> = −½<i>J</i> gives.</p>
+    <p>The LDA has <i>v</i><sub>x</sub><sup>LDA</sup> = −(4/3)<i>C</i><sub>x</sub>ρ<sup>1/3</sup> (section 4).
+    The figure compares the two. The LDA removes too little at every distance, and the further out, the less.
+    The reason is the one met before: far from the nucleus ½<i>v</i><sub>H</sub> becomes 1/<i>r</i>, whereas
+    ρ<sup>1/3</sup> falls off much faster. An electron far from the nucleus is thus repelled by its own cloud
+    almost in full.</p>
+    <p>A potential that is too repulsive raises the orbital energies (table). For helium the exact value, the
+    negative ionization energy, is −0.904&nbsp;<i>E</i><sub>h</sub>; the LDA and PBE give values near
+    −0.57&nbsp;<i>E</i><sub>h</sub>, as section 5 has already found. For the hydrogen atom, whose energy and orbital energy
+    are both −0.5&nbsp;<i>E</i><sub>h</sub> exactly, PBE gives an almost exact energy and an orbital energy that
+    is too high by 0.22&nbsp;<i>E</i><sub>h</sub>.</p>
+  </div>
+  <figure class="fig">
+    <div class="keys"><span class="key"><span class="sw black"></span>½<i>v</i><sub>H</sub>: what has to be removed</span><span class="key"><span class="sw thin"></span>−<i>v</i><sub>x</sub><sup>LDA</sup>: what the LDA removes</span></div>
+    <div class="sub">potentials in the helium atom (<i>E</i><sub>h</sub>)</div>
+    <canvas class="plot low" id="cSp" role="img" aria-label="Half of the Hartree potential of the helium atom and the negative exchange potential of the LDA against the distance from the nucleus"></canvas>
+    <div class="readout" id="rSp" aria-live="polite"></div>
+    <div class="tablewrap" style="margin-top:14px"><table class="data" id="tH7"></table></div>
+    <figcaption><b class="fignum"></b>Above: half of the Hartree potential <i>v</i><sub>H</sub> of the helium atom and the negative of the exchange potential of the LDA, for the Hartree–Fock density (large basis set of s functions); dashed: 1/<i>r</i>. Below: energy and orbital energy of the hydrogen atom (calculations with the program PySCF in which the electron has an orbital of its own) and orbital energy of the helium atom, in <i>E</i><sub>h</sub>, with four methods in a large basis set of s functions.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s7.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A factor from exact conditions: PBE – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The functional of Perdew, Burke and Ernzerhof of 1996 (PBE) was constructed from exact conditions alone, without a parameter fitted to atoms or molecules.…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/pbe-factor.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A factor from exact conditions: PBE – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/pbe-factor.html">
+<meta property="og:description" content="The functional of Perdew, Burke and Ernzerhof of 1996 (PBE) was constructed from exact conditions alone, without a parameter fitted to atoms or molecules.…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>A factor from exact conditions: PBE</h1>
+    <p>The functional of Perdew, Burke and Ernzerhof of 1996 (PBE) was constructed from exact conditions alone,
+    without a parameter fitted to atoms or molecules. Its enhancement factor is</p>
+    <p class="eq"><i>F</i><sub>x</sub><sup>PBE</sup>(<i>s</i>) = 1 + κ − <span class="frac"><span>κ</span><span>1 + μ<i>s</i><sup>2</sup>/κ</span></span>.</p>
+    <p>For small <i>s</i> the fraction is approximately κ − μ<i>s</i><sup>2</sup>, and the factor is
+    1 + μ<i>s</i><sup>2</sup>. For large <i>s</i> the fraction vanishes, and the factor approaches 1 + κ (figure).
+    One condition fixes each of the two constants.</p>
+    <p><b>μ = 0.2195.</b> For a gas whose density varies only slightly, the LDA is known to give the change of
+    <i>E</i><sub>xc</sub> accurately. In PBE the gradient terms of exchange and of correlation are both
+    proportional to <i>s</i><sup>2</sup> in this case and have opposite signs: the exchange energy becomes more
+    negative, the correlation energy less negative. μ is the value for which the two cancel, so that PBE agrees
+    with the LDA for such a density.</p>
+    <p><b>κ = 0.804.</b> Lieb and Oxford proved in 1981 that the exchange energy of no density can be more
+    negative than 2.273 times the expression −<i>C</i><sub>x</sub>&thinsp;∫&thinsp;ρ<sup>4/3</sup>&thinsp;d<b class="v">r</b>.
+    PBE makes sure of this by staying within the bound at every point. The bound also has to hold when all
+    electrons have the same spin. The exchange energy per volume of the LDA is then
+    −2<sup>1/3</sup><i>C</i><sub>x</sub>ρ<sup>4/3</sup>, because exchange acts only between electrons of the same
+    spin. The enhancement factor must therefore not exceed 2.273/2<sup>1/3</sup> = 1.804.</p>
+    <p>Up to <i>s</i> ≈ 2, the range that contains about nine tenths of the electrons of an atom, the result
+    differs little from the factor of B88 (grey), although the two were obtained in quite different ways.</p>
+    <p class="source">J. P. Perdew, K. Burke and M. Ernzerhof, <i>Phys. Rev. Lett.</i>, 1996, <b>77</b>,
+    3865–3868; E. H. Lieb and S. Oxford, <i>Int. J. Quantum Chem.</i>, 1981, <b>19</b>, 427–439.</p>
+  </div>
+  <figure class="fig">
+    <div class="keys"><span class="key"><span class="sw c"></span>PBE</span><span class="key"><span class="sw dash"></span>the two conditions</span><span class="key"><span class="sw grey"></span>B88</span></div>
+    <div class="sub">enhancement factor <i>F</i><sub>x</sub>(<i>s</i>)</div>
+    <canvas class="plot" id="cP7" role="img" aria-label="The enhancement factor of the PBE exchange functional against the reduced gradient s, with its behaviour for small and for large s and the factor of B88 for comparison"></canvas>
+    <div class="readout" id="rP7" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The enhancement factor <i>F</i><sub>x</sub>(<i>s</i>) of PBE and the two conditions that fix its constants (dashed): the form 1 + μ<i>s</i><sup>2</sup> for small <i>s</i> and the limit 1 + κ for large <i>s</i>. Grey: the factor of B88, which keeps rising.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s7.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A factor with one fitted parameter: B88 – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Becke&#x27;s exchange functional of 1988 (B88; it is the B of BLYP and B3LYP) has the enhancement factor">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/one-parameter.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A factor with one fitted parameter: B88 – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/one-parameter.html">
+<meta property="og:description" content="Becke&#x27;s exchange functional of 1988 (B88; it is the B of BLYP and B3LYP) has the enhancement factor">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>A factor with one fitted parameter: B88</h1>
+    <p>Becke's exchange functional of 1988 (B88; it is the B of BLYP and B3LYP) has the enhancement factor</p>
+    <p class="eq"><i>F</i><sub>x</sub><sup>B88</sup>(<i>s</i>) = 1 + <span class="frac"><span>β</span><span><i>C</i></span></span> <span class="frac"><span><i>x</i><sup>2</sup></span><span>1 + 6β<i>x</i> arsinh <i>x</i></span></span>,
+    <span class="eqnote"><i>x</i> = 7.796 <i>s</i>, <i>C</i> = 0.9305.</span></p>
+    <p>Becke wrote his functional for the electrons of each spin separately. In this form the reduced gradient is
+    <i>x</i>, which differs from <i>s</i> only by the constant factor 7.796, and the constant of the LDA exchange
+    is <i>C</i> = 2<sup>1/3</sup><i>C</i><sub>x</sub>.</p>
+    <p>The form answers two requirements. For small gradients the correction is β<i>x</i><sup>2</sup>/<i>C</i>:
+    it begins with the square of the gradient, the quantity σ that a GGA receives. For large gradients the
+    denominator slows the growth down, and in a particular way. Far from an atom the exact exchange energy per
+    electron is −1/(2<i>r</i>); for helium this was shown on the page about the exchange energy of an atom. With
+    the denominator 1 + 6β<i>x</i>&thinsp;arsinh&thinsp;<i>x</i> the functional gives the same for every density
+    that falls off exponentially.</p>
+    <p>One number remains open: β, which sets the size of the correction. With β = 0 the functional is the LDA.
+    Becke chose β = 0.0042, the value for which the exchange energies of the six noble-gas atoms from helium to
+    radon agree best with the exact values of Hartree–Fock theory.</p>
+    <p>In the figure β can be varied, and the functional is evaluated for the helium and the beryllium atom.
+    Close to Becke's value both exchange energies are right to within half a per cent, although beryllium was
+    not among the atoms of the fit.</p>
+    <p class="source">A. D. Becke, <i>Phys. Rev. A</i>, 1988, <b>38</b>, 3098–3100.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sB7">parameter β: <span class="val" id="vB7"></span></label><input type="range" id="sB7" min="0" max="0.008" step="0.0001" value="0.0042"></div></div>
+    <div class="sub">relative deviation of <i>E</i><sub>x</sub><sup>B88</sup> from the exact <i>E</i><sub>x</sub> (per cent); negative: magnitude too small</div>
+    <div class="keys"><span class="key"><span class="sw thin"></span>helium</span><span class="key"><span class="sw red"></span>beryllium</span></div>
+    <canvas class="plot low" id="cB7" role="img" aria-label="Relative deviation of the B88 exchange energy of helium and beryllium from the exact value as a function of the parameter beta"></canvas>
+    <div class="tablewrap"><table class="data" id="tB7"></table></div>
+    <figcaption><b class="fignum"></b>The exchange energy <i>E</i><sub>x</sub> of the helium and the beryllium atom with the B88 functional as a function of the parameter β, for the Hartree–Fock densities (large basis sets of s functions). The dashed line marks Becke's value. Energies in <i>E</i><sub>h</sub>.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s7.js"></script>
+</body>
+</html>

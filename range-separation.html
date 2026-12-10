@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exact exchange that depends on the distance – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="A fixed fraction a is a compromise between two errors that belong to different distances. The benefit of the density functionals concerns electrons that…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/range-separation.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exact exchange that depends on the distance – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/range-separation.html">
+<meta property="og:description" content="A fixed fraction a is a compromise between two errors that belong to different distances. The benefit of the density functionals concerns electrons that…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Exact exchange that depends on the distance</h1>
+    <p>A fixed fraction <i>a</i> is a compromise between two errors that belong to different distances. The
+    benefit of the density functionals concerns electrons that are close together, in the same bond. The
+    self-repulsion matters most at large distances. An electron far from a neutral molecule should feel the
+    potential −1/<i>r</i>, because the nuclei and the other electrons together carry the charge +1. In the
+    calculation <i>v</i><sub>ne</sub> and <i>v</i><sub>H</sub> together are the potential of a neutral object,
+    since <i>v</i><sub>H</sub> includes the electron itself, and it is left to the exchange potential to supply
+    −1/<i>r</i>. Exact exchange does so. The density functionals supply almost nothing at such distances, as was
+    seen for helium, and a hybrid supplies −<i>a</i>/<i>r</i>.</p>
+    <p><em>Range-separated hybrids</em> therefore let the fraction of exact exchange depend on the distance
+    <i>r</i><sub>12</sub> between two electrons. The repulsion 1/<i>r</i><sub>12</sub> is divided into two
+    parts,</p>
+    <p class="eq"><span class="frac"><span>1</span><span><i>r</i><sub>12</sub></span></span> = <span class="frac"><span>erfc(ω<i>r</i><sub>12</sub>)</span><span><i>r</i><sub>12</sub></span></span> + <span class="frac"><span>erf(ω<i>r</i><sub>12</sub>)</span><span><i>r</i><sub>12</sub></span></span>.</p>
+    <p>Here erf is the error function, which rises smoothly from 0 at <i>r</i><sub>12</sub> = 0 to 1 at large
+    <i>r</i><sub>12</sub> (black curve in the figure), and erfc = 1 − erf. The first part is the repulsion at
+    short distances, the second the repulsion at long distances, and the parameter ω sets the distance, about
+    1/ω, at which the one passes into the other. The exchange energy is calculated for the two parts separately:
+    exactly, from the orbitals, for the one, and with a density functional for the other. The error function is
+    used because the two-electron integrals over Gaussian functions can still be calculated by formulas with
+    it.</p>
+    <p>ωB97X-V and ωB97M-V use exact exchange alone at long range, CAM-B3LYP 65 per cent of it. This improves reaction barriers and the
+    description of processes in which charge moves over a long distance. HSE06 does the reverse and uses exact
+    exchange at short range only. It is meant for solids, in which exact exchange over long distances is
+    expensive to calculate and is in any case weakened by the other electrons.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sR7">ω of the black curve: <span class="val" id="vR7"></span></label><input type="range" id="sR7" min="0.05" max="1" step="0.01" value="0.4"></div></div>
+    <div class="keys"><span class="key"><span class="sw black"></span>erf(ω<i>r</i><sub>12</sub>)</span><span class="key"><span class="sw d"></span>PBE0</span><span class="key"><span class="sw c"></span>HSE06</span><span class="key"><span class="sw thin"></span>CAM-B3LYP</span><span class="key"><span class="sw red"></span>ωB97X-V</span></div>
+    <div class="sub">fraction of exact exchange as a function of <i>r</i><sub>12</sub></div>
+    <canvas class="plot" id="cR7" role="img" aria-label="The fraction of exact exchange as a function of the distance between two electrons for several hybrid functionals"></canvas>
+    <figcaption><b class="fignum"></b>The fraction of exact exchange as a function of the distance <i>r</i><sub>12</sub> between two electrons. PBE0: 0.25 at all distances. HSE06: 0.25&nbsp;erfc(0.11&nbsp;<i>r</i><sub>12</sub>). CAM-B3LYP: 0.19 + 0.46&nbsp;erf(0.33&nbsp;<i>r</i><sub>12</sub>). ωB97X-V: 0.167 + 0.833&nbsp;erf(0.30&nbsp;<i>r</i><sub>12</sub>). Distances in bohr. Black: the function erf(ω<i>r</i><sub>12</sub>) for the chosen ω.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s7.js"></script>
+</body>
+</html>

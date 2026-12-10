@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Coulomb matrix – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The double sum for the Coulomb energy is carried out in two steps. The inner sum, over κ and λ, is given a symbol of its own:">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/coulomb.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Coulomb matrix – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/coulomb.html">
+<meta property="og:description" content="The double sum for the Coulomb energy is carried out in two steps. The inner sum, over κ and λ, is given a symbol of its own:">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The Coulomb matrix</h1>
+    <p>The double sum for the Coulomb energy is carried out in two steps. The inner sum, over κ and λ, is given a
+    symbol of its own:</p>
+    <p class="eq"><i>J</i><sub>μν</sub> = <span class="sum"><span>∑</span><span>κλ</span></span> <i>P</i><sub>κλ</sub> (μν|κλ),
+    <span class="eqnote"><i>J</i> = <span class="frac"><span>1</span><span>2</span></span> <span class="sum"><span>∑</span><span>μν</span></span> <i>P</i><sub>μν</sub> <i>J</i><sub>μν</sub>.</span></p>
+    <p>The numbers <i>J</i><sub>μν</sub> form the <em>Coulomb matrix</em> <b>J</b>; the italic <i>J</i> without
+    indices remains the Coulomb energy. In the inner sum the products χ<sub>κ</sub>χ<sub>λ</sub> with their
+    factors <i>P</i><sub>κλ</sub> add up to the electron density. The element <i>J</i><sub>μν</sub> is therefore
+    the repulsion between the cloud χ<sub>μ</sub>χ<sub>ν</sub> and the whole electron density (figure).</p>
+    <p><b>J</b> is the matrix with which the Coulomb energy enters the matrix <b>F</b> of section 1, as <b>h</b>
+    is the one for <i>T</i><sub>s</sub> + <i>V</i><sub>ne</sub>. There are two differences. <b>h</b> is
+    calculated once, whereas <b>J</b> contains the density matrix and has to be calculated again whenever the
+    orbitals change. And the energy contains ∑&thinsp;<i>P</i><sub>μν</sub><i>J</i><sub>μν</sub> with the factor ½,
+    whereas <b>F</b> contains <b>J</b> without it; section 4 gives the reason.</p>
+  </div>
+  <figure class="fig">
+    <div class="picrow">
+      <div class="pic"><svg viewBox="0 0 120 64" aria-hidden="true"><ellipse cx="60" cy="32" rx="30" ry="20" fill="url(#cl)"/></svg>one product χ<sub>μ</sub>χ<sub>ν</sub></div>
+      <div class="mid"><svg viewBox="0 0 120 30" aria-hidden="true"><path d="M44 15H10" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/><path d="M76 15H110" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/></svg>repulsion <i>J</i><sub>μν</sub></div>
+      <div class="pic"><svg viewBox="0 0 120 64" aria-hidden="true"><ellipse cx="60" cy="32" rx="56" ry="30" fill="url(#cl)"/><circle cx="60" cy="32" r="2.6" fill="#000"/></svg>the whole density ρ</div>
+    </div>
+    <div class="mxrow" id="mJ" style="margin-top:18px"></div>
+    <div class="readout" id="rJm" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>Above: the meaning of an element of the Coulomb matrix. Below: the Coulomb matrix <b>J</b> of a helium atom in hartree, one of its elements written out with the two-electron integrals of the previous page, and the Coulomb energy <i>J</i> (calculation with the LDA, basis set 6-31G).</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s2.js"></script>
+</body>
+</html>

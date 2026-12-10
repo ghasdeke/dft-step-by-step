@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learned functionals: smoothness – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="A formula such as that of PBE consists of a few simple operations, and its value changes evenly with its inputs. A network is a sum of very many steps…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/learned-smoothness.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Learned functionals: smoothness – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/learned-smoothness.html">
+<meta property="og:description" content="A formula such as that of PBE consists of a few simple operations, and its value changes evenly with its inputs. A network is a sum of very many steps…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Learned functionals: smoothness</h1>
+    <p>A formula such as that of PBE consists of a few simple operations, and its value changes evenly with its
+    inputs. A network is a sum of very many steps whose parameters were fitted. Its form does not exclude small
+    ripples.</p>
+    <p>The small network of the earlier pages shows the effect. Its deviation from <i>F</i><sub>x</sub> is small,
+    but it changes its sign several times between <i>s</i> = 0 and <i>s</i> = 3 (figure).</p>
+    <p>Ripples of this kind matter where small differences of energies are used: in geometry optimizations and
+    vibrational frequencies, and for the number of grid points that are needed. The authors of Skala report that
+    their functional is slightly less smooth than conventional functionals, to an extent that they consider
+    acceptable.</p>
+  </div>
+  <figure class="fig">
+    <div class="keys"><span class="key"><span class="sw blue"></span>network with two steps</span><span class="key"><span class="sw red"></span>network with three steps</span></div>
+    <canvas class="plot low" id="cR8" role="img" aria-label="The difference between two small neural networks and the enhancement factor of PBE against the reduced gradient; both differences oscillate about zero"></canvas>
+    <figcaption><b class="fignum"></b>The difference between the small networks of the page “What a neural network is” and the enhancement factor <i>F</i><sub>x</sub> of PBE, which they were fitted to. Note the scale: the differences are below 0.006, and <i>F</i><sub>x</sub> itself lies between 1 and 1.6.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s8.js"></script>
+</body>
+</html>

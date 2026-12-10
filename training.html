@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a functional is trained – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="To train a functional means to find its parameters. This needs reference data: for many molecules, energy differences ΔEkref such as reaction energies,…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/training.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How a functional is trained – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/training.html">
+<meta property="og:description" content="To train a functional means to find its parameters. This needs reference data: for many molecules, energy differences ΔEkref such as reaction energies,…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>How a functional is trained</h1>
+    <p>To train a functional means to find its parameters. This needs reference data: for many molecules, energy
+    differences Δ<i>E</i><sub><i>k</i></sub><sup>ref</sup> such as reaction energies, taken from accurate
+    calculations. With a given set of parameters <i>p</i><sub>1</sub>, <i>p</i><sub>2</sub>, … the same energy
+    differences are calculated with the functional, Δ<i>E</i><sub><i>k</i></sub>. The quantity to be made small
+    is the sum of the squared deviations,</p>
+    <p class="eq"><i>D</i>(<i>p</i><sub>1</sub>, <i>p</i><sub>2</sub>, …) = <span class="sum"><span>∑</span><span><i>k</i></span></span> <span class="bigp">(</span>Δ<i>E</i><sub><i>k</i></sub> − Δ<i>E</i><sub><i>k</i></sub><sup>ref</sup><span class="bigp">)</span><sup>2</sup>.</p>
+    <p><i>D</i> is a function of the parameters. Its partial derivative ∂<i>D</i>/∂<i>p</i><sub><i>i</i></sub>
+    tells how <i>D</i> changes when the parameter <i>p</i><sub><i>i</i></sub> is raised. Every parameter is
+    therefore changed a little in the direction in which <i>D</i> falls,</p>
+    <p class="eq"><i>p</i><sub><i>i</i></sub> → <i>p</i><sub><i>i</i></sub> − η <span class="frac"><span>∂<i>D</i></span><span>∂<i>p</i><sub><i>i</i></sub></span></span>,</p>
+    <p>with a small positive number η, and this is repeated many thousands of times (scheme). The derivatives
+    with respect to all parameters are obtained by automatic differentiation, applied to the whole calculation
+    of <i>D</i>.</p>
+    <p>The procedure is that of the geometry optimization in section 6, with the parameters in the place of the
+    positions of the nuclei and <i>D</i> in the place of the energy (table).</p>
+  </div>
+  <figure class="fig">
+    <div class="cycle long">
+      <div class="st"><b>1</b>the parameters <i>p</i></div>
+      <div class="st"><b>2</b>the energy differences Δ<i>E</i><sub><i>k</i></sub></div>
+      <div class="st"><b>3</b>the deviation <i>D</i></div>
+      <div class="st"><b>4</b>∂<i>D</i>/∂<i>p</i><sub><i>i</i></sub> for every parameter</div>
+      <div class="st"><b>5</b>new parameters <i>p</i><sub><i>i</i></sub> − η ∂<i>D</i>/∂<i>p</i><sub><i>i</i></sub></div>
+      <div class="back">repeated until <i>D</i> no longer falls</div>
+    </div>
+    <div class="tablewrap" style="margin-top:18px"><table class="data wrap">
+      <thead><tr><th class="l"></th><th class="l">geometry optimization (section 6)</th><th class="l">training</th></tr></thead>
+      <tbody>
+        <tr><td class="l">what is varied</td><td class="l">the positions <i>R</i> of the nuclei</td><td class="l">the parameters <i>p</i></td></tr>
+        <tr><td class="l">what is made small</td><td class="l">the energy <i>E</i></td><td class="l">the deviation <i>D</i></td></tr>
+        <tr><td class="l">what shows the direction</td><td class="l">the gradient d<i>E</i>/d<i>R</i></td><td class="l">the derivatives ∂<i>D</i>/∂<i>p</i><sub><i>i</i></sub></td></tr>
+        <tr><td class="l">the end</td><td class="l">the gradient is nearly zero</td><td class="l"><i>D</i> no longer falls</td></tr>
+      </tbody></table></div>
+    <figcaption><b class="fignum"></b>Above: the cycle of the training. Below: the training compared with a geometry optimization.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

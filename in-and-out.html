@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What goes in and what comes out – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="A DFT calculation answers the same question as a Hartree–Fock calculation: given the nuclei and the number of electrons, what is the energy of the…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/in-and-out.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What goes in and what comes out – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/in-and-out.html">
+<meta property="og:description" content="A DFT calculation answers the same question as a Hartree–Fock calculation: given the nuclei and the number of electrons, what is the energy of the…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>What goes in and what comes out</h1>
+    <p>A DFT calculation answers the same question as a Hartree–Fock calculation: given the nuclei and the number
+    of electrons, what is the energy of the molecule, and how are its electrons distributed?</p>
+    <p>Most of the input is the same as well: the nuclei with their charges and positions, the number of electrons,
+    and a basis set, the set of functions from which the molecular orbitals are built. Two items are new. The
+    <em>functional</em> is the rule by which one part of the energy is calculated from the electron density; it has
+    a name such as LDA, PBE or B3LYP. The <em>grid</em> is a set of points in space at which the program evaluates
+    the electron density. Most programs set it up themselves.</p>
+    <p>The output is the energy, the electron density, and the molecular orbitals with their energies. Quantities
+    such as reaction energies, bond lengths and vibrational frequencies are derived from these.</p>
+    <p>These pages follow two calculations in full, a helium atom and a hydrogen molecule. Both have two electrons
+    in one molecular orbital, so that every matrix of the calculation is small enough to be shown.</p>
+  </div>
+  <figure class="fig">
+    <div class="schemelab">Input</div>
+    <div class="cards five">
+      <div class="card grey"><svg viewBox="0 0 120 64" aria-hidden="true"><path d="M46 36H74" stroke="#555" stroke-width="1.3" stroke-dasharray="3 3"/><circle cx="38" cy="36" r="6.5" fill="#222"/><circle cx="82" cy="36" r="6.5" fill="#222"/><text x="38" y="21">+1</text><text x="82" y="21">+1</text><text x="60" y="54" font-style="italic">R</text></svg><b class="t">nuclei</b>charges and positions</div>
+      <div class="card grey"><svg viewBox="0 0 120 64" aria-hidden="true"><circle cx="45" cy="32" r="9" fill="#1244b8"/><circle cx="75" cy="32" r="9" fill="#1244b8"/><path d="M40.5 32h9M70.5 32h9" stroke="#fff" stroke-width="2"/></svg><b class="t">electrons</b>their number</div>
+      <div class="card grey"><svg viewBox="0 0 120 64" aria-hidden="true"><path d="M8 52H112" stroke="#555" stroke-width="1.3"/><path d="M22 52C33 52 33 12 40 12C47 12 47 52 58 52M10 52C28 52 30 34 40 34C50 34 52 52 70 52M62 52C73 52 73 12 80 12C87 12 87 52 98 52M50 52C68 52 70 34 80 34C90 34 92 52 110 52" fill="none" stroke="#1244b8" stroke-width="1.6"/><circle cx="40" cy="52" r="3.5" fill="#222"/><circle cx="80" cy="52" r="3.5" fill="#222"/></svg><b class="t">basis set</b>functions for the molecular orbitals</div>
+      <div class="card new"><svg viewBox="0 0 120 64" aria-hidden="true"><rect x="24" y="15" width="72" height="34" rx="9" fill="#fff" stroke="#1244b8" stroke-width="1.8"/><text x="60" y="38" style="font-size:18px">PBE</text></svg><b class="t">functional</b>new in DFT</div>
+      <div class="card new"><svg viewBox="0 0 120 64" aria-hidden="true"><g fill="none" stroke="#1244b8" stroke-width="3" stroke-linecap="round"><circle cx="42" cy="32" r="8" stroke-dasharray="0 6.283"/><circle cx="42" cy="32" r="17" stroke-dasharray="0 8.901"/><circle cx="78" cy="32" r="8" stroke-dasharray="0 6.283"/><circle cx="78" cy="32" r="17" stroke-dasharray="0 8.901"/></g><circle cx="42" cy="32" r="3" fill="#222"/><circle cx="78" cy="32" r="3" fill="#222"/></svg><b class="t">grid</b>new in DFT</div>
+    </div>
+    <div class="flowarrow">↓</div>
+    <div class="stage"><b>The calculation</b>Sections 2 to 5 go through it step by step.</div>
+    <div class="flowarrow">↓</div>
+    <div class="schemelab">Output</div>
+    <div class="cards">
+      <div class="card"><svg viewBox="0 0 120 64" aria-hidden="true"><text x="60" y="43" style="font-size:32px;font-style:italic">E</text></svg><b class="t">energy</b><span class="num" id="ioE"></span></div>
+      <div class="card"><svg viewBox="0 0 120 64" aria-hidden="true"><ellipse cx="48" cy="32" rx="32" ry="27" fill="url(#cl)"/><ellipse cx="72" cy="32" rx="32" ry="27" fill="url(#cl)"/><circle cx="48" cy="32" r="2.6" fill="#000"/><circle cx="72" cy="32" r="2.6" fill="#000"/></svg><b class="t">electron density</b><span class="num" id="ioN"></span></div>
+      <div class="card"><svg viewBox="0 0 120 64" aria-hidden="true"><path d="M36 46H84M36 18H84" stroke="#222" stroke-width="1.6"/><path d="M54 55V37M50.5 41.5L54 37l3.5 4.5M66 37V55M62.5 50.5L66 55l3.5-4.5" fill="none" stroke="#1244b8" stroke-width="1.7"/></svg><b class="t">molecular orbitals and their energies</b><span class="num" id="ioO"></span></div>
+    </div>
+    <figcaption><b class="fignum"></b>The input and the output of a DFT calculation. The numbers are those of the hydrogen molecule of the previous page at a distance of 1.4&nbsp;bohr between the nuclei (functional PBE, basis set 6-31G): the energy of the molecule, the number of electrons that its density contains, and the energy of the occupied molecular orbital.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/s1.js"></script>
+</body>
+</html>

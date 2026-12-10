@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-test: the calculation – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="(a) The finished LDA calculation on helium gives ∑ Pμνhμν = −3.8637, a Coulomb energy of 2.0187 and Exc = −0.9817 Eh; the energy of the occupied orbital…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/self-test-scf.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Self-test: the calculation – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/self-test-scf.html">
+<meta property="og:description" content="(a) The finished LDA calculation on helium gives ∑ Pμνhμν = −3.8637, a Coulomb energy of 2.0187 and Exc = −0.9817 Eh; the energy of the occupied orbital…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Self-test: the calculation</h1>
+    <div class="selftest">
+      <p>(a) The finished LDA calculation on helium gives ∑ <i>P</i><sub>μν</sub><i>h</i><sub>μν</sub> = −3.8637,
+      a Coulomb energy of 2.0187 and <i>E</i><sub>xc</sub> = −0.9817&nbsp;<i>E</i><sub>h</sub>; the energy of the
+      occupied orbital is −0.5564&nbsp;<i>E</i><sub>h</sub>. What is the energy of the atom, and what is the sum of
+      the orbital energies of the two electrons? (b) The calculation is repeated with the PBE functional, which
+      uses the gradient of the density. Which parts of the preparation and which of the five steps change?
+      (c) The number of grid points is doubled. Which stored quantities grow, and which steps take longer?
+      (d) A cycle began with <i>P</i><sub>22</sub> = 0.5089, and its new orbital gives
+      <i>P</i><sub>22</sub> = 0.5815. Which value does the next cycle start from if the density matrices are
+      mixed with a share of 10 per cent of the old one?</p>
+      <details><summary>Show the answer</summary>
+      <p>(a) <i>E</i> = −3.8637 + 2.0187 − 0.9817 = −2.8267&nbsp;<i>E</i><sub>h</sub>. The sum of the orbital
+      energies is 2 × (−0.5564) = −1.1128&nbsp;<i>E</i><sub>h</sub>, which is not the energy of the atom.
+      (b) Preparation: the gradients of the basis functions at the grid points are stored as well. Step 1:
+      σ<sub><i>g</i></sub> is calculated together with the density. Step 2: a different formula, which also
+      returns ∂<i>e</i>/∂σ. Step 3: the sum for <b>V</b><sup>xc</sup> has a second term. The integrals, the
+      Coulomb matrix, the formula for the energy in step 4 and all of step 5 are unchanged. (c) The lists of the
+      points and weights and the table of the basis functions at the grid points double in size. Steps 1 and 2
+      and the sums over the grid for <b>V</b><sup>xc</sup> in step 3 and for <i>E</i><sub>xc</sub> in step 4 take
+      twice as long. The integrals, the Coulomb matrix and the solution for the orbitals are not affected.
+      (d) 0.9 × 0.5815 + 0.1 × 0.5089 = 0.5742.</p></details>
+    </div>
+  </div>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

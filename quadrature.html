@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numerical integration: points and weights – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="In a numerical integration the integrand is evaluated at chosen points rg, and the values are added up, each multiplied by a weight wg:">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/quadrature.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Numerical integration: points and weights – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/quadrature.html">
+<meta property="og:description" content="In a numerical integration the integrand is evaluated at chosen points rg, and the values are added up, each multiplied by a weight wg:">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Numerical integration: points and weights</h1>
+    <p>In a numerical integration the integrand is evaluated at chosen points
+    <b class="v">r</b><sub><i>g</i></sub>, and the values are added up, each multiplied by a weight
+    <i>w</i><sub><i>g</i></sub>:</p>
+    <p class="eq"><i>E</i><sub>xc</sub> = <span class="int">∫</span> <i>e</i>(ρ(<b class="v">r</b>)) d<b class="v">r</b> ≈ <span class="sum"><span>∑</span><span><i>g</i></span></span> <i>w</i><sub><i>g</i></sub> <i>e</i>(ρ<sub><i>g</i></sub>),
+    <span class="eqnote">ρ<sub><i>g</i></sub> = ρ(<b class="v">r</b><sub><i>g</i></sub>).</span></p>
+    <p>The weight of a point is the volume for which the point stands. The points together with their weights are
+    called the <em>grid</em>.</p>
+    <p>The figure shows the simplest case, the exchange energy of the helium atom. In an atom the integrand
+    depends only on the distance <i>r</i> from the nucleus. A point at the distance
+    <i>r</i><sub><i>g</i></sub> then stands for a spherical shell with the radius <i>r</i><sub><i>g</i></sub> and
+    the thickness Δ<i>r</i>, whose volume is 4π<i>r</i><sub><i>g</i></sub><sup>2</sup>&thinsp;Δ<i>r</i>. In the
+    figure the factor 4π<i>r</i><sup>2</sup> is drawn as part of the integrand. Every point then stands for an
+    interval of the width Δ<i>r</i>, and the sum is the total area of the rectangles.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sQn">number of points: <span class="val" id="vQn"></span></label><input type="range" id="sQn" min="4" max="40" step="1" value="8"></div></div>
+    <canvas class="plot low" id="cQs" role="img" aria-label="The integrand of the exchange energy of the helium atom, with equally spaced points and the rectangles for which they stand"></canvas>
+    <div class="readout" id="rQs" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The integrand of the LDA exchange energy of a helium atom, 4π<i>r</i><sup>2</sup><i>e</i><sub>x</sub>(<i>r</i>) (grey curve), evaluated at equally spaced points between 0 and 6&nbsp;bohr. Each rectangle has the width Δ<i>r</i> of the interval for which its point stands and the height of the integrand at the point.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s3.js"></script>
+</body>
+</html>

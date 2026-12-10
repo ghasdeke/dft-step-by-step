@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basis functions – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Section 1 gave the terms of the energy as integrals over the orbitals and the density. A program does not evaluate them in this form. It writes the…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/basis.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Basis functions – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/basis.html">
+<meta property="og:description" content="Section 1 gave the terms of the energy as integrals over the orbitals and the density. A program does not evaluate them in this form. It writes the…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Basis functions</h1>
+    <p>Section 1 gave the terms of the energy as integrals over the orbitals and the density. A program does not
+    evaluate them in this form. It writes the orbitals as sums of fixed functions, and the terms of the energy
+    then become sums over integrals that are calculated once. This section goes through the terms that DFT shares
+    with Hartree–Fock theory in this way: <i>T</i><sub>s</sub>, <i>V</i><sub>ne</sub> and <i>J</i>.</p>
+    <p>Every molecular orbital φ<sub><i>i</i></sub> is a sum of <em>basis functions</em> χ<sub>μ</sub>, each
+    multiplied by a coefficient <i>c</i><sub>μ<i>i</i></sub>:</p>
+    <p class="eq">φ<sub><i>i</i></sub>(<b class="v">r</b>) = <span class="sum"><span>∑</span><span>μ</span></span> <i>c</i><sub>μ<i>i</i></sub> χ<sub>μ</sub>(<b class="v">r</b>).</p>
+    <p>The index μ numbers the basis functions and <i>i</i> the orbitals. The basis functions are chosen before the
+    calculation starts; the calculation determines the coefficients.</p>
+    <p>Almost all programs for molecules use Gaussian functions centred at the nuclei. The simplest one, an s
+    function at the nucleus A, is</p>
+    <p class="eq">χ(<b class="v">r</b>) = constant × exp(−α |<b class="v">r</b> − <b class="v">R</b><sub>A</sub>|<sup>2</sup>),</p>
+    <p>where <b class="v">R</b><sub>A</sub> is the position of the nucleus. The constant is chosen so that the
+    integral of χ<sup>2</sup> over all space is 1; the function is then called normalized. The larger the
+    exponent α, the more compact the function.</p>
+    <p>For the helium atom these pages use the basis set 6-31G, which has two s functions (figure).
+    χ<sub>1</sub> is a fixed sum of three Gaussians with large exponents and describes the region near the nucleus.
+    χ<sub>2</sub> is a single Gaussian with a small exponent and reaches further out. The occupied orbital of the
+    atom is φ = <i>c</i><sub>1</sub>χ<sub>1</sub> + <i>c</i><sub>2</sub>χ<sub>2</sub>; the second view of the
+    figure shows it with the coefficients that a calculation with the LDA gives.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl"><span class="lab">shown</span><div class="seg" id="segB"><button data-v="f" class="on">the two basis functions</button><button data-v="o">the orbital as their sum</button></div></div></div>
+    <div class="keys" id="kB"></div>
+    <canvas class="plot" id="cB" role="img" aria-label="The two basis functions of the helium atom against the distance from the nucleus"></canvas>
+    <figcaption><b class="fignum"></b>The two basis functions χ<sub>1</sub> and χ<sub>2</sub> of the helium atom in the basis set 6-31G as functions of the distance <i>r</i> from the nucleus. Second view: each function multiplied by its coefficient, and the sum of the two, which is the occupied orbital φ (coefficients from a calculation with the LDA).</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s2.js"></script>
+</body>
+</html>

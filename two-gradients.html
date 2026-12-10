@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two kinds of gradient – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The hydrogen molecule has one coordinate that matters, R, and one derivative of the energy, dE/dR. A molecule of N atoms has 3N coordinates, three for…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/two-gradients.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Two kinds of gradient – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/two-gradients.html">
+<meta property="og:description" content="The hydrogen molecule has one coordinate that matters, R, and one derivative of the energy, dE/dR. A molecule of N atoms has 3N coordinates, three for…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Two kinds of gradient</h1>
+    <p>The hydrogen molecule has one coordinate that matters, <i>R</i>, and one derivative of the energy,
+    d<i>E</i>/d<i>R</i>. A molecule of <i>N</i> atoms has 3<i>N</i> coordinates, three for each nucleus. The
+    3<i>N</i> derivatives of the energy with respect to these coordinates are collected in the <em>gradient of
+    the energy</em>. Its negative gives the force on every nucleus. It is calculated once for a geometry, after
+    the cycles have converged.</p>
+    <p>The word gradient has occurred before with another meaning. The <em>gradient of the density</em>,
+    ∇ρ(<b class="v">r</b>), is the derivative of the density with respect to the position <b class="v">r</b> in
+    space, for nuclei that stay where they are. It is an ingredient of most functionals (sections 4 and 7) and is
+    calculated at every grid point in every cycle.</p>
+    <p>The two should be kept apart. The gradient of the density compares two places in one molecule: it tells
+    how the density changes from one place to the next. The gradient of the energy compares two molecules of
+    slightly different geometry: it tells how the energy changes when a nucleus is displaced.</p>
+    <p>The two are also independent of one another. The LDA does not use the gradient of the density, but a
+    geometry optimization with the LDA needs the gradient of the energy like any other.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sTz">position <i>z</i> along the molecular axis: <span class="val" id="vTz"></span></label><input type="range" id="sTz" min="-3" max="3" step="0.05" value="1.2"></div>
+    <div class="ctl wide"><label for="sTR">distance between the nuclei <i>R</i>: <span class="val" id="vTR"></span></label><input type="range" id="sTR" min="0.8" max="3.6" step="0.05" value="2"></div></div>
+    <div class="sub">gradient of the density: the slope of ρ along the molecular axis (ρ in electrons per bohr<sup>3</sup> against <i>z</i> in bohr; dashed lines: the nuclei)</div>
+    <canvas class="plot half" id="cTa" role="img" aria-label="The density along the axis of the hydrogen molecule with its tangent at the chosen position"></canvas>
+    <div class="sub">gradient of the energy: the slope of <i>E</i>(<i>R</i>) (<i>E</i> in <i>E</i><sub>h</sub> against <i>R</i> in bohr)</div>
+    <canvas class="plot half" id="cTb" role="img" aria-label="The energy of the hydrogen molecule against the distance between the nuclei with its tangent at the chosen distance"></canvas>
+    <div class="readout" id="rT6" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The two gradients for a hydrogen molecule (PBE, basis set 6-31G). Above: the density along the axis for the chosen distance between the nuclei, with its tangent at the chosen position. Below: the energy as a function of the distance, with its tangent at the chosen distance.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s6.js"></script>
+</body>
+</html>

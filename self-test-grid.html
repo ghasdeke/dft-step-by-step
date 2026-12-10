@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-test: the grid – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="(a) The Coulomb energy J and the exchange–correlation energy Exc are both calculated from the density. Why does only Exc need a grid?">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/self-test-grid.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Self-test: the grid – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/self-test-grid.html">
+<meta property="og:description" content="(a) The Coulomb energy J and the exchange–correlation energy Exc are both calculated from the density. Why does only Exc need a grid?">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Self-test: the grid</h1>
+    <div class="selftest">
+      <p>(a) The Coulomb energy <i>J</i> and the exchange–correlation energy <i>E</i><sub>xc</sub> are both
+      calculated from the density. Why does only <i>E</i><sub>xc</sub> need a grid?</p>
+      <p>(b) A calculation on a molecule with 42 electrons reports that the density integrates to 41.9993
+      electrons. How large is the relative error? What would an error of the same relative size mean for an
+      exchange–correlation energy of −30&nbsp;<i>E</i><sub>h</sub>?</p>
+      <p>(c) Estimate the number of grid points for benzene if every atom has 75 radii and 302 directions.</p>
+      <details><summary>Show the answer</summary>
+      <p>(a) In <i>J</i> the density occurs as the product ρ(<b class="v">r</b>)&thinsp;ρ(<b class="v">r</b>′). The
+      two sums over products of basis functions can be multiplied out, and every term is a two-electron integral
+      with a formula. In <i>E</i><sub>xc</sub> the density occurs in functions such as ρ<sup>4/3</sup>, which
+      cannot be multiplied out, and no formula for the integral is known.</p>
+      <p>(b) The relative error is 0.0007/42 = 1.7 × 10<sup>−5</sup>. An exchange–correlation energy of
+      −30&nbsp;<i>E</i><sub>h</sub> with the same relative error would be wrong by
+      5 × 10<sup>−4</sup>&nbsp;<i>E</i><sub>h</sub>, or 1.3&nbsp;kJ&nbsp;mol<sup>−1</sup>. This is only a rough
+      guide, since the two sums need not have the same relative error, but it is a reason to repeat the
+      calculation with a finer grid.</p>
+      <p>(c) Twelve atoms with 75 × 302 = 22&nbsp;650 points each give about 270&nbsp;000 points.</p></details>
+    </div>
+  </div>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

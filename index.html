@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="An introduction to density functional theory for chemists, starting from Hartree–Fock theory: what a program calculates in a DFT calculation, and why. Short pages with interactive figures.">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/">
+<meta property="og:description" content="An introduction to density functional theory for chemists, starting from Hartree–Fock theory: what a program calculates in a DFT calculation, and why. Short pages with interactive figures.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Density functional theory step by step: an introduction for chemists", "url": "https://ghasdeke.github.io/dft-step-by-step/", "description": "An introduction to density functional theory for chemists, starting from Hartree–Fock theory: what a program calculates in a DFT calculation, and why. Short pages with interactive figures.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "interactive tutorial", "author": {"@type": "Person", "name": "Shadan Ghassemi"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/", "about": ["density functional theory", "Kohn-Sham equations", "exchange-correlation functional", "quantum chemistry", "Hartree-Fock theory"], "dateModified": "2026-12-10"}</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <h1 class="title">Density functional theory,<br>step by step</h1>
+  <p class="lead">An introduction for chemists, starting from Hartree–Fock theory</p>
+
+  <p>Density functional theory (DFT) is the method used for most quantum-chemical calculations today. A
+  calculation needs little from its user: a structure, a basis set, and the name of a functional such as B3LYP or
+  PBE. What the program then calculates is less easy to see.</p>
+
+  <p>Textbooks of DFT begin, with good reason, with the foundations of the theory: the theorems of Hohenberg and
+  Kohn and the equations of Kohn and Sham. In our experience, a first reading nevertheless leaves a practical
+  question open: what exactly is calculated, step by step, and how would one write a program that does it? These
+  pages are meant to fill this gap. They are a complement to the textbooks, not a replacement.</p>
+
+  <p>The pages follow a DFT calculation from the input to the result, for two small examples: a helium atom and a
+  hydrogen molecule. With a few exceptions, which are marked, the numbers and curves in the figures
+  are calculated in your browser while you read, by a small DFT program whose steps the pages explain one after the
+  other. Many of the figures are interactive.</p>
+
+  <figure class="fig banner">
+    <div class="twin">
+      <div><canvas class="cloud" id="cHe" role="img" aria-label="The electron density of a helium atom"></canvas><div class="cap">helium atom</div></div>
+      <div><canvas class="cloud" id="cH2" role="img" aria-label="The electron density of a hydrogen molecule"></canvas><div class="cap">hydrogen molecule</div></div>
+    </div>
+    <figcaption>The electron densities of the two examples, calculated by the DFT program of these pages when the page was opened. The darker the blue, the higher the density; the black dots are the nuclei.</figcaption>
+  </figure>
+
+  <p>On the way, the pages answer the following questions:</p>
+  <ul>
+    <li>What does a DFT calculation have in common with a Hartree–Fock calculation, and what is new?</li>
+    <li>What is a functional, and how is the exchange–correlation energy calculated from the electron density?</li>
+    <li>What is a functional derivative, and where does it enter the calculation?</li>
+    <li>What is the gradient of the energy, and what is it needed for?</li>
+    <li>How do the functionals work, from the local density approximation to hybrid functionals and to functionals
+    that are learned from data?</li>
+    <li>What does it mean to implement a functional?</li>
+  </ul>
+
+  <p>The pages assume an introductory course in quantum chemistry, and differential and integral calculus. What is
+  needed of Hartree–Fock theory, the molecular orbitals, the terms of the energy and the self-consistent field, is
+  recalled in section 1. Programming is not needed: the pages describe what is calculated, not how it is written
+  in a programming language. Atomic units are used throughout, with energies in hartree (<i>E</i><sub>h</sub>) and
+  lengths in bohr.</p>
+
+  <p class="start"><a href="first-calculation.html">Start with page 1 →</a></p>
+
+  <h2 id="contents">Contents</h2>
+  <ol class="toc" id="toc">
+    <li class="sec"><span>1</span><span>From Hartree–Fock theory to density functional theory</span></li>
+    <li class="item"><span class="no">1</span><a href="first-calculation.html">A calculation to begin with</a></li>
+    <li class="item"><span class="no">2</span><a href="in-and-out.html">What goes in and what comes out</a></li>
+    <li class="item"><span class="no">3</span><a href="orbitals.html">Electrons in molecular orbitals</a></li>
+    <li class="item"><span class="no">4</span><a href="density.html">The electron density</a></li>
+    <li class="item"><span class="no">5</span><a href="energy-parts.html">The contributions to the energy</a></li>
+    <li class="item"><span class="no">6</span><a href="kinetic-attraction.html">The kinetic energy and the attraction to the nuclei</a></li>
+    <li class="item"><span class="no">7</span><a href="coulomb-energy.html">The repulsion between the electrons: the Coulomb energy</a></li>
+    <li class="item"><span class="no">8</span><a href="self-repulsion.html">The self-repulsion contained in the Coulomb energy</a></li>
+    <li class="item"><span class="no">9</span><a href="coulomb-exchange.html">The exchange energy</a></li>
+    <li class="item"><span class="no">10</span><a href="hartree-fock.html">The Hartree–Fock energy</a></li>
+    <li class="item"><span class="no">11</span><a href="correlation.html">What Hartree–Fock theory leaves out</a></li>
+    <li class="item"><span class="no">12</span><a href="one-term.html">The idea of density functional theory</a></li>
+    <li class="item"><span class="no">13</span><a href="terms-compared.html">The same atom, calculated both ways</a></li>
+    <li class="item"><span class="no">14</span><a href="functional.html">What a functional is</a></li>
+    <li class="item"><span class="no">15</span><a href="lda-first.html">A first density functional</a></li>
+    <li class="item"><span class="no">16</span><a href="ks-matrix.html">From the energy to the orbitals</a></li>
+    <li class="item"><span class="no">17</span><a href="vxc-matrix.html">The exchange–correlation matrix</a></li>
+    <li class="item"><span class="no">18</span><a href="plan.html">The parts of the calculation</a></li>
+    <li class="sec"><span>2</span><span>What the calculation takes over from Hartree–Fock theory</span></li>
+    <li class="item"><span class="no">19</span><a href="basis.html">Basis functions</a></li>
+    <li class="item"><span class="no">20</span><a href="density-matrix.html">The density matrix</a></li>
+    <li class="item"><span class="no">21</span><a href="overlap.html">The number of electrons and the overlap matrix</a></li>
+    <li class="item"><span class="no">22</span><a href="one-electron.html">One-electron integrals</a></li>
+    <li class="item"><span class="no">23</span><a href="two-electron.html">The Coulomb energy and the two-electron integrals</a></li>
+    <li class="item"><span class="no">24</span><a href="coulomb.html">The Coulomb matrix</a></li>
+    <li class="item"><span class="no">25</span><a href="hartree-potential.html">The Hartree potential</a></li>
+    <li class="item"><span class="no">26</span><a href="exchange-matrix.html">The exchange matrix of Hartree–Fock theory</a></li>
+    <li class="item"><span class="no">27</span><a href="lowest-energy.html">The orbital of lowest energy</a></li>
+    <li class="item"><span class="no">28</span><a href="self-test-ingredients.html">Self-test: integrals and the density matrix</a></li>
+    <li class="sec"><span>3</span><span>The exchange–correlation energy and the grid</span></li>
+    <li class="item"><span class="no">29</span><a href="xc-integral.html">The exchange–correlation energy as an integral</a></li>
+    <li class="item"><span class="no">30</span><a href="no-formula.html">Why this integral has no formula</a></li>
+    <li class="item"><span class="no">31</span><a href="quadrature.html">Numerical integration: points and weights</a></li>
+    <li class="item"><span class="no">32</span><a href="radial-grid.html">Where to place the points</a></li>
+    <li class="item"><span class="no">33</span><a href="sphere.html">Points on a sphere</a></li>
+    <li class="item"><span class="no">34</span><a href="becke.html">A molecule: one grid for each atom</a></li>
+    <li class="item"><span class="no">35</span><a href="becke-shares.html">How the shares are constructed</a></li>
+    <li class="item"><span class="no">36</span><a href="molecular-grid.html">The grid of the hydrogen molecule</a></li>
+    <li class="item"><span class="no">37</span><a href="grid-size.html">How fine does the grid have to be?</a></li>
+    <li class="item"><span class="no">38</span><a href="self-test-grid.html">Self-test: the grid</a></li>
+    <li class="sec"><span>4</span><span>A mathematical excursion: the functional derivative</span></li>
+    <li class="item"><span class="no">39</span><a href="why-derivative.html">Why the derivative of a functional is needed</a></li>
+    <li class="item"><span class="no">40</span><a href="many-variables.html">On a grid, a functional is a function of many variables</a></li>
+    <li class="item"><span class="no">41</span><a href="partial-derivative.html">The derivative with respect to the density at one point</a></li>
+    <li class="item"><span class="no">42</span><a href="functional-derivative.html">The functional derivative</a></li>
+    <li class="item"><span class="no">43</span><a href="derivative-definition.html">The definition without a grid</a></li>
+    <li class="item"><span class="no">44</span><a href="bump.html">A test: a little more density at one place</a></li>
+    <li class="item"><span class="no">45</span><a href="derivative-method.html">Calculating a functional derivative from the definition</a></li>
+    <li class="item"><span class="no">46</span><a href="potentials.html">Three terms of the energy and their potentials</a></li>
+    <li class="item"><span class="no">47</span><a href="to-the-matrix.html">From the potential to the matrix</a></li>
+    <li class="item"><span class="no">48</span><a href="energy-derivative.html">The matrix F is the derivative of the energy</a></li>
+    <li class="item"><span class="no">49</span><a href="lowest-condition.html">Why F C = S C ε gives the orbitals of lowest energy</a></li>
+    <li class="item"><span class="no">50</span><a href="ks-potential.html">The Kohn–Sham potential</a></li>
+    <li class="item"><span class="no">51</span><a href="gradient-derivative.html">Functionals that contain the gradient of the density</a></li>
+    <li class="item"><span class="no">52</span><a href="gradient-grid.html">The term from the gradient, derived on a grid</a></li>
+    <li class="item"><span class="no">53</span><a href="gradient-test.html">The formula in three dimensions, and its test</a></li>
+    <li class="item"><span class="no">54</span><a href="functional-delivers.html">What the program needs from the functional</a></li>
+    <li class="item"><span class="no">55</span><a href="self-test-derivative.html">Self-test: the functional derivative</a></li>
+    <li class="sec"><span>5</span><span>The calculation step by step</span></li>
+    <li class="item"><span class="no">56</span><a href="example.html">The example and the plan of the calculation</a></li>
+    <li class="item"><span class="no">57</span><a href="prepared-once.html">What is prepared once</a></li>
+    <li class="item"><span class="no">58</span><a href="first-guess.html">The first guess</a></li>
+    <li class="item"><span class="no">59</span><a href="step-density.html">Step 1: the density at the grid points</a></li>
+    <li class="item"><span class="no">60</span><a href="step-xc.html">Step 2: the functional at every point</a></li>
+    <li class="item"><span class="no">61</span><a href="step-vxc.html">Step 3: from the grid points to the matrix</a></li>
+    <li class="item"><span class="no">62</span><a href="step-matrix.html">Step 3, continued: the Coulomb matrix and the sum</a></li>
+    <li class="item"><span class="no">63</span><a href="step-energy.html">Step 4: the energy</a></li>
+    <li class="item"><span class="no">64</span><a href="step-orbitals.html">Step 5: new orbitals and the new density matrix</a></li>
+    <li class="item"><span class="no">65</span><a href="scf.html">Repeat until nothing changes</a></li>
+    <li class="item"><span class="no">66</span><a href="scf-damping.html">Damping the overshoot</a></li>
+    <li class="item"><span class="no">67</span><a href="program.html">The whole calculation on one page</a></li>
+    <li class="item"><span class="no">68</span><a href="result.html">The result: the energy of the helium atom</a></li>
+    <li class="item"><span class="no">69</span><a href="lda-error-helium.html">Where the error of the LDA comes from</a></li>
+    <li class="item"><span class="no">70</span><a href="orbital-energy-sum.html">The energy is not the sum of the orbital energies</a></li>
+    <li class="item"><span class="no">71</span><a href="ionization-energy.html">The ionization energy and the orbital energy</a></li>
+    <li class="item"><span class="no">72</span><a href="real-programs.html">What programs for larger molecules add</a></li>
+    <li class="item"><span class="no">73</span><a href="self-test-scf.html">Self-test: the calculation</a></li>
+    <li class="sec"><span>6</span><span>A molecule: energy, forces and geometry</span></li>
+    <li class="item"><span class="no">74</span><a href="h2.html">From the atom to a molecule</a></li>
+    <li class="item"><span class="no">75</span><a href="h2-curve.html">The energy depends on the distance</a></li>
+    <li class="item"><span class="no">76</span><a href="h2-methods.html">The curve with four methods</a></li>
+    <li class="item"><span class="no">77</span><a href="force.html">The force on the nuclei</a></li>
+    <li class="item"><span class="no">78</span><a href="force-constant.html">Bond length, force constant and vibration</a></li>
+    <li class="item"><span class="no">79</span><a href="two-gradients.html">Two kinds of gradient</a></li>
+    <li class="item"><span class="no">80</span><a href="gradient-uses.html">What the gradient of the energy is needed for</a></li>
+    <li class="item"><span class="no">81</span><a href="optimization.html">Finding the geometry</a></li>
+    <li class="item"><span class="no">82</span><a href="analytic-gradient.html">How the program obtains the force</a></li>
+    <li class="item"><span class="no">83</span><a href="gradient-orbitals.html">Why the changed orbital is not needed</a></li>
+    <li class="item"><span class="no">84</span><a href="gradient-parts.html">The parts of the force in numbers</a></li>
+    <li class="item"><span class="no">85</span><a href="self-test-forces.html">Self-test: forces and geometry</a></li>
+    <li class="sec"><span>7</span><span>How functionals work</span></li>
+    <li class="item"><span class="no">86</span><a href="xc-numbers.html">What the functional has to achieve</a></li>
+    <li class="item"><span class="no">87</span><a href="uniform-gas.html">The uniform electron gas</a></li>
+    <li class="item"><span class="no">88</span><a href="gas-energies.html">Exchange and correlation in the uniform gas</a></li>
+    <li class="item"><span class="no">89</span><a href="lda.html">The local density approximation</a></li>
+    <li class="item"><span class="no">90</span><a href="lda-test.html">A test of the LDA: the exchange energy of an atom</a></li>
+    <li class="item"><span class="no">91</span><a href="lda-energies.html">A test of the LDA: exchange and correlation energies</a></li>
+    <li class="item"><span class="no">92</span><a href="overbinding.html">The LDA and the chemical bond</a></li>
+    <li class="item"><span class="no">93</span><a href="gga.html">A second ingredient: the gradient of the density</a></li>
+    <li class="item"><span class="no">94</span><a href="reduced-gradient.html">The reduced gradient</a></li>
+    <li class="item"><span class="no">95</span><a href="enhancement.html">The enhancement factor</a></li>
+    <li class="item"><span class="no">96</span><a href="one-parameter.html">A factor with one fitted parameter: B88</a></li>
+    <li class="item"><span class="no">97</span><a href="pbe-factor.html">A factor from exact conditions: PBE</a></li>
+    <li class="item"><span class="no">98</span><a href="gga-results.html">What the gradient achieves</a></li>
+    <li class="item"><span class="no">99</span><a href="meta-gga.html">A third ingredient: the kinetic energy density</a></li>
+    <li class="item"><span class="no">100</span><a href="tau-w.html">One orbital or several</a></li>
+    <li class="item"><span class="no">101</span><a href="alpha.html">Three kinds of regions</a></li>
+    <li class="item"><span class="no">102</span><a href="self-interaction.html">An electron that repels itself</a></li>
+    <li class="item"><span class="no">103</span><a href="self-interaction-potential.html">The self-repulsion in the potential</a></li>
+    <li class="item"><span class="no">104</span><a href="delocalization.html">Electrons that spread out too far</a></li>
+    <li class="item"><span class="no">105</span><a href="stretched.html">A failure shared by all these functionals: the stretched bond</a></li>
+    <li class="item"><span class="no">106</span><a href="static-correlation.html">Why the stretched bond goes wrong</a></li>
+    <li class="item"><span class="no">107</span><a href="stretched-dft.html">The stretched bond in density functional theory</a></li>
+    <li class="item"><span class="no">108</span><a href="hybrid.html">Hybrid functionals: a part of the exact exchange</a></li>
+    <li class="item"><span class="no">109</span><a href="range-separation.html">Exact exchange that depends on the distance</a></li>
+    <li class="item"><span class="no">110</span><a href="dispersion.html">What is still missing: dispersion</a></li>
+    <li class="item"><span class="no">111</span><a href="dispersion-correction.html">A correction for dispersion</a></li>
+    <li class="item"><span class="no">112</span><a href="ladder.html">The ladder of functionals</a></li>
+    <li class="item"><span class="no">113</span><a href="names.html">Reading the name of a functional</a></li>
+    <li class="item"><span class="no">114</span><a href="accuracy.html">How accurate are the functionals?</a></li>
+    <li class="item"><span class="no">115</span><a href="self-test-functionals.html">Self-test: functionals</a></li>
+    <li class="sec"><span>8</span><span>Implementing a functional</span></li>
+    <li class="item"><span class="no">116</span><a href="implement.html">What it means to implement a functional</a></li>
+    <li class="item"><span class="no">117</span><a href="pbe-routine.html">An example: the routine for the exchange functional of PBE</a></li>
+    <li class="item"><span class="no">118</span><a href="pbe-derivative-sigma.html">Line 5: the derivative with respect to σ</a></li>
+    <li class="item"><span class="no">119</span><a href="pbe-derivative-rho.html">Line 4: the derivative with respect to ρ</a></li>
+    <li class="item"><span class="no">120</span><a href="routine-kinds.html">The routines of other functionals</a></li>
+    <li class="item"><span class="no">121</span><a href="derivatives-needed.html">Which derivatives are needed</a></li>
+    <li class="item"><span class="no">122</span><a href="derivatives-obtained.html">How the derivatives are obtained</a></li>
+    <li class="item"><span class="no">123</span><a href="autodiff-example.html">Automatic differentiation: an example</a></li>
+    <li class="item"><span class="no">124</span><a href="routine-test.html">Testing the routine</a></li>
+    <li class="item"><span class="no">125</span><a href="finite-differences.html">Why the derivatives are not taken from differences</a></li>
+    <li class="item"><span class="no">126</span><a href="self-test-implement.html">Self-test: implementing a functional</a></li>
+    <li class="sec"><span>9</span><span>Functionals learned from data</span></li>
+    <li class="item"><span class="no">127</span><a href="fitted-to-learned.html">From one fitted parameter to many</a></li>
+    <li class="item"><span class="no">128</span><a href="neural-network.html">What a neural network is</a></li>
+    <li class="item"><span class="no">129</span><a href="network-inputs.html">A network with several inputs</a></li>
+    <li class="item"><span class="no">130</span><a href="network-functional.html">A neural network as a functional</a></li>
+    <li class="item"><span class="no">131</span><a href="training.html">How a functional is trained</a></li>
+    <li class="item"><span class="no">132</span><a href="training-example.html">Training: a small example</a></li>
+    <li class="item"><span class="no">133</span><a href="two-derivatives.html">Two kinds of derivative</a></li>
+    <li class="item"><span class="no">134</span><a href="training-difficulties.html">What makes the training of a functional difficult</a></li>
+    <li class="item"><span class="no">135</span><a href="dm21.html">A first example: DM21</a></li>
+    <li class="item"><span class="no">136</span><a href="skala.html">A recent example: Skala</a></li>
+    <li class="item"><span class="no">137</span><a href="skala-nonlocal.html">Skala: information from the surroundings</a></li>
+    <li class="item"><span class="no">138</span><a href="skala-form.html">Skala: from the factor to the energy</a></li>
+    <li class="item"><span class="no">139</span><a href="skala-bound.html">Skala: a factor between 0 and 2</a></li>
+    <li class="item"><span class="no">140</span><a href="skala-training.html">Skala: the training</a></li>
+    <li class="item"><span class="no">141</span><a href="skala-results.html">Skala: accuracy and cost</a></li>
+    <li class="item"><span class="no">142</span><a href="learned-limits.html">Learned functionals: the range of validity</a></li>
+    <li class="item"><span class="no">143</span><a href="learned-conditions.html">Learned functionals: exact conditions</a></li>
+    <li class="item"><span class="no">144</span><a href="learned-smoothness.html">Learned functionals: smoothness</a></li>
+    <li class="item"><span class="no">145</span><a href="learned-versions.html">Learned functionals: versions and independent tests</a></li>
+    <li class="item"><span class="no">146</span><a href="self-test-learned.html">Self-test: functionals learned from data</a></li>
+    <li class="sec"><span>10</span><span>Summary</span></li>
+    <li class="item"><span class="no">147</span><a href="summary.html">The calculation at a glance</a></li>
+    <li class="item"><span class="no">148</span><a href="answers.html">The questions of the start page: the calculation</a></li>
+    <li class="item"><span class="no">149</span><a href="answers-functionals.html">The questions of the start page: forces and functionals</a></li>
+    <li class="item"><span class="no">150</span><a href="questions.html">Questions that often come up: the theory</a></li>
+    <li class="item"><span class="no">151</span><a href="questions-practice.html">Questions that often come up: practice</a></li>
+    <li class="item"><span class="no">152</span><a href="sources.html">Sources and further reading</a></li>
+    <li class="sec"><span></span><span>Further pages</span></li>
+    <li class="item"><span class="no"></span><a href="calculation.html">A calculation of your own</a></li>
+    <li class="item"><span class="no"></span><a href="checks.html">How the calculations were checked</a></li>
+    <li class="item"><span class="no"></span><a href="about.html">About these pages</a></li>
+  </ol>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/start.js"></script>
+</body>
+</html>

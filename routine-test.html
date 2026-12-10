@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing the routine – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="A mistake in a derivative does not show in the energy for a given density, for which e alone is used. It leads to a wrong matrix Vxc, and with it to wrong…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/routine-test.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Testing the routine – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/routine-test.html">
+<meta property="og:description" content="A mistake in a derivative does not show in the energy for a given density, for which e alone is used. It leads to a wrong matrix Vxc, and with it to wrong…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Testing the routine</h1>
+    <p>A mistake in a derivative does not show in the energy for a given density, for which <i>e</i> alone is
+    used. It leads to a wrong matrix <b>V</b><sup>xc</sup>, and with it to wrong orbitals and forces, where its
+    origin is hard to trace. Every routine is therefore tested by itself before it is used.</p>
+    <p>The test rests on the definition of the derivative. The routine is called for two densities that differ
+    slightly, ρ + <i>h</i> and ρ − <i>h</i>, with the same σ. The difference of the two values of <i>e</i>,
+    divided by 2<i>h</i>, must agree with the number ∂<i>e</i>/∂ρ that the routine returns:</p>
+    <p class="eq"><span class="frac"><span>∂<i>e</i></span><span>∂ρ</span></span> ≈ <span class="frac"><span><i>e</i>(ρ + <i>h</i>, σ) − <i>e</i>(ρ − <i>h</i>, σ)</span><span>2<i>h</i></span></span>.</p>
+    <p>The same is done for σ. In the figure the test is carried out for three routines; ρ and <i>s</i> can be
+    chosen. The numbers from the two sources agree in eight or more digits. A wrong sign or a missing term in a
+    derivative would show in the first digit.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl"><span class="lab">routine</span><div class="seg" id="segT8"><button data-v="LDAx">LDA exchange</button><button data-v="PBEx" class="on">PBE exchange</button><button data-v="B88">B88 exchange</button></div></div>
+    <div class="ctl wide"><label for="sT8r">density ρ: <span class="val" id="vT8r"></span></label><input type="range" id="sT8r" min="-4" max="1.5" step="0.05" value="-0.5"></div>
+    <div class="ctl wide"><label for="sT8s">reduced gradient <i>s</i>: <span class="val" id="vT8s"></span></label><input type="range" id="sT8s" min="0" max="3" step="0.05" value="1"></div></div>
+    <div class="tablewrap"><table class="data" id="tT8"></table></div>
+    <div class="readout" id="rT8" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The test of three routines: the exchange of the LDA, <i>e</i> = −<i>C</i><sub>x</sub>ρ<sup>4/3</sup>, which does not contain σ; the exchange of PBE (the five lines); and the exchange of B88 (section 7). The step <i>h</i> is one part in 100,000 of ρ. For σ it is one part in 100,000 of σ, and not less than one part in 100,000 of the value that σ has at <i>s</i> = 1. At <i>s</i> = 0, where σ cannot be lowered, the values of <i>e</i> at σ, σ + <i>h</i> and σ + 2<i>h</i> are used instead. Atomic units.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s8.js"></script>
+</body>
+</html>

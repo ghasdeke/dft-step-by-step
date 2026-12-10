@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-test: functionals – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="(a) Which quantities must the program provide at each grid point for the functionals PW92, BLYP, SCAN and B3LYP, and which of them needs the exchange…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/self-test-functionals.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Self-test: functionals – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/self-test-functionals.html">
+<meta property="og:description" content="(a) Which quantities must the program provide at each grid point for the functionals PW92, BLYP, SCAN and B3LYP, and which of them needs the exchange…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Self-test: functionals</h1>
+    <div class="selftest">
+      <p>(a) Which quantities must the program provide at each grid point for the functionals PW92, BLYP, SCAN and
+      B3LYP, and which of them needs the exchange matrix? (b) At a point of a molecule ρ = 0.100 electrons per
+      bohr<sup>3</sup> and |∇ρ| = 0.287 electrons per bohr<sup>4</sup>. Calculate <i>r</i><sub>s</sub> and
+      <i>s</i>. By what factor does PBE change the exchange energy per volume of the LDA at this point? (c) What
+      do the names PBE0-D3 and CAM-B3LYP say about the two functionals? (d) Why is the hydrogen atom a good test
+      for the self-interaction error? (e) Two hydrogen atoms are 20 bohr apart, and both electrons are in one
+      orbital. What is <i>J</i>, which <i>E</i><sub>xc</sub> would the exact functional give, and what does the
+      exact exchange of Hartree–Fock theory give?</p>
+      <details><summary>Show the answer</summary>
+      <p>(a) PW92 is an LDA and needs ρ. BLYP is a GGA and needs ρ and ∇ρ. SCAN is a meta-GGA and needs ρ, ∇ρ and
+      τ. B3LYP is a hybrid built on a GGA: it needs ρ and ∇ρ at the grid points and, apart from the grid, the
+      exchange matrix. (b) <i>r</i><sub>s</sub> = (3/(4π × 0.100))<sup>1/3</sup> = 1.34 bohr. |∇ρ|/ρ =
+      2.87 bohr<sup>−1</sup>, and <i>s</i> = 0.26 × 1.34 × 2.87 = 1.00. <i>F</i><sub>x</sub> = 1 + 0.804 −
+      0.804/(1 + 0.2195/0.804) = 1.172: the exchange energy per volume is larger in magnitude by 17 per cent.
+      (c) PBE0-D3: the hybrid built on PBE; the 0 says that it contains no fitted parameter (the fraction of
+      exact exchange, one quarter, was not fitted), and D3 names the dispersion correction. CAM-B3LYP: B3LYP
+      with range separation, so that the fraction of exact exchange grows with the distance between the
+      electrons. (d) It has one electron, so that there is no repulsion between electrons at all. <i>J</i> and
+      <i>E</i><sub>xc</sub> should cancel exactly. Whatever remains of their sum, and whatever separates the
+      orbital energy from −0.5&nbsp;<i>E</i><sub>h</sub>, is an error of the functional. (e) <i>J</i> = 0.3125 +
+      0.3125 + 1/20 = 0.675&nbsp;<i>E</i><sub>h</sub>. The true repulsion is 1/20 = 0.05&nbsp;<i>E</i><sub>h</sub>,
+      so that the exact functional gives <i>E</i><sub>xc</sub> = −0.625&nbsp;<i>E</i><sub>h</sub>. Exact exchange
+      gives −½<i>J</i> = −0.3375&nbsp;<i>E</i><sub>h</sub>; the energy is then too high by 0.3125 − 0.025 =
+      0.2875&nbsp;<i>E</i><sub>h</sub>.</p></details>
+    </div>
+  </div>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

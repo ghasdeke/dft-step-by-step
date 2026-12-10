@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About these pages – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="These pages are meant for readers who want to know what a program does in a calculation with density functional theory: which quantities are calculated,…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/about.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="About these pages – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/about.html">
+<meta property="og:description" content="These pages are meant for readers who want to know what a program does in a calculation with density functional theory: which quantities are calculated,…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>About these pages</h1>
+
+    <p>These pages are meant for readers who want to know what a program does in a calculation with density
+    functional theory: which quantities are calculated, and why. Textbooks treat this together with the foundations
+    of the theory, over several chapters. The pages go through the calculation directly and are meant as a
+    complement to the textbooks. They are written for chemists who have met Hartree–Fock theory in an introductory
+    course; section 1 recalls what is needed of it.</p>
+
+    <p>Unless a caption names another source, the numbers and curves of the figures are calculated in the browser
+    by a small DFT program, whose steps the pages describe. The program treats molecules with closed shells whose
+    nuclei lie on one axis and uses s-type Gaussian functions only. This is enough for the helium atom and the
+    hydrogen molecule, and it keeps every matrix small enough to be shown. Within these limits it is a complete
+    program: integrals, grid, functionals with their derivatives, self-consistent field and forces. Its results
+    are compared with those of established programs under
+    <a href="checks.html">How the calculations were checked</a>. The literature is listed under
+    <a href="sources.html">Sources and further reading</a>.</p>
+
+    <p>The pages were created by Shadan Ghassemi with the help of Claude Code, an AI coding assistant developed by
+    Anthropic. They are expected to be corrected and improved from time to time; the versions are listed below.</p>
+
+    <h2>Topics that may follow</h2>
+    <p>Some topics are left out or only mentioned. Later versions may add some of them, for example:</p>
+    <ul>
+      <li>local hybrid functionals, in which the fraction of exact exchange depends on the position in the
+      molecule;</li>
+      <li>double-hybrid functionals, which section 7 mentions only as the top rung of the ladder;</li>
+      <li>calculations for molecules with unpaired electrons;</li>
+      <li>density fitting and other techniques that make calculations for large molecules fast;</li>
+      <li>properties other than the energy and the forces, such as vibrational frequencies, and excited states
+      (time-dependent density functional theory).</li>
+    </ul>
+
+    <h2>Use in teaching</h2>
+    <p>The pages and their figures may be copied, used and adapted for non-commercial purposes, in teaching or
+    elsewhere, provided that the author and the source are named. They are licensed under
+    <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>; the terms are given in the
+    <a href="legal.html#licence">legal notice</a>. Commercial use requires the consent of the author.</p>
+
+    <p>All files can be downloaded as a
+    <a href="https://github.com/ghasdeke/dft-step-by-step/archive/refs/heads/main.zip">ZIP archive</a> from the
+    <a href="https://github.com/ghasdeke/dft-step-by-step">repository of these pages</a>. Once the archive is
+    unpacked, the pages run in a browser without an internet connection; <code>index.html</code> is the start page.
+    A slide of a lecture can then link to the stored copy of a page. Each page needs the folders <code>css</code>
+    and <code>js</code> next to it, so the folder should be kept as a whole.</p>
+
+    <h2>Contact</h2>
+    <p>If you notice an error, or if an explanation is unclear, please write to Shadan Ghassemi,
+    <a href="mailto:s.ghassemi-tabrizi@hzdr.de">s.ghassemi-tabrizi@hzdr.de</a>.</p>
+
+    <h2>Versions</h2>
+    <ul class="versions">
+      <li><b>10 December 2026.</b> First public version.</li>
+    </ul>
+    <p class="source">Each published version is kept in the
+    <a href="https://github.com/ghasdeke/dft-step-by-step/tags">repository of these pages</a>.</p>
+  </div>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+</body>
+</html>

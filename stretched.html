@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A failure shared by all these functionals: the stretched bond – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="When the two nuclei of the hydrogen molecule are pulled apart, the energy has to approach that of two hydrogen atoms, −1 Eh. The figure continues the…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/stretched.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A failure shared by all these functionals: the stretched bond – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/stretched.html">
+<meta property="og:description" content="When the two nuclei of the hydrogen molecule are pulled apart, the energy has to approach that of two hydrogen atoms, −1 Eh. The figure continues the…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>A failure shared by all these functionals: the stretched bond</h1>
+    <p>When the two nuclei of the hydrogen molecule are pulled apart, the energy has to approach that of two
+    hydrogen atoms, −1&nbsp;<i>E</i><sub>h</sub>. The figure continues the curves of section 6 to large
+    distances. None of the four methods reaches this limit. All curves rise far above it, and the Hartree–Fock
+    curve rises highest.</p>
+    <p>The table gives the size of the error at 10 bohr, where the bond is broken for all practical purposes.
+    Each energy is compared with twice the energy of a hydrogen atom calculated with the same method and basis
+    set, so that the other errors of the method drop out.</p>
+    <p>The errors are large even on the scale of bond energies: the bond energy of H<sub>2</sub> is
+    458&nbsp;kJ&nbsp;mol<sup>−1</sup>. The next two pages explain where they come from.</p>
+  </div>
+  <figure class="fig">
+    <div class="keys"><span class="key"><span class="sw red"></span>Hartree–Fock</span><span class="key"><span class="sw thin"></span>LDA</span><span class="key"><span class="sw c"></span>PBE</span><span class="key"><span class="sw d"></span>PBE0</span><span class="key"><span class="sw black"></span>nearly exact</span></div>
+    <div class="sub">energy <i>E</i>(<i>R</i>) of the hydrogen molecule (<i>E</i><sub>h</sub>)</div>
+    <canvas class="plot" id="cS7" role="img" aria-label="Energy curves of the hydrogen molecule up to large distances, compared with the energy of two hydrogen atoms"></canvas>
+    <div class="tablewrap"><table class="data" id="tS7"></table></div>
+    <figcaption><b class="fignum"></b>The energy of the hydrogen molecule as a function of the distance <i>R</i> between the nuclei, up to 10 bohr (basis set 6-31G; both electrons in one orbital). The table compares the energy at 10 bohr with twice the energy of a hydrogen atom, in <i>E</i><sub>h</sub> (atoms calculated with the program PySCF; for the nearly exact curve in the basis set cc-pVQZ). The nearly exact curve is the one of section 6.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s7.js"></script>
+</body>
+</html>

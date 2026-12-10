@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the error of the LDA comes from – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The energy of the LDA calculation can be taken apart. In step 2, exc was the sum of an exchange part and a correlation part. Summing each part over the…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/lda-error-helium.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Where the error of the LDA comes from – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/lda-error-helium.html">
+<meta property="og:description" content="The energy of the LDA calculation can be taken apart. In step 2, exc was the sum of an exchange part and a correlation part. Summing each part over the…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Where the error of the LDA comes from</h1>
+    <p>The energy of the LDA calculation can be taken apart. In step 2, <i>e</i><sub>xc</sub> was the sum of an
+    exchange part and a correlation part. Summing each part over the grid by itself gives the exchange energy
+    <i>E</i><sub>x</sub> and the correlation energy <i>E</i><sub>c</sub> of the LDA separately.</p>
+    <p>Both can be compared with reference values. The Hartree–Fock calculation of the last page gives the
+    exchange energy of the two electrons without an approximation. The correlation energy is the difference
+    between the exact energy and the Hartree–Fock energy (section 1).</p>
+    <p>The table shows the result for the large basis set. The exchange energy of the LDA is too small in
+    magnitude by 16 per cent. Its correlation energy is 2.7 times too large. The two errors have opposite signs
+    and cancel in part: of +0.164 and −0.069&nbsp;<i>E</i><sub>h</sub>, +0.095&nbsp;<i>E</i><sub>h</sub>
+    remains.</p>
+    <p>The other terms of the energy, <i>T</i><sub>s</sub> + <i>V</i><sub>ne</sub> + <i>J</i>, contain no
+    approximation. They nevertheless differ from the reference by −0.026&nbsp;<i>E</i><sub>h</sub>, because they
+    are calculated for the density of the LDA, which is a little more diffuse than the Hartree–Fock density.</p>
+    <p>Together this gives +0.095 − 0.026 = +0.069&nbsp;<i>E</i><sub>h</sub>, the error of the last page.</p>
+    <p>That the errors of exchange and correlation partly cancel is typical of the LDA. Section 7 looks at this
+    functional more closely.</p>
+  </div>
+  <figure class="fig">
+    <div class="sub">LDA minus reference (<i>E</i><sub>h</sub>)</div>
+    <canvas class="plot half" id="cL5" role="img" aria-label="Bar chart of the differences between the LDA and the reference for the exchange energy, the correlation energy, the other terms and the total energy"></canvas>
+    <div class="tablewrap"><table class="data" id="tL5"></table></div>
+    <div class="readout" id="rL5" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The parts of the energy of the helium atom in the LDA calculation and in the reference, in <i>E</i><sub>h</sub> (large basis set). Reference: the exchange energy and the other terms from the Hartree–Fock calculation; the correlation energy as the difference between the exact energy and the Hartree–Fock energy. The reference column therefore adds up to the exact energy.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s5.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Kohn–Sham potential – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The matrix F can be traced back to a single function of the position. Section 2 showed that the elements of the Coulomb matrix are Jμν = ∫ χμ vH χν dr.…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/ks-potential.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Kohn–Sham potential – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/ks-potential.html">
+<meta property="og:description" content="The matrix F can be traced back to a single function of the position. Section 2 showed that the elements of the Coulomb matrix are Jμν = ∫ χμ vH χν dr.…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The Kohn–Sham potential</h1>
+    <p>The matrix <b>F</b> can be traced back to a single function of the position. Section 2 showed that the
+    elements of the Coulomb matrix are <i>J</i><sub>μν</sub> = ∫ χ<sub>μ</sub> <i>v</i><sub>H</sub> χ<sub>ν</sub> d<b class="v">r</b>.
+    The matrix of the attraction to the nuclei and the matrix <b>V</b><sup>xc</sup> have the same form, with
+    <i>v</i><sub>ne</sub> and <i>v</i><sub>xc</sub>. The three matrices together are therefore the matrix of the
+    sum of the three potentials, the <em>Kohn–Sham potential</em></p>
+    <p class="eq"><i>v</i><sub>KS</sub>(<b class="v">r</b>) = <i>v</i><sub>ne</sub>(<b class="v">r</b>) + <i>v</i><sub>H</sub>(<b class="v">r</b>) + <i>v</i><sub>xc</sub>(<b class="v">r</b>).</p>
+    <p>The kinetic energy is calculated from the orbitals and not from the density. It has no potential and
+    enters <b>F</b> with its operator, <i>T</i><sub>μν</sub> = ∫ χ<sub>μ</sub> (−½∇<sup>2</sup>) χ<sub>ν</sub> d<b class="v">r</b>.
+    Altogether, <i>F</i><sub>μν</sub> = ∫ χ<sub>μ</sub> (−½∇<sup>2</sup> + <i>v</i><sub>KS</sub>) χ<sub>ν</sub> d<b class="v">r</b>,
+    and <b>F</b>&thinsp;<b>C</b> = <b>S</b>&thinsp;<b>C</b>&thinsp;<b>ε</b> is the following equation, written for
+    orbitals that are sums of basis functions:</p>
+    <p class="eq"><span class="bigp">(</span>−½∇<sup>2</sup> + <i>v</i><sub>KS</sub>(<b class="v">r</b>)<span class="bigp">)</span> φ<sub><i>i</i></sub>(<b class="v">r</b>) = ε<sub><i>i</i></sub> φ<sub><i>i</i></sub>(<b class="v">r</b>).</p>
+    <p>These are the Kohn–Sham equations. Each of them is the Schrödinger equation of a single electron in the
+    potential <i>v</i><sub>KS</sub>: the orbitals of a DFT calculation are those of electrons that move
+    independently of one another in this potential.</p>
+    <p class="aside">In Hartree–Fock theory the exchange term cannot be written as a function
+    <i>v</i>(<b class="v">r</b>) that multiplies the orbital. With the LDA, and with the functionals of the
+    following pages, it can: all electrons feel the same function <i>v</i><sub>xc</sub>(<b class="v">r</b>).</p>
+  </div>
+  <figure class="fig">
+    <div class="keys"><span class="key"><span class="sw grey"></span>nuclei, <i>v</i><sub>ne</sub></span><span class="key"><span class="sw red"></span>Hartree, <i>v</i><sub>H</sub></span><span class="key"><span class="sw thin"></span>exchange–correlation, <i>v</i><sub>xc</sub></span><span class="key"><span class="sw black"></span>sum, <i>v</i><sub>KS</sub></span></div>
+    <canvas class="plot" id="cVP" role="img" aria-label="The three parts of the Kohn–Sham potential of the helium atom and their sum against the distance from the nucleus"></canvas>
+    <div class="readout" id="rVP" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The Kohn–Sham potential <i>v</i><sub>KS</sub> of a helium atom and its three parts, as functions of the distance <i>r</i> from the nucleus (LDA, basis set 6-31G).</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s4.js"></script>
+</body>
+</html>

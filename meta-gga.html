@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A third ingredient: the kinetic energy density – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Density and gradient at a point do not reveal what kind of region the point lies in. The figure shows two points for which a GGA receives the same value…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/meta-gga.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A third ingredient: the kinetic energy density – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/meta-gga.html">
+<meta property="og:description" content="Density and gradient at a point do not reveal what kind of region the point lies in. The figure shows two points for which a GGA receives the same value…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>A third ingredient: the kinetic energy density</h1>
+    <p>Density and gradient at a point do not reveal what kind of region the point lies in. The figure shows two
+    points for which a GGA receives the same value of <i>s</i>: the midpoint of the bond in H<sub>2</sub>, and
+    the midpoint between two helium atoms at the distance at which they just touch. At both points the gradient
+    is zero for reasons of symmetry. With <i>s</i> = 0 a GGA treats both as pieces of a uniform gas. Yet at the
+    first point two electrons share one orbital and form a bond, and at the second two closed shells meet and
+    there is no bond.</p>
+    <p>Functionals of the next kind, the <em>meta-GGAs</em>, add a quantity that tells such regions apart. It is
+    taken from the occupied orbitals φ<sub><i>i</i></sub>, each of which holds two electrons: the <em>kinetic
+    energy density</em></p>
+    <p class="eq">τ(<b class="v">r</b>) = <span class="sum"><span>∑</span><span><i>i</i></span></span> 2 · ½&thinsp;|∇φ<sub><i>i</i></sub>(<b class="v">r</b>)|<sup>2</sup>.</p>
+    <p>Section 1 obtained the kinetic energy <i>T</i><sub>s</sub> by integrating ½|∇φ<sub><i>i</i></sub>|<sup>2</sup>
+    over space for each electron. τ is the sum of these integrands at one point, the kinetic energy per volume,
+    and ∫&thinsp;τ&thinsp;d<b class="v">r</b> = <i>T</i><sub>s</sub>.</p>
+    <p>At the two midpoints τ differs: it is zero in H<sub>2</sub> and not zero between the helium atoms
+    (figure). The next two pages show where the difference comes from and how a functional makes use of it.</p>
+  </div>
+  <figure class="fig">
+    <div class="cards" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div class="card"><svg viewBox="0 0 160 70" style="max-width:200px" aria-hidden="true"><ellipse cx="63" cy="35" rx="36" ry="27" fill="url(#cl)"/><ellipse cx="97" cy="35" rx="36" ry="27" fill="url(#cl)"/><circle cx="63" cy="35" r="3" fill="#222"/><circle cx="97" cy="35" r="3" fill="#222"/><circle cx="80" cy="35" r="5.5" fill="none" stroke="#a80f18" stroke-width="2"/></svg><b class="t">H<sub>2</sub>: midpoint of the bond</b><span id="mgT0"></span></div>
+      <div class="card"><svg viewBox="0 0 160 70" style="max-width:200px" aria-hidden="true"><circle cx="46" cy="35" r="30" fill="url(#cl)"/><circle cx="114" cy="35" r="30" fill="url(#cl)"/><circle cx="46" cy="35" r="3" fill="#222"/><circle cx="114" cy="35" r="3" fill="#222"/><circle cx="80" cy="35" r="5.5" fill="none" stroke="#a80f18" stroke-width="2"/></svg><b class="t">He···He: midpoint between the atoms</b><span id="mgT1"></span></div>
+    </div>
+    <figcaption><b class="fignum"></b>Two points (red circles) at which the gradient of the density vanishes: the midpoint of H<sub>2</sub> (distance between the nuclei 1.4&nbsp;bohr) and the midpoint between two helium atoms (5.6&nbsp;bohr). The numbers are the density ρ in electrons per bohr<sup>3</sup>, the reduced gradient <i>s</i> and the kinetic energy density τ in <i>E</i><sub>h</sub>&nbsp;bohr<sup>−3</sup> at the point (Hartree–Fock calculations, large basis set of s functions).</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s7.js"></script>
+</body>
+</html>

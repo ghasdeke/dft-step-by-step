@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A test of the LDA: exchange and correlation energies – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The table gives the energies themselves for two atoms. For the correlation energy there is no exact formula to compare with; the accurate values are taken…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/lda-energies.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A test of the LDA: exchange and correlation energies – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/lda-energies.html">
+<meta property="og:description" content="The table gives the energies themselves for two atoms. For the correlation energy there is no exact formula to compare with; the accurate values are taken…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>A test of the LDA: exchange and correlation energies</h1>
+    <p>The table gives the energies themselves for two atoms. For the correlation energy there is no exact formula
+    to compare with; the accurate values are taken from very accurate wavefunction calculations in the
+    literature.</p>
+    <p>The exchange energy of the LDA is too small in magnitude by 13 to 14 per cent. This is the deficit that
+    the previous page located in the outer parts of the atom.</p>
+    <p>The correlation energy of the LDA is too large in magnitude, by a factor of about two and a half. In the
+    uniform gas an electron has other electrons around it at all distances and in all directions, and
+    ε<sub>c</sub> contains the energy that it gains by avoiding all of them. In an atom the density falls to
+    almost nothing within a few bohr, and beyond there are no electrons to avoid. The LDA nevertheless credits
+    each electron with the full ε<sub>c</sub> of the gas.</p>
+    <p>The two errors have opposite signs. In the sum <i>E</i><sub>x</sub> + <i>E</i><sub>c</sub> a part of the
+    exchange error is cancelled, and 7 to 8 per cent remain. This cancellation is the main reason why the LDA as
+    a whole works better than either of its parts.</p>
+    <p>On the scale of chemistry the remaining error is still very large: for helium it is
+    0.07&nbsp;<i>E</i><sub>h</sub>, more than 180&nbsp;kJ&nbsp;mol<sup>−1</sup>. What matters in practice is how
+    much of it drops out of energy differences. The next page looks at the most important of these, the bond
+    energy.</p>
+    <p class="source">Accurate correlation energies: for helium the difference between the exact energy,
+    −2.9037&nbsp;<i>E</i><sub>h</sub>, and the Hartree–Fock energy, −2.8617&nbsp;<i>E</i><sub>h</sub>; for
+    beryllium S. J. Chakravorty <i>et al.</i>, <i>Phys. Rev. A</i>, 1993, <b>47</b>, 3649–3670.</p>
+  </div>
+  <figure class="fig">
+    <div class="tablewrap"><table class="data" id="tLe"></table></div>
+    <figcaption><b class="fignum"></b>Exchange energy <i>E</i><sub>x</sub> and correlation energy <i>E</i><sub>c</sub> of the helium and the beryllium atom in <i>E</i><sub>h</sub>: accurate values and the values of the LDA (correlation: fit of VWN) for the Hartree–Fock density in a large basis set of s functions. The accurate <i>E</i><sub>x</sub> is that of the Hartree–Fock calculation. Relative deviation: (LDA − accurate)/accurate; a negative sign means that the magnitude is too small.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s7.js"></script>
+</body>
+</html>

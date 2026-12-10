@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The density matrix – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The electron density is ρ = 2 ∑ |φi|2 (section 1). With an orbital written as a sum of basis functions, its square becomes a sum of products of two basis…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/density-matrix.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The density matrix – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/density-matrix.html">
+<meta property="og:description" content="The electron density is ρ = 2 ∑ |φi|2 (section 1). With an orbital written as a sum of basis functions, its square becomes a sum of products of two basis…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The density matrix</h1>
+    <p>The electron density is ρ = 2&thinsp;∑&thinsp;|φ<sub><i>i</i></sub>|<sup>2</sup> (section 1). With an
+    orbital written as a sum of basis functions, its square becomes a sum of products of two basis functions. For
+    the helium atom, with φ = <i>c</i><sub>1</sub>χ<sub>1</sub> + <i>c</i><sub>2</sub>χ<sub>2</sub>:</p>
+    <p class="eq">ρ = 2&thinsp;(<i>c</i><sub>1</sub>χ<sub>1</sub> + <i>c</i><sub>2</sub>χ<sub>2</sub>)<sup>2</sup> = 2<i>c</i><sub>1</sub><sup>2</sup>&thinsp;χ<sub>1</sub>χ<sub>1</sub> + 4<i>c</i><sub>1</sub><i>c</i><sub>2</sub>&thinsp;χ<sub>1</sub>χ<sub>2</sub> + 2<i>c</i><sub>2</sub><sup>2</sup>&thinsp;χ<sub>2</sub>χ<sub>2</sub>.</p>
+    <p>The density thus contains the basis functions only as the three products χ<sub>1</sub>χ<sub>1</sub>,
+    χ<sub>1</sub>χ<sub>2</sub> and χ<sub>2</sub>χ<sub>2</sub>, each with a numerical factor (figure).</p>
+    <p>In general, the square of an orbital is the product of two sums,
+    (∑<sub>μ</sub>&thinsp;<i>c</i><sub>μ<i>i</i></sub>χ<sub>μ</sub>)&thinsp;(∑<sub>ν</sub>&thinsp;<i>c</i><sub>ν<i>i</i></sub>χ<sub>ν</sub>).
+    Multiplied out, it has one term <i>c</i><sub>μ<i>i</i></sub><i>c</i><sub>ν<i>i</i></sub>&thinsp;χ<sub>μ</sub>χ<sub>ν</sub>
+    for every pair of basis functions μ and ν. Added up over the occupied orbitals <i>i</i>, with the factor 2,
+    the terms give</p>
+    <p class="eq">ρ(<b class="v">r</b>) = <span class="sum"><span>∑</span><span>μν</span></span> <i>P</i><sub>μν</sub> χ<sub>μ</sub>(<b class="v">r</b>) χ<sub>ν</sub>(<b class="v">r</b>),
+    <span class="eqnote"><i>P</i><sub>μν</sub> = 2 <span class="sum"><span>∑</span><span><i>i</i></span></span> <i>c</i><sub>μ<i>i</i></sub> <i>c</i><sub>ν<i>i</i></sub>.</span></p>
+    <p>The numbers <i>P</i><sub>μν</sub> form the <em>density matrix</em> <b>P</b>. Like every matrix of the
+    calculation, it has one row and one column for each basis function. The sum over μν runs over all its
+    elements, for helium over the pairs 11, 12, 21 and 22, with <i>P</i><sub>11</sub> =
+    2<i>c</i><sub>1</sub><sup>2</sup>, <i>P</i><sub>22</sub> = 2<i>c</i><sub>2</sub><sup>2</sup> and
+    <i>P</i><sub>12</sub> = <i>P</i><sub>21</sub> = 2<i>c</i><sub>1</sub><i>c</i><sub>2</sub>. The factor 4 of the
+    mixed product above is thus divided between <i>P</i><sub>12</sub> and <i>P</i><sub>21</sub>.</p>
+    <p>The following pages write the number of electrons, <i>T</i><sub>s</sub>, <i>V</i><sub>ne</sub> and
+    <i>J</i> with the density matrix.</p>
+  </div>
+  <figure class="fig">
+    <div class="keys"><span class="key"><span class="sw blue"></span><i>P</i><sub>11</sub>&thinsp;χ<sub>1</sub>χ<sub>1</sub></span><span class="key"><span class="sw c"></span>2<i>P</i><sub>12</sub>&thinsp;χ<sub>1</sub>χ<sub>2</sub></span><span class="key"><span class="sw red"></span><i>P</i><sub>22</sub>&thinsp;χ<sub>2</sub>χ<sub>2</sub></span><span class="key"><span class="sw black"></span>their sum ρ</span></div>
+    <canvas class="plot" id="cDM" role="img" aria-label="The electron density of the helium atom and its three contributions against the distance from the nucleus"></canvas>
+    <div class="mxrow" id="mDM"></div>
+    <div class="readout" id="rDM" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The electron density ρ of a helium atom as a function of the distance <i>r</i> from the nucleus, and the three contributions of which it is the sum, one for each product of two basis functions. The contribution of χ<sub>2</sub>χ<sub>2</sub> is small at every distance because χ<sub>2</sub> is spread over a large volume. Below: the density matrix <b>P</b> (calculation with the LDA, basis set 6-31G).</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s2.js"></script>
+</body>
+</html>

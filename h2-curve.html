@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The energy depends on the distance – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="In the hydrogen molecule the positions of the nuclei are described by one number, their distance R. Each distance needs a complete calculation of its own:…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/h2-curve.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The energy depends on the distance – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/h2-curve.html">
+<meta property="og:description" content="In the hydrogen molecule the positions of the nuclei are described by one number, their distance R. Each distance needs a complete calculation of its own:…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The energy depends on the distance</h1>
+    <p>In the hydrogen molecule the positions of the nuclei are described by one number, their distance
+    <i>R</i>. Each distance needs a complete calculation of its own: new integrals, a new grid, and the cycles of
+    section 5 until they have converged. Each calculation gives one energy.</p>
+    <p>Repeating this for many distances gives the energy as a function of the distance, the potential energy
+    curve <i>E</i>(<i>R</i>) (figure).</p>
+    <p>The shape of the curve has a simple reason. At short distances the repulsion between the nuclei,
+    1/<i>R</i>, grows without limit and drives the energy up. At large distances the bond is lost, and the energy
+    rises towards that of two separate atoms. In between there is a minimum.</p>
+    <p>Three properties of the molecule can be read from the curve:</p>
+    <ul>
+      <li>the position of the minimum is the bond length;</li>
+      <li>the depth of the minimum below the energy of the separate atoms is the dissociation energy;</li>
+      <li>the curvature at the minimum determines the frequency of the vibration.</li>
+    </ul>
+    <p>The next pages show how the bond length and the frequency are obtained without calculating the whole
+    curve.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sC6">distance between the nuclei <i>R</i>: <span class="val" id="vC6"></span></label><input type="range" id="sC6" min="0.7" max="4" step="0.05" value="1.4"></div></div>
+    <div class="sub">energy <i>E</i> (<i>E</i><sub>h</sub>) against the distance <i>R</i> between the nuclei (bohr)</div>
+    <canvas class="plot" id="cC6" role="img" aria-label="The energy of the hydrogen molecule as a function of the distance between the nuclei, with the chosen distance marked"></canvas>
+    <div class="readout" id="rC6" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The energy of the hydrogen molecule as a function of the distance between the nuclei (LDA, basis set 6-31G). Every point of the curve is a complete calculation; the slider selects one of them.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s6.js"></script>
+</body>
+</html>

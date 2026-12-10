@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The LDA and the chemical bond – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="A bond energy is a difference: the energy of the separate atoms minus the energy of the molecule. An error of the functional affects it only as far as the…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/overbinding.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The LDA and the chemical bond – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/overbinding.html">
+<meta property="og:description" content="A bond energy is a difference: the energy of the separate atoms minus the energy of the molecule. An error of the functional affects it only as far as the…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The LDA and the chemical bond</h1>
+    <p>A bond energy is a difference: the energy of the separate atoms minus the energy of the molecule. An error
+    of the functional affects it only as far as the error differs between the two.</p>
+    <p>The previous pages have shown where the LDA goes wrong. Its <i>E</i><sub>xc</sub> is not negative enough,
+    and the deficit arises where the density changes rapidly. Two separate atoms have more such regions than the
+    molecule that they form: each atom is surrounded on all sides by its falling density, whereas in the molecule
+    the two densities merge between the nuclei and change less there.</p>
+    <p>The hydrogen molecule shows the consequence in numbers (figure). For two hydrogen atoms the
+    <i>E</i><sub>xc</sub> of the LDA is too high by 0.045&nbsp;<i>E</i><sub>h</sub>, for the molecule by
+    0.036&nbsp;<i>E</i><sub>h</sub>. The atoms are thus raised in energy more than the molecule, and the bond
+    comes out too strong by the difference, about 0.009&nbsp;<i>E</i><sub>h</sub> or
+    24&nbsp;kJ&nbsp;mol<sup>−1</sup>. This estimate uses fixed densities. In a complete calculation, in which the
+    density adjusts itself to the functional, the bond energy of H<sub>2</sub> is too large by
+    17&nbsp;kJ&nbsp;mol<sup>−1</sup> (first row of the table).</p>
+    <p>For other molecules the effect is larger (table). Averaged over 20 small molecules, the LDA overestimates
+    the atomization energy by 131&nbsp;kJ&nbsp;mol<sup>−1</sup>. Bond lengths and vibrational frequencies are
+    affected much less, because they depend on the shape of the energy curve near its minimum and not on its
+    depth. This is why the LDA served solid-state physics for decades and found little use in chemistry.</p>
+    <p class="source">Table: Table I of J. P. Perdew, K. Burke and M. Ernzerhof, <i>Phys. Rev. Lett.</i>, 1996,
+    <b>77</b>, 3865–3868; the values, given there in whole kcal&nbsp;mol<sup>−1</sup>, are converted with
+    1&nbsp;kcal = 4.184&nbsp;kJ.</p>
+  </div>
+  <figure class="fig">
+    <div class="keys"><span class="key"><span class="sw black"></span>accurate</span><span class="key"><span class="sw thin"></span>with the <i>E</i><sub>xc</sub> of the LDA</span></div>
+    <div class="sub">energy relative to the accurate energy of two hydrogen atoms (<i>E</i><sub>h</sub>); at the arrows: bond energy in kJ&nbsp;mol<sup>−1</sup></div>
+    <canvas class="plot low" id="cOb" role="img" aria-label="Energy levels of two hydrogen atoms and of the hydrogen molecule, accurate and with the exchange–correlation energy of the LDA"></canvas>
+    <div class="readout" id="rOb" aria-live="polite"></div>
+    <div class="tablewrap" style="margin-top:14px"><table class="data">
+      <thead><tr><th class="l">atomization energy (kJ&nbsp;mol<sup>−1</sup>)</th><th>LDA</th><th>experiment</th></tr></thead>
+      <tbody>
+        <tr><td class="l">H<sub>2</sub></td><td>473</td><td>456</td></tr>
+        <tr><td class="l">H<sub>2</sub>O</td><td>1117</td><td>971</td></tr>
+        <tr><td class="l">CH<sub>4</sub></td><td>1933</td><td>1753</td></tr>
+        <tr><td class="l">N<sub>2</sub></td><td>1117</td><td>958</td></tr>
+      </tbody></table></div>
+    <figcaption><b class="fignum"></b>Above: the energies of two hydrogen atoms and of the hydrogen molecule (1.4&nbsp;bohr). Black: accurate. Blue: shifted by the error of the LDA exchange–correlation energy, which is written at each level; it was evaluated for the exact density of the atoms and for the Hartree–Fock density of the molecule (large basis set of s functions; accurate <i>E</i><sub>xc</sub> of the molecule: <i>E</i><sub>x</sub> of Hartree–Fock theory plus the correlation energy of section 1). Below: atomization energies of four molecules from the literature; the experimental values are without the zero-point vibration.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s7.js"></script>
+</body>
+</html>

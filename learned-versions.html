@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learned functionals: versions and independent tests – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Versions. The exchange functional of PBE is defined by a formula with two constants, which fits into the five lines of its routine. Skala-1.1 is defined…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/learned-versions.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Learned functionals: versions and independent tests – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/learned-versions.html">
+<meta property="og:description" content="Versions. The exchange functional of PBE is defined by a formula with two constants, which fits into the five lines of its routine. Skala-1.1 is defined…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Learned functionals: versions and independent tests</h1>
+    <p><em>Versions.</em> The exchange functional of PBE is defined by a formula with two constants, which fits
+    into the five lines of its routine. Skala-1.1 is defined by a file with 385,217 numbers. A new training gives a new file and with it a
+    different functional. According to the authors, the first version, Skala-1.0, was trained on about 150,000
+    energy differences and reached 3.89&nbsp;kcal&nbsp;mol<sup>−1</sup> for GMTKN55, where Skala-1.1 reaches 2.80.
+    A calculation should therefore name the version, and energies obtained with different versions cannot be
+    combined.</p>
+    <p><em>Independent tests.</em> The accuracies quoted on these pages were determined by the authors of the
+    functional. How a functional performs for the chemistry of a particular field becomes known through tests by
+    other groups over several years. For Skala these are only beginning.</p>
+    <p>The table sets three functionals of sections 7 and 9 side by side.</p>
+  </div>
+  <figure class="fig">
+    <div class="tablewrap"><table class="data wrap">
+      <thead><tr><th class="l"></th><th class="l">PBE</th><th class="l">ωB97M-V</th><th class="l">Skala-1.1</th></tr></thead>
+      <tbody>
+        <tr><td class="l">how the form was found</td><td class="l">from exact conditions</td><td class="l">selected from many candidates by fitting</td><td class="l">neural network</td></tr>
+        <tr><td class="l">fitted parameters</td><td class="l">0</td><td class="l">12</td><td class="l">385,217</td></tr>
+        <tr><td class="l">reference energies used</td><td class="l">none</td><td class="l">nearly 5000</td><td class="l">about 400,000</td></tr>
+        <tr><td class="l">ingredients at a point</td><td class="l">ρ, ∇ρ</td><td class="l">ρ, ∇ρ, τ</td><td class="l">ρ, ∇ρ, τ</td></tr>
+        <tr><td class="l">beyond the point</td><td class="l">nothing</td><td class="l">exact exchange (15 % at short, 100 % at long range); VV10</td><td class="l">learned, by way of the atoms; D3</td></tr>
+        <tr><td class="l">derivatives</td><td class="l">formulas</td><td class="l">formulas</td><td class="l">automatic differentiation</td></tr>
+        <tr><td class="l">defined by</td><td class="l">a formula</td><td class="l">a formula</td><td class="l">a file of numbers, with a version</td></tr>
+      </tbody></table></div>
+    <figcaption><b class="fignum"></b>Three functionals and how they were obtained. VV10 and D3 are corrections for dispersion (section 7).</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

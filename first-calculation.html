@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A calculation to begin with – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The figure on this page is calculated while you look at it. Each time the slider is moved, your browser carries out a calculation with density functional…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/first-calculation.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A calculation to begin with – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/first-calculation.html">
+<meta property="og:description" content="The figure on this page is calculated while you look at it. Each time the slider is moved, your browser carries out a calculation with density functional…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>A calculation to begin with</h1>
+    <p>The figure on this page is calculated while you look at it. Each time the slider is moved, your browser
+    carries out a calculation with density functional theory (DFT) on a hydrogen molecule, for the chosen distance
+    between the two nuclei.</p>
+    <p>The calculation returns two things. The first is the distribution of the two electrons in space, the
+    <em>electron density</em>; the upper part of the figure shows it as a cloud with contour lines. The second is
+    the energy of the molecule, which is entered as a point in the lower part. As the distance is varied, the
+    points trace out the potential energy curve of the molecule, and the minimum of this curve marks the bond
+    length.</p>
+    <p>The DFT program that carries out these calculations is short, about 500 lines. The following pages describe
+    how it works: what it needs, and what it calculates from it.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sR1">distance between the nuclei: <span class="val" id="vR1"></span></label><input type="range" id="sR1" min="0.8" max="4" step="0.05" value="2.6"></div></div>
+    <div class="sub">the electron density</div>
+    <canvas class="cloud wide" id="cCloud" role="img" aria-label="The electron density of the hydrogen molecule in a plane through the two nuclei"></canvas>
+    <div class="sub" style="margin-top:16px">the energy for each distance tried so far</div>
+    <canvas class="plot half" id="cCurve" role="img" aria-label="The energy of the hydrogen molecule for the distances tried so far"></canvas>
+    <div class="readout" id="rFirst" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>A DFT calculation on a hydrogen molecule. Above: the electron density in a plane through the two nuclei (black dots). The contour lines lie at 0.3, 0.1, 0.03 and 0.01 electrons per cubic bohr, from the inside outwards. Below: the energy of the molecule. Lengths are in bohr (1&nbsp;bohr = 52.9&nbsp;pm), energies in hartree (1&nbsp;<i>E</i><sub>h</sub> = 2625.5&nbsp;kJ&nbsp;mol<sup>−1</sup>). The calculation uses the functional PBE and the basis set 6-31G; the next page says what a functional and a basis set are.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/s1.js"></script>
+</body>
+</html>

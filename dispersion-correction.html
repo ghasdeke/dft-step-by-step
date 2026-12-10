@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A correction for dispersion – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The usual remedy is to add the missing energy to the result of the calculation. In the D3 and D4 schemes of Grimme and co-workers it is a sum over all…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/dispersion-correction.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A correction for dispersion – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/dispersion-correction.html">
+<meta property="og:description" content="The usual remedy is to add the missing energy to the result of the calculation. In the D3 and D4 schemes of Grimme and co-workers it is a sum over all…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>A correction for dispersion</h1>
+    <p>The usual remedy is to add the missing energy to the result of the calculation. In the D3 and D4 schemes
+    of Grimme and co-workers it is a sum over all pairs of atoms A and B at their distance
+    <i>R</i><sub>AB</sub>,</p>
+    <p class="eq"><i>E</i><sub>disp</sub> = −<span class="sum"><span>∑</span><span>A&lt;B</span></span> <span class="frac"><span><i>C</i><sub>6</sub><sup>AB</sup></span><span><i>R</i><sub>AB</sub><sup>6</sup> + <i>R</i><sub>0</sub><sup>6</sup></span></span> − …</p>
+    <p>The dots stand for a second sum of the same kind with coefficients <i>C</i><sub>8</sub> and the eighth
+    power of the distance, the next term of the series that begins with −<i>C</i><sub>6</sub>/<i>R</i><sup>6</sup>.</p>
+    <p>The coefficients <i>C</i><sub>6</sub> are not fitted. They were calculated beforehand for the atoms of
+    each element in a set of small reference molecules, and for an atom of the molecule at hand a value is
+    chosen according to its number of neighbours. D4 takes the charge of the atom into account as well.</p>
+    <p>The length <i>R</i><sub>0</sub> limits the correction at short distances (figure). There the clouds
+    overlap and the functional itself describes a part of the interaction, so that the full
+    −<i>C</i><sub>6</sub>/<i>R</i><sup>6</sup>, which grows without limit, would be too much. How much the
+    functional describes differs from one functional to the next, and <i>R</i><sub>0</sub> contains parameters
+    that were adjusted for each functional.</p>
+    <p>The correction is a formula of the positions of the nuclei. It costs almost nothing, and its contribution
+    to the forces is obtained by differentiating the formula.</p>
+    <p>A second approach, VV10, adds to the functional a term in which the densities at two points
+    <b class="v">r</b> and <b class="v">r</b>′ occur together, as in <i>J</i>. It is the V in names such as
+    B97M-V and ωB97X-V.</p>
+    <p class="source">S. Grimme, J. Antony, S. Ehrlich and H. Krieg, <i>J. Chem. Phys.</i>, 2010, <b>132</b>,
+    154104 (D3); S. Grimme, S. Ehrlich and L. Goerigk, <i>J. Comput. Chem.</i>, 2011, <b>32</b>, 1456–1465 (the
+    form with <i>R</i><sub>0</sub> shown here); E. Caldeweyher <i>et al.</i>, <i>J. Chem. Phys.</i>, 2019, <b>150</b>, 154122 (D4); O. A. Vydrov
+    and T. Van Voorhis, <i>J. Chem. Phys.</i>, 2010, <b>133</b>, 244103 (VV10). Argon, <i>C</i><sub>6</sub> and
+    the minimum of the interaction energy: R. A. Aziz, <i>J. Chem. Phys.</i>, 1993, <b>99</b>, 4518–4525.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sD7">length <i>R</i><sub>0</sub>: <span class="val" id="vD7"></span></label><input type="range" id="sD7" min="3" max="9" step="0.1" value="6"></div></div>
+    <div class="keys"><span class="key"><span class="sw grey"></span>−<i>C</i><sub>6</sub>/<i>R</i><sup>6</sup></span><span class="key"><span class="sw thin"></span>−<i>C</i><sub>6</sub>/(<i>R</i><sup>6</sup> + <i>R</i><sub>0</sub><sup>6</sup>)</span><span class="key"><span class="dot" style="background:#000"></span>minimum of the accurate interaction energy</span></div>
+    <div class="sub">energy of two argon atoms (m<i>E</i><sub>h</sub>)</div>
+    <canvas class="plot low" id="cD7" role="img" aria-label="The dispersion energy of two argon atoms against their distance, with and without the length R zero"></canvas>
+    <div class="readout" id="rD7" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The first term of the dispersion energy of two argon atoms (<i>C</i><sub>6</sub> = 64.3&nbsp;<i>E</i><sub>h</sub>&nbsp;bohr<sup>6</sup>) as a function of their distance <i>R</i>, without and with the length <i>R</i><sub>0</sub>; 1&nbsp;m<i>E</i><sub>h</sub> = 2.6&nbsp;kJ&nbsp;mol<sup>−1</sup>. The dot marks the minimum of the accurate interaction energy of two argon atoms, −0.45&nbsp;m<i>E</i><sub>h</sub> at 7.10&nbsp;bohr: at this distance −<i>C</i><sub>6</sub>/<i>R</i><sup>6</sup> is as large as the whole depth of the well.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s7.js"></script>
+</body>
+</html>

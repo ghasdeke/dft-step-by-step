@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ghasdeke.github.io/dft-step-by-step/sitemap.xml

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why the changed orbital is not needed – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The hydrogen molecule has one occupied orbital. Because the two atoms are equal, it has the same coefficients at both: φ = c1(χ1 + χ3) + c2(χ2 + χ4). As…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/gradient-orbitals.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why the changed orbital is not needed – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/gradient-orbitals.html">
+<meta property="og:description" content="The hydrogen molecule has one occupied orbital. Because the two atoms are equal, it has the same coefficients at both: φ = c1(χ1 + χ3) + c2(χ2 + χ4). As…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Why the changed orbital is not needed</h1>
+    <p>The hydrogen molecule has one occupied orbital. Because the two atoms are equal, it has the same
+    coefficients at both: φ = <i>c</i><sub>1</sub>(χ<sub>1</sub> + χ<sub>3</sub>) + <i>c</i><sub>2</sub>(χ<sub>2</sub> + χ<sub>4</sub>).
+    As for the helium atom in section 2, one number fixes its shape: the share of the wide functions,
+    <i>c</i><sub>2</sub>/(<i>c</i><sub>1</sub> + <i>c</i><sub>2</sub>). The normalization then fixes the two
+    coefficients.</p>
+    <p>The plot shows the energy as a function of this share, for the distance <i>R</i> and for a slightly larger
+    distance <i>R</i> + δ. The cycles deliver the share at the minimum of each curve, because the converged
+    orbital is the one of lowest energy (section 4).</p>
+    <p>At a minimum a curve is flat. When the distance changes, the best share changes a little, but keeping the
+    old share costs almost nothing. The table shows it: when the step δ is halved, the change of the energy
+    is halved as well, but the cost of keeping the old share falls to between a quarter and a third. For small
+    steps the first is proportional to δ and the second to δ<sup>2</sup>, so that halving the step divides the
+    second by four. A derivative is the limit of small δ. In this limit the change
+    of the share contributes nothing, and the second term of the chain rule vanishes.</p>
+    <p>One thing cannot be kept, however: the normalization. The number of electrons is
+    ∑ <i>P</i><sub>μν</sub><i>S</i><sub>μν</sub> = 2 (section 2). The overlap between basis functions at different
+    nuclei depends on the distance. With an unchanged density matrix and a changed overlap matrix, the number of
+    electrons would change by ∑ <i>P</i><sub>μν</sub> d<i>S</i><sub>μν</sub>.</p>
+    <p>To keep two electrons, the density matrix is multiplied by the factor
+    1 − ½ ∑ <i>P</i><sub>μν</sub> d<i>S</i><sub>μν</sub>. This changes the energy. The derivative of the energy
+    with respect to <i>P</i><sub>μν</sub> is <i>F</i><sub>μν</sub> (section 4), and
+    ∑ <i>P</i><sub>μν</sub><i>F</i><sub>μν</sub> = 2ε<sub>1</sub> (section 5). The change of the energy is
+    therefore −½ (∑ <i>P</i><sub>μν</sub> d<i>S</i><sub>μν</sub>) × 2ε<sub>1</sub>, and the complete derivative
+    is</p>
+    <p class="eq"><span class="frac"><span>d<i>E</i></span><span>d<i>R</i></span></span> =
+    <span class="frac"><span>∂<i>E</i></span><span>∂<i>R</i></span></span>
+    − ε<sub>1</sub> <span class="sum"><span>∑</span><span>μν</span></span> <i>P</i><sub>μν</sub> <span class="frac"><span>d<i>S</i><sub>μν</sub></span><span>d<i>R</i></span></span>.</p>
+    <p>In the first term the density matrix is kept as it is. A molecule with several occupied orbitals has one
+    term of the second kind for each of them, with its own orbital energy.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl"><span class="lab">step δ of the distance</span><div class="seg" id="segD6"><button data-v="0.4">0.4 bohr</button><button data-v="0.2" class="on">0.2 bohr</button><button data-v="0.1">0.1 bohr</button></div></div></div>
+    <div class="keys"><span class="key"><span class="sw thin"></span><i>R</i> = 2.0 bohr</span><span class="key"><span class="sw c"></span><i>R</i> + δ</span><span class="key"><span class="dot" style="background:#000"></span>minimum of each curve</span><span class="key"><span class="ring"></span><i>R</i> + δ with the share of <i>R</i></span></div>
+    <div class="sub">energy <i>E</i> (<i>E</i><sub>h</sub>) against the share of the wide basis functions, <i>c</i><sub>2</sub>/(<i>c</i><sub>1</sub> + <i>c</i><sub>2</sub>)</div>
+    <canvas class="plot low" id="cD6" role="img" aria-label="The energy of the hydrogen molecule against the share of the wide basis functions for two distances between the nuclei"></canvas>
+    <div class="readout" id="rD6" aria-live="polite"></div>
+    <div class="tablewrap" style="margin-top:12px"><table class="data wrap" id="tD6"></table></div>
+    <figcaption><b class="fignum"></b>The energy of the hydrogen molecule as a function of the share of the wide basis functions in the orbital (PBE, basis set 6-31G), for two distances between the nuclei. For every share the orbital is normalized with the overlap matrix of its own distance.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s6.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What programs for larger molecules add – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="A program for molecules of any size has the structure of this section: the same preparation, and the same five steps in every cycle. What it adds are…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/real-programs.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What programs for larger molecules add – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/real-programs.html">
+<meta property="og:description" content="A program for molecules of any size has the structure of this section: the same preparation, and the same five steps in every cycle. What it adds are…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>What programs for larger molecules add</h1>
+    <p>A program for molecules of any size has the structure of this section: the same preparation, and the same
+    five steps in every cycle. What it adds are mainly techniques that save computer time and memory, and a few
+    extensions.</p>
+    <ul>
+      <li><b>Integrals.</b> Basis functions of higher angular momentum (p, d, f) need more elaborate formulas than
+      the s functions of the helium atom. The number of two-electron integrals grows with the fourth power of
+      the number of basis functions. Integrals that are negligibly small are skipped, and the remaining ones are
+      often replaced by a faster approximation (density fitting, also called the RI approximation).</li>
+      <li><b>Grid.</b> The table of the basis functions at the grid points is not stored as a whole. For a molecule
+      with 500 basis functions and 300&nbsp;000 grid points it would have 150 million entries. The grid is worked
+      through in batches of a few hundred points, and for each batch only those basis functions are used that
+      are not negligibly small there.</li>
+      <li><b>Computer time.</b> Step 3 takes most of the time: the Coulomb matrix because of the number of
+      two-electron integrals, the matrix <b>V</b><sup>xc</sup> because of the number of grid points. A functional
+      that contains a share of the Hartree–Fock exchange (a hybrid functional, section 7) needs the exchange
+      matrix <b>K</b> in addition, which is usually the most expensive part of all.</li>
+      <li><b>First guess and convergence.</b> The first guess is better than the one of this section, for example
+      the sum of the densities of the free atoms. Instead of mixing the new density matrix with the old one in a
+      fixed ratio, programs combine the matrices of several earlier cycles in such a way that the calculation
+      converges in as few cycles as possible. The most common method of this kind is called DIIS.</li>
+      <li><b>Unpaired electrons.</b> Atoms and molecules with unpaired electrons, such as the ion He<sup>+</sup> of
+      the last page, need two density matrices and two matrices <b>F</b>, one for each spin.</li>
+    </ul>
+    <p>None of this changes what is calculated in the five steps.</p>
+  </div>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+</body>
+</html>

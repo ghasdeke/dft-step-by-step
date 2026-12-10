@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 3, continued: the Coulomb matrix and the sum – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The second part of F that depends on the density is the Coulomb matrix J. It does not need the grid. Section 2 gave its elements as a sum over the density…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/step-matrix.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Step 3, continued: the Coulomb matrix and the sum – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/step-matrix.html">
+<meta property="og:description" content="The second part of F that depends on the density is the Coulomb matrix J. It does not need the grid. Section 2 gave its elements as a sum over the density…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Step 3, continued: the Coulomb matrix and the sum</h1>
+    <p>The second part of <b>F</b> that depends on the density is the Coulomb matrix <b>J</b>. It does not need
+    the grid. Section 2 gave its elements as a sum over the density matrix and the stored two-electron
+    integrals:</p>
+    <p class="eq"><i>J</i><sub>μν</sub> = <span class="sum"><span>∑</span><span>κλ</span></span> <i>P</i><sub>κλ</sub> (μν|κλ).</p>
+    <p>For helium each element is a sum of four terms, of which two are equal. The figure writes them out with
+    their numbers.</p>
+    <p>With this, all three parts are available. They are added element by element:</p>
+    <p class="eq"><b>F</b> = <b>h</b> + <b>J</b> + <b>V</b><sup>xc</sup>.</p>
+    <p>Each part stands for one kind of energy of an electron: <b>h</b> for its kinetic energy and its attraction
+    to the nucleus, <b>J</b> for its repulsion by the density of the electrons, and <b>V</b><sup>xc</sup> for
+    exchange and correlation.</p>
+    <p>The matrix <b>F</b> therefore describes an electron in the field of the nucleus and of the density with
+    which the cycle began. In the first cycle this is the density of the guess.</p>
+  </div>
+  <figure class="fig">
+    <div class="cycle" style="margin-bottom:20px"><span class="st"><b>1</b>density</span><span class="st"><b>2</b>functional</span><span class="st on"><b>3</b>matrix</span><span class="st"><b>4</b>energy</span><span class="st"><b>5</b>orbitals</span><span class="back">repeated with the new density matrix until it no longer changes</span></div>
+    <div class="controls"><div class="ctl"><span class="lab">element of <b>J</b> written out</span><div class="seg" id="segJ5"><button data-v="0,0" class="on"><i>J</i><sub>11</sub></button><button data-v="0,1"><i>J</i><sub>12</sub></button><button data-v="1,1"><i>J</i><sub>22</sub></button></div></div></div>
+    <div class="readout" id="rJ5" aria-live="polite" style="margin:0 0 16px"></div>
+    <div class="mxrow" id="mF5"></div>
+    <figcaption><b class="fignum"></b>Step 3 in the first cycle. Above: one element of the Coulomb matrix, from the density matrix of the guess and the two-electron integrals. Below: the Kohn–Sham matrix as the sum of its three parts, in <i>E</i><sub>h</sub>.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s5.js"></script>
+</body>
+</html>

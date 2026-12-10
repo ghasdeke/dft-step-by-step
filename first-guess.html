@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The first guess – Density functional theory step by step</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The first cycle needs a density matrix before any orbital has been calculated. This first matrix is a guess. It does not have to be good, because the…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/dft-step-by-step/first-guess.html">
+<meta property="og:site_name" content="Density functional theory step by step">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The first guess – Density functional theory step by step">
+<meta property="og:url" content="https://ghasdeke.github.io/dft-step-by-step/first-guess.html">
+<meta property="og:description" content="The first cycle needs a density matrix before any orbital has been calculated. This first matrix is a guess. It does not have to be good, because the…">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>The first guess</h1>
+    <p>The first cycle needs a density matrix before any orbital has been calculated. This first matrix is a
+    guess. It does not have to be good, because the cycles improve it. A better guess only saves cycles.</p>
+    <p>The simplest guess leaves out <b>J</b> and <b>V</b><sup>xc</sup>, the two parts of <b>F</b> that depend on
+    the density, and uses the stored matrix <b>h</b> alone. Physically these are electrons that are attracted by
+    the nucleus but do not repel one another.</p>
+    <p>The orbitals of <b>h</b> are the solutions of
+    <b>h</b>&thinsp;<b>C</b> = <b>S</b>&thinsp;<b>C</b>&thinsp;<b>ε</b>. Step 5 will show how such an equation is
+    solved for two basis functions. Here only its result is needed: the orbital of lower energy has the
+    coefficients <i>c</i><sub>1</sub> = 0.7725 and <i>c</i><sub>2</sub> = 0.3121.</p>
+    <p>Both electrons are placed in this orbital. The density matrix then follows from the formula of section 2,
+    <i>P</i><sub>μν</sub> = 2<i>c</i><sub>μ</sub><i>c</i><sub>ν</sub>; the figure gives the three different
+    elements.</p>
+    <p>The plot compares the density of the guess with the density of the finished calculation. The guess is too
+    compact: electrons that do not repel one another stay closer to the nucleus. The cycles have to correct
+    this.</p>
+    <p class="aside">An atom with one electron has no repulsion between electrons. The orbital of the guess is
+    therefore the orbital of the ion He<sup>+</sup> in this basis set, and its orbital energy is the energy of
+    that ion.</p>
+  </div>
+  <figure class="fig">
+    <div class="mxrow" id="mG5"></div>
+    <div class="readout" id="rG5" aria-live="polite" style="margin:6px 0 18px"></div>
+    <div class="keys"><span class="key"><span class="sw thin"></span>first guess</span><span class="key"><span class="sw grey"></span>finished calculation</span></div>
+    <div class="sub">4π<i>r</i><sup>2</sup>ρ, the number of electrons per bohr of distance from the nucleus, against the distance <i>r</i></div>
+    <canvas class="plot low" id="cG5" role="img" aria-label="The radial density of the first guess compared with that of the converged calculation"></canvas>
+    <figcaption><b class="fignum"></b>The first guess for the helium atom. Above: the matrix <b>h</b>, the coefficients of its orbital of lower energy, and the density matrix <b>P</b> made from them. Below: the density of the guess and of the finished calculation.</figcaption>
+  </figure>
+</main>
+<script src="js/toc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ks.js"></script>
+<script src="js/s5.js"></script>
+</body>
+</html>
