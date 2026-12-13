@@ -391,3 +391,33 @@ figure.fig.banner { margin: 1.6em 0 1.8em; }
   .cycle.long .st:not(:nth-child(5))::after { content: '↓'; right: auto; left: 50%; top: auto; bottom: -17px; transform: translateX(-50%); font-size: 13px; }
   .cycle.long .back { margin: 0; border: none; padding: 0; font-size: 13px; }
 }
+
+/* ---------------------------------------------------------------- the dark view
+   The switch in the head of every page (core.js) puts the class "dark" on <html>. While the reader turns the pages, the
+   choice is kept in the name of the browser tab, and a line in the head of each page (build.py) applies it before the page
+   is drawn; nothing is stored. The text is light on a dark ground. The figures and schemes keep their colours and are shown
+   through a filter that turns light into dark and keeps the hue, so blue stays blue and red stays red; the colours of the
+   text below are those that the filter makes of the colours of the figures. Printing always gives the light pages. */
+@media screen {
+  html.dark { color-scheme: dark;
+    --ink: #dadada; --ink2: #a6a6a6; --grid: #2f2f2f; --axis: #8c8c8c;
+    --a: #8bb3ff; --b: #ffa4ac; --c: #aa7309; --d: #3baa92; --ref: #777777; --band: #565656;
+    --head: #9cbfe8; --rule: #34373b; --boxgrey: #232528; --ctl: #5b636c; }
+  html.dark body { background: #1a1a1a; }
+  html.dark figure.fig { filter: invert(0.9) hue-rotate(180deg); color-scheme: light;
+    --ink: #111111; --ink2: #555555; --grid: #e4e4e4; --axis: #555555;
+    --a: #1244b8; --b: #a80f18; --c: #c98500; --d: #008a6c; --ref: #8a8a8a; --band: #b4b4b4;
+    --head: #123e70; --rule: #dfe2e6; --boxgrey: #f4f5f7; --ctl: #a9b2bc; }
+  html.dark .aside { color: var(--ink); border-left-color: #5a5f66; }
+  html.dark .source { color: #bdbdbd; }
+  html.dark .tagnew { background: #1d2738; }
+  html.dark .todo { background: #6b5410; }
+  html.dark footer.site, html.dark footer.site a { color: #8f8f8f; }
+}
+header.top .mode { font: inherit; color: var(--ink2); background: none; border: 0; padding: 0; cursor: pointer; }
+header.top .mode:hover { text-decoration: underline; }
+@media print { header.top .mode { display: none; } }
+/* a word that names a colour in a figure: "black" in the light view, "white" in the dark view, where the filter turns
+   black into white */
+.in-dark { display: none; }
+@media screen { html.dark .in-dark { display: inline; } html.dark .in-light { display: none; } }

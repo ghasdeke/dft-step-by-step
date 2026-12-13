@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The grid of the hydrogen molecule – Density functional theory step by step</title>
+<script>if (window.name === 'dft-dark') document.documentElement.classList.add('dark');</script>
 <link rel="stylesheet" href="css/style.css">
 <meta name="description" content="The grid of a molecule consists of the grids of all its atoms taken together. Every point g belongs to the grid of one atom A, and its weight is a product…">
 <meta name="author" content="Shadan Ghassemi">
@@ -35,7 +36,7 @@
     <div class="keys"><span class="key"><span class="dot" style="background:var(--a)"></span>points of the left atom</span><span class="key"><span class="dot" style="background:var(--b)"></span>points of the right atom</span></div>
     <canvas class="plot" id="cG" role="img" aria-label="The grid points of the hydrogen molecule in a plane that contains the axis"></canvas>
     <div class="readout" id="rG" aria-live="polite"></div>
-    <figcaption><b class="fignum"></b>The grid points of a hydrogen molecule within 4&nbsp;bohr of its centre, in a plane that contains the axis through the nuclei (black dots). The area of a dot shows the share <i>p</i><sub>A</sub> of its own atom at the point: a dot is large where the point counts in full and small close to the other nucleus. Because the molecule is linear, every point in this plane stands for a ring around the axis.</figcaption>
+    <figcaption><b class="fignum"></b>The grid points of a hydrogen molecule within 4&nbsp;bohr of its centre, in a plane that contains the axis through the nuclei (<span class="in-light">black</span><span class="in-dark">white</span> dots). The area of a dot shows the share <i>p</i><sub>A</sub> of its own atom at the point: a dot is large where the point counts in full and small close to the other nucleus. Because the molecule is linear, every point in this plane stands for a ring around the axis.</figcaption>
   </figure>
 </main>
 <script src="js/toc.js"></script>

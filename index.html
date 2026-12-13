@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Density functional theory step by step</title>
+<script>if (window.name === 'dft-dark') document.documentElement.classList.add('dark');</script>
 <link rel="stylesheet" href="css/style.css">
 <meta name="description" content="An introduction to density functional theory for chemists, starting from Hartree–Fock theory: what a program calculates in a DFT calculation, and why. Short pages with interactive figures.">
 <meta name="author" content="Shadan Ghassemi">
@@ -18,7 +19,7 @@
 <meta name="citation_publication_date" content="2026/12/10">
 <meta name="citation_language" content="en">
 <meta name="citation_doi" content="10.5281/zenodo.25063163">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Density functional theory step by step: an introduction for chemists", "url": "https://ghasdeke.github.io/dft-step-by-step/", "description": "An introduction to density functional theory for chemists, starting from Hartree–Fock theory: what a program calculates in a DFT calculation, and why. Short pages with interactive figures.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "interactive tutorial", "author": {"@type": "Person", "name": "Shadan Ghassemi"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/", "about": ["density functional theory", "Kohn-Sham equations", "exchange-correlation functional", "quantum chemistry", "Hartree-Fock theory"], "dateModified": "2026-12-10", "identifier": "https://doi.org/10.5281/zenodo.25063163"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Density functional theory step by step: an introduction for chemists", "url": "https://ghasdeke.github.io/dft-step-by-step/", "description": "An introduction to density functional theory for chemists, starting from Hartree–Fock theory: what a program calculates in a DFT calculation, and why. Short pages with interactive figures.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "interactive tutorial", "author": {"@type": "Person", "name": "Shadan Ghassemi"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/", "about": ["density functional theory", "Kohn-Sham equations", "exchange-correlation functional", "quantum chemistry", "Hartree-Fock theory"], "dateModified": "2026-12-13", "identifier": "https://doi.org/10.5281/zenodo.25063163"}</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -45,7 +46,7 @@
       <div><canvas class="cloud" id="cHe" role="img" aria-label="The electron density of a helium atom"></canvas><div class="cap">helium atom</div></div>
       <div><canvas class="cloud" id="cH2" role="img" aria-label="The electron density of a hydrogen molecule"></canvas><div class="cap">hydrogen molecule</div></div>
     </div>
-    <figcaption>The electron densities of the two examples, calculated by the DFT program of these pages when the page was opened. The darker the blue, the higher the density; the black dots are the nuclei.</figcaption>
+    <figcaption>The electron densities of the two examples, calculated by the DFT program of these pages when the page was opened. The <span class="in-light">darker</span><span class="in-dark">brighter</span> the blue, the higher the density; the <span class="in-light">black</span><span class="in-dark">white</span> dots are the nuclei.</figcaption>
   </figure>
 
   <p>On the way, the pages answer the following questions:</p>

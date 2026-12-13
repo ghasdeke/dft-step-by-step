@@ -8,7 +8,7 @@ const { $, PI, COL, METHOD, FONT, FS, HARTREE_KJ, fixed, sigHtml, Plot, barChart
 const Eh = '&nbsp;<i>E</i><sub>h</sub>';
 const NINE = [0, 9, 19, 24, 29, 34, 39, 49, 59];            // the grid points shown in the short tables
 const G0 = 29;                                               // the grid point that is written out in full (point 30)
-const EXACT = { E: -2.903724, IP: 0.903570 };
+const EXACT = { E: -2.903724, IP: 0.903724 };      // non-relativistic, like all the calculations here
 // energies of He+ from PySCF 2.13.1 (unrestricted calculations; see tools/pyscf_open_shell.py)
 const HE_PLUS = { '6-31G': { HF: -1.9936178, LDA: -1.9363321, PBE: -1.9884240, PBE0: -1.9912053 }, large: { HF: -1.9999964, LDA: -1.9416999, PBE: -1.9937688, PBE0: -1.9967267 } };
 const el = (a, b) => '<sub>' + (a + 1) + (b + 1) + '</sub>';

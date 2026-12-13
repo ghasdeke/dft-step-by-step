@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Learned functionals: exact conditions – Density functional theory step by step</title>
+<script>if (window.name === 'dft-dark') document.documentElement.classList.add('dark');</script>
 <link rel="stylesheet" href="css/style.css">
 <meta name="description" content="An exact condition is a property that the exact functional is known to have. A formula can be constructed so that it has the property for every density.…">
 <meta name="author" content="Shadan Ghassemi">
@@ -38,7 +39,7 @@
       <tbody>
         <tr><td class="l">Lieb–Oxford bound</td><td class="l"><i>E</i><sub>xc</sub> is never more negative than 2.273 times the LDA exchange energy</td><td class="l">built in: <i>f</i> lies between 0 and 2</td></tr>
         <tr><td class="l">size-consistency</td><td class="l">two molecules far apart have the sum of the energies of the single molecules</td><td class="l">built in</td></tr>
-        <tr><td class="l">uniform scaling to high density</td><td class="l">when a density is compressed so that all distances shrink by a factor γ, <i>E</i><sub>xc</sub> becomes γ times as large, in the limit of large γ</td><td class="l">built in</td></tr>
+        <tr><td class="l">uniform scaling to high density</td><td class="l">when a density is compressed so that all distances shrink by a factor γ, the exchange energy becomes γ times as large, while the correlation energy tends to a finite value; for large γ, <i>E</i><sub>xc</sub> approaches γ times the exchange energy of the original density</td><td class="l">built in</td></tr>
         <tr><td class="l">kinetic part of <i>E</i><sub>xc</sub></td><td class="l">the correction to the kinetic energy is never negative</td><td class="l">not built in; satisfied after the training on all data</td></tr>
       </tbody></table></div>
     <figcaption><b class="fignum"></b>Four exact conditions and how Skala-1.1 meets them, according to its authors.</figcaption>

@@ -401,7 +401,7 @@ DFT.figures({
     const e = m => ks.atom('He', m, 'large').last.eps[0];
     $('tH7').innerHTML = '<thead><tr><th class="l">method</th><th>H: energy</th><th>H: orbital energy</th><th>He: orbital energy</th></tr></thead><tbody>' +
       NAMES.map(m => '<tr><td class="l">' + METHOD[m].label + '</td><td>' + fixed(H_ATOM[m][0], 4) + '</td><td>' + fixed(H_ATOM[m][1], 4) + '</td><td>' + fixed(e(m), 4) + '</td></tr>').join('') +
-      '<tr class="hl"><td class="l">exact</td><td>−0.5000</td><td>−0.5000</td><td>−0.9036</td></tr></tbody>';
+      '<tr class="hl"><td class="l">exact</td><td>−0.5000</td><td>−0.5000</td><td>−0.9037</td></tr></tbody>';
     P.onDraw = draw; draw();
   },
   'delocalization'() {
@@ -444,7 +444,7 @@ DFT.figures({
   },
 
   'hybrid'() {
-    const Pa = new Plot('cH7', { l: 86, b: 44 }), Pb = new Plot('cH7b', { l: 86 }), AS = Array.from({ length: 21 }, (_, i) => i / 20), IP = 0.9036;
+    const Pa = new Plot('cH7', { l: 86, b: 44 }), Pb = new Plot('cH7b', { l: 86 }), AS = Array.from({ length: 21 }, (_, i) => i / 20), IP = 0.903724;
     const he = a => ks.cached('s7hyb|' + a.toFixed(2), () => { const c = ks.scf(ks.molecule([{ el: 'He', z: 0 }], 'large'), { functional: 'hybrid', par: { a }, nr: 60 }); return { E: c.last.E, eps: c.last.eps[0] }; });
     const far = a => ks.cached('s7far|' + a.toFixed(2), () => { const c = new ks.Calc(ks.molecule([{ el: 'H', z: -5 }, { el: 'H', z: 5 }], '6-31G'), { functional: 'hybrid', par: { a }, nr: 50, na: 24 }); c.run(); return c.last.E + 1; });
     let sl;

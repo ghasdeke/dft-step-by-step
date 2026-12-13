@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skala: the training – Density functional theory step by step</title>
+<script>if (window.name === 'dft-dark') document.documentElement.classList.add('dark');</script>
 <link rel="stylesheet" href="css/style.css">
 <meta name="description" content="According to the authors, the network of Skala-1.1 has 385,217 parameters. They were trained on about 400,000 energy differences, most of which were…">
 <meta name="author" content="Shadan Ghassemi">
@@ -26,8 +27,9 @@
     size contains points along the paths of reactions. The scheme shows the other kinds of data.</p>
     <p>About 20,000 of the data belong to distorted structures. A geometry is found from the forces, that is,
     from the change of the energy with the positions of the nuclei (section 6), and energies at equilibrium
-    structures contain no information about this change. The authors report that a functional trained on
-    equilibrium structures alone gave geometries no better than those of a GGA.</p>
+    structures contain no information about this change. The authors report that a functional trained only on
+    equilibrium structures and on points along reaction paths gave geometries that were at best as good as those of
+    a GGA.</p>
     <p>The training has two stages, which deal with the difficulty of self-consistency. In the first stage the
     energies are calculated with fixed densities taken from B3LYP calculations, so that no cycles are needed.
     In the second, shorter stage the functional is refined with the densities of its own self-consistent

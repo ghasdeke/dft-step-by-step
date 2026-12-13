@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What Hartree–Fock theory leaves out – Density functional theory step by step</title>
+<script>if (window.name === 'dft-dark') document.documentElement.classList.add('dark');</script>
 <link rel="stylesheet" href="css/style.css">
 <meta name="description" content="In the Hartree–Fock energy, two electrons of different spin repel each other as two clouds of charge do. Each electron thus feels only the average…">
 <meta name="author" content="Shadan Ghassemi">
@@ -37,7 +38,7 @@
   <figure class="fig">
     <canvas class="plot" id="cCorr" role="img" aria-label="Energy levels: two separate hydrogen atoms, the hydrogen molecule in Hartree–Fock theory, and the exact energy of the hydrogen molecule"></canvas>
     <div class="readout" id="rCorr" aria-live="polite"></div>
-    <figcaption><b class="fignum"></b>The energy of two separate hydrogen atoms and of the hydrogen molecule at its bond length of 1.4&nbsp;bohr: in Hartree–Fock theory with a large basis set, and exactly. The numbers at the black arrows are the bond energies in kJ&nbsp;mol<sup>−1</sup>, the number at the blue arrow is the correlation energy; the zero-point vibration of the molecule is not included.</figcaption>
+    <figcaption><b class="fignum"></b>The energy of two separate hydrogen atoms and of the hydrogen molecule at its bond length of 1.4&nbsp;bohr: in Hartree–Fock theory with a large basis set, and exactly. The numbers at the <span class="in-light">black</span><span class="in-dark">white</span> arrows are the bond energies in kJ&nbsp;mol<sup>−1</sup>, the number at the blue arrow is the correlation energy; the zero-point vibration of the molecule is not included.</figcaption>
     <p class="source">Hartree–Fock energy: own calculation with PySCF (basis set cc-pV5Z). Exact energy: J. S. Sims and S. A. Hagstrom, <i>J. Chem. Phys.</i>, 2006, <b>124</b>, 094101 (−1.174476&nbsp;<i>E</i><sub>h</sub> at 1.4&nbsp;bohr); it was first calculated to about a millionth of a hartree by W. Kołos and L. Wolniewicz, <i>J. Chem. Phys.</i>, 1968, <b>49</b>, 404–410.</p>
   </figure>
 </main>

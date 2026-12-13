@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The electron density – Density functional theory step by step</title>
+<script>if (window.name === 'dft-dark') document.documentElement.classList.add('dark');</script>
 <link rel="stylesheet" href="css/style.css">
 <meta name="description" content="Each of the two electrons in the orbital φi is distributed in space as |φi|2. The sum over all electrons is the electron density:">
 <meta name="author" content="Shadan Ghassemi">
@@ -36,7 +37,7 @@
     <canvas class="cloud wide" id="cRho" style="width:calc(100% - 98px);margin-left:78px" role="img" aria-label="The electron density of the hydrogen molecule in a plane through the nuclei"></canvas>
     <canvas class="plot half" id="cRhoLine" style="margin-top:14px" role="img" aria-label="The electron density of the hydrogen molecule along the axis through the nuclei"></canvas>
     <div class="readout" id="rRho" aria-live="polite"></div>
-    <figcaption><b class="fignum"></b>The electron density of the hydrogen molecule (functional PBE, basis set 6-31G, distance 1.4&nbsp;bohr). Above: in a plane through the nuclei (black dots), with contour lines at 0.3, 0.1, 0.03 and 0.01 electrons per cubic bohr. Below: along the axis through the nuclei, on the same horizontal scale.</figcaption>
+    <figcaption><b class="fignum"></b>The electron density of the hydrogen molecule (functional PBE, basis set 6-31G, distance 1.4&nbsp;bohr). Above: in a plane through the nuclei (<span class="in-light">black</span><span class="in-dark">white</span> dots), with contour lines at 0.3, 0.1, 0.03 and 0.01 electrons per cubic bohr. Below: along the axis through the nuclei, on the same horizontal scale.</figcaption>
   </figure>
 </main>
 <script src="js/toc.js"></script>

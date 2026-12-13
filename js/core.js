@@ -315,7 +315,7 @@ function chrome() {
     (idx >= 0 ? '<a class="turn" rel="prev" href="' + prev.file + '" title="' + prev.title + '">← Back</a><span>Page ' + (idx + 1) + ' of ' + total +
                 '</span><a class="turn" rel="next" href="' + next.file + '" title="' + next.title + '">Next →</a>' : '') +
     (start ? '<a class="turn" rel="next" href="' + PAGES[0].file + '" title="' + PAGES[0].title + '">Next →</a>' : '') +
-    '<a href="index.html#contents">Contents</a></span>';
+    '<a href="index.html#contents">Contents</a><button class="mode" type="button"></button></span>';
   const keys = (left, right) => document.addEventListener('keydown', e => {
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     const tag = (document.activeElement && document.activeElement.tagName) || '';
@@ -325,6 +325,22 @@ function chrome() {
   });
   if (start) keys(null, PAGES[0].file);
   document.body.insertBefore(top, document.body.firstChild);
+  // the switch between the light and the dark view. The choice is kept in the name of the browser tab, so that it holds
+  // while the reader turns the pages; the line in the head of each page (build.py) applies it before the page is drawn.
+  // Nothing is stored, and the choice is gone when the tab is closed.
+  const root = document.documentElement, mode = top.querySelector('.mode');
+  const label = () => { const dark = root.classList.contains('dark');
+    mode.textContent = dark ? 'Light mode' : 'Dark mode'; mode.title = dark ? 'Show the pages light' : 'Show the pages dark'; };
+  mode.addEventListener('click', e => {
+    const dark = !root.classList.contains('dark');
+    root.classList.toggle('dark', dark);
+    if (dark) window.name = 'dft-dark'; else if (window.name === 'dft-dark') window.name = '';
+    label();
+    if (e.detail > 0) mode.blur();                  // after a click with the mouse, the arrow keys turn the pages again
+  });
+  // a page that the browser shows again from its memory (the back button) takes the choice made on the other pages
+  window.addEventListener('pageshow', () => { root.classList.toggle('dark', window.name === 'dft-dark'); label(); });
+  label();
   if (idx >= 0) {
     const p = PAGES[idx], main = document.querySelector('main'), text = main.querySelector('.text') || main;
     const bar = document.createElement('div'); bar.className = 'progress';

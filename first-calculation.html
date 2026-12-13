@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A calculation to begin with – Density functional theory step by step</title>
+<script>if (window.name === 'dft-dark') document.documentElement.classList.add('dark');</script>
 <link rel="stylesheet" href="css/style.css">
 <meta name="description" content="The figure on this page is calculated while you look at it. Each time the slider is moved, your browser carries out a calculation with density functional…">
 <meta name="author" content="Shadan Ghassemi">
@@ -37,7 +38,7 @@
     <div class="sub" style="margin-top:16px">the energy for each distance tried so far</div>
     <canvas class="plot half" id="cCurve" role="img" aria-label="The energy of the hydrogen molecule for the distances tried so far"></canvas>
     <div class="readout" id="rFirst" aria-live="polite"></div>
-    <figcaption><b class="fignum"></b>A DFT calculation on a hydrogen molecule. Above: the electron density in a plane through the two nuclei (black dots). The contour lines lie at 0.3, 0.1, 0.03 and 0.01 electrons per cubic bohr, from the inside outwards. Below: the energy of the molecule. Lengths are in bohr (1&nbsp;bohr = 52.9&nbsp;pm), energies in hartree (1&nbsp;<i>E</i><sub>h</sub> = 2625.5&nbsp;kJ&nbsp;mol<sup>−1</sup>). The calculation uses the functional PBE and the basis set 6-31G; the next page says what a functional and a basis set are.</figcaption>
+    <figcaption><b class="fignum"></b>A DFT calculation on a hydrogen molecule. Above: the electron density in a plane through the two nuclei (<span class="in-light">black</span><span class="in-dark">white</span> dots). The contour lines lie at 0.3, 0.1, 0.03 and 0.01 electrons per cubic bohr, from the inside outwards. Below: the energy of the molecule. Lengths are in bohr (1&nbsp;bohr = 52.9&nbsp;pm), energies in hartree (1&nbsp;<i>E</i><sub>h</sub> = 2625.5&nbsp;kJ&nbsp;mol<sup>−1</sup>). The calculation uses the functional PBE and the basis set 6-31G; the next page says what a functional and a basis set are.</figcaption>
   </figure>
 </main>
 <script src="js/toc.js"></script>

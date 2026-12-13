@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Exact exchange that depends on the distance – Density functional theory step by step</title>
+<script>if (window.name === 'dft-dark') document.documentElement.classList.add('dark');</script>
 <link rel="stylesheet" href="css/style.css">
 <meta name="description" content="A fixed fraction a is a compromise between two errors that belong to different distances. The benefit of the density functionals concerns electrons that…">
 <meta name="author" content="Shadan Ghassemi">
@@ -32,7 +33,7 @@
     parts,</p>
     <p class="eq"><span class="frac"><span>1</span><span><i>r</i><sub>12</sub></span></span> = <span class="frac"><span>erfc(ω<i>r</i><sub>12</sub>)</span><span><i>r</i><sub>12</sub></span></span> + <span class="frac"><span>erf(ω<i>r</i><sub>12</sub>)</span><span><i>r</i><sub>12</sub></span></span>.</p>
     <p>Here erf is the error function, which rises smoothly from 0 at <i>r</i><sub>12</sub> = 0 to 1 at large
-    <i>r</i><sub>12</sub> (black curve in the figure), and erfc = 1 − erf. The first part is the repulsion at
+    <i>r</i><sub>12</sub> (<span class="in-light">black</span><span class="in-dark">white</span> curve in the figure), and erfc = 1 − erf. The first part is the repulsion at
     short distances, the second the repulsion at long distances, and the parameter ω sets the distance, about
     1/ω, at which the one passes into the other. The exchange energy is calculated for the two parts separately:
     exactly, from the orbitals, for the one, and with a density functional for the other. The error function is
@@ -44,7 +45,7 @@
     expensive to calculate and is in any case weakened by the other electrons.</p>
   </div>
   <figure class="fig">
-    <div class="controls"><div class="ctl wide"><label for="sR7">ω of the black curve: <span class="val" id="vR7"></span></label><input type="range" id="sR7" min="0.05" max="1" step="0.01" value="0.4"></div></div>
+    <div class="controls"><div class="ctl wide"><label for="sR7">ω of the <span class="in-light">black</span><span class="in-dark">white</span> curve: <span class="val" id="vR7"></span></label><input type="range" id="sR7" min="0.05" max="1" step="0.01" value="0.4"></div></div>
     <div class="keys"><span class="key"><span class="sw black"></span>erf(ω<i>r</i><sub>12</sub>)</span><span class="key"><span class="sw d"></span>PBE0</span><span class="key"><span class="sw c"></span>HSE06</span><span class="key"><span class="sw thin"></span>CAM-B3LYP</span><span class="key"><span class="sw red"></span>ωB97X-V</span></div>
     <div class="sub">fraction of exact exchange as a function of <i>r</i><sub>12</sub></div>
     <canvas class="plot" id="cR7" role="img" aria-label="The fraction of exact exchange as a function of the distance between two electrons for several hybrid functionals"></canvas>

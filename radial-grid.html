@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Where to place the points – Density functional theory step by step</title>
+<script>if (window.name === 'dft-dark') document.documentElement.classList.add('dark');</script>
 <link rel="stylesheet" href="css/style.css">
 <meta name="description" content="Equally spaced points do not suit an atom well. The integrand changes rapidly near the nucleus and slowly far from it, so that points are missing in the…">
 <meta name="author" content="Shadan Ghassemi">
@@ -43,7 +44,7 @@
     <div class="keys"><span class="key"><span class="sw red"></span>equally spaced, 0 to 6 bohr</span><span class="key"><span class="sw thin"></span>Becke</span></div>
     <canvas class="plot half" id="cQb" role="img" aria-label="Error of the numerical integration against the number of points for the two choices of radii"></canvas>
     <div class="readout" id="rQ" aria-live="polite"></div>
-    <figcaption><b class="fignum"></b>Numerical integration of the LDA exchange energy of a helium atom with two kinds of radii. Above: the integrand (grey curve) and the points; for Becke's radii each point on the <i>t</i> axis is joined to its radius <i>r</i>, and radii beyond 6&nbsp;bohr lie outside the plot. Below: the error of the sum for both kinds, on a logarithmic scale; the black dot marks the present choice.</figcaption>
+    <figcaption><b class="fignum"></b>Numerical integration of the LDA exchange energy of a helium atom with two kinds of radii. Above: the integrand (grey curve) and the points; for Becke's radii each point on the <i>t</i> axis is joined to its radius <i>r</i>, and radii beyond 6&nbsp;bohr lie outside the plot. Below: the error of the sum for both kinds, on a logarithmic scale; the <span class="in-light">black</span><span class="in-dark">white</span> dot marks the present choice.</figcaption>
   </figure>
 </main>
 <script src="js/toc.js"></script>
